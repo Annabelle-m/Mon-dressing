@@ -1,0 +1,12 @@
+.group { display: flex; flex-direction: column; gap: var(--space-2); margin-bottom: var(--space-5); }
+.groupTitle { padding-inline: var(--space-2); color: var(--color-text-muted); font-family: var(--font-sans); font-size: var(--font-size-xs); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+.card { background: var(--color-card); border-radius: var(--radius-lg); box-shadow: var(--shadow-soft); overflow: hidden; }
+.row + .row { border-top: 1px solid var(--color-border); }
+.rowButton { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); width: 100%; min-height: var(--control-height); padding: var(--space-3) var(--space-4); border: none; background: none; text-align: left; cursor: pointer; }
+div.rowButton { cursor: default; }
+.rowMain { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.label { font-size: var(--font-size-md); }
+.value { color: var(--color-text-muted); font-size: var(--font-size-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.danger { color: var(--color-danger); }
+.arrow { display: grid; flex: none; color: var(--color-text-muted); transform: rotate(-90deg); }
+.rowExtra { padding: 0 var(--space-4) var(--space-3); }

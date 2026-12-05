@@ -20,6 +20,9 @@
   --color-primary-hover: var(--color-burgundy-dark);
   --color-on-primary: var(--color-cream);
   --color-border: var(--color-sand);
+  --color-card: var(--color-white);
+  --color-board: var(--color-beige);
+  --color-overlay: rgba(74, 44, 35, 0.45);
   --color-danger: #b3261e;
 
   /* Typographie */
@@ -46,6 +49,7 @@
   --radius-lg: 1.25rem;
   --radius-pill: 999px;
   --shadow-soft: 0 6px 20px rgba(74, 44, 35, 0.08);
+  color-scheme: light;
 
   /* Layout */
   --app-max-width: 480px;
@@ -53,4 +57,22 @@
   --z-nav: 10;
   --control-height: 3.25rem;
   --transition-fast: 150ms ease;
+}
+
+/* Mode sombre : seules les couleurs sémantiques changent, les composants n'ont rien à savoir. */
+:root[data-theme='dark'] {
+  --color-bg: #1d1714;
+  --color-surface: #2a211d;
+  --color-surface-strong: #3a2e28;
+  --color-text: #f3e8de;
+  --color-text-muted: #b9a696;
+  --color-primary: #b4475d;
+  --color-primary-hover: #c9586f;
+  --color-on-primary: #fff7f0;
+  --color-border: #3a2e28;
+  --color-card: #251c18;
+  --color-danger: #f0867e;
+  --color-overlay: rgba(0, 0, 0, 0.6);
+  --shadow-soft: 0 6px 20px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
 }

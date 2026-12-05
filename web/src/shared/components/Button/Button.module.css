@@ -8,5 +8,7 @@
 .primary { background: var(--color-primary); color: var(--color-on-primary); }
 .primary:hover:not(:disabled) { background: var(--color-primary-hover); }
 .secondary { background: transparent; color: var(--color-primary); border-color: var(--color-primary); }
+.danger { background: var(--color-danger); color: var(--color-white); }
+.dangerGhost { background: transparent; color: var(--color-danger); }
 .ghost { background: transparent; color: var(--color-text); }
 .fullWidth { width: 100%; }

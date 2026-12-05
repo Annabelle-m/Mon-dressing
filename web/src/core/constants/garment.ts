@@ -1,3 +1,5 @@
+import { LABELS } from './texts';
+
 export const GarmentCategory = {
   Tops: 'tops',
   Sweater: 'sweater',
@@ -14,20 +16,7 @@ export const GarmentCategory = {
 } as const;
 export type GarmentCategory = (typeof GarmentCategory)[keyof typeof GarmentCategory];
 
-export const CATEGORY_LABELS: Record<GarmentCategory, string> = {
-  tops: 'Tops',
-  sweater: 'Pulls',
-  sweatshirt: 'Sweats',
-  jacket: 'Vestes',
-  pants: 'Pantalons',
-  jeans: 'Jeans',
-  shorts: 'Shorts',
-  skirt: 'Jupes',
-  dress: 'Robes',
-  coat: 'Manteaux',
-  accessories: 'Accessoires',
-  shoes: 'Chaussures',
-};
+export const CATEGORY_LABELS: Record<GarmentCategory, string> = LABELS.category;
 
 export const CATEGORY_ORDER = Object.values(GarmentCategory);
 
@@ -109,82 +98,7 @@ export const Subcategory = {
 } as const;
 export type Subcategory = (typeof Subcategory)[keyof typeof Subcategory];
 
-export const SUBCATEGORY_LABELS: Record<Subcategory, string> = {
-  tshirt_short: 'T-shirt manches courtes',
-  tshirt_long: 'T-shirt manches longues',
-  tank: 'Débardeur',
-  blouse: 'Chemisier',
-  top: 'Top',
-  shirt: 'Chemise',
-  polo: 'Polo',
-  bodysuit: 'Body',
-  crop_top: 'Crop top',
-  sweater_light: 'Pull léger',
-  sweater_warm: 'Pull chaud',
-  turtleneck: 'Sous-pull',
-  cardigan: 'Gilet',
-  sweat_hooded: 'Avec capuche',
-  sweat_no_hood: 'Sans capuche',
-  sweat_sport: 'Sport',
-  sweat_zip: 'Zippé',
-  blazer: 'Blazer',
-  leather_jacket: 'Veste en cuir',
-  denim_jacket: 'Veste en jean',
-  bomber: 'Bomber',
-  tailored_pants: 'Tailleur',
-  wide_pants: 'Large',
-  straight_pants: 'Droit',
-  cargo: 'Cargo',
-  jogger: 'Jogging',
-  leggings: 'Legging',
-  skinny_jeans: 'Skinny',
-  straight_jeans: 'Droit',
-  wide_jeans: 'Large',
-  mom_jeans: 'Mom',
-  flare_jeans: 'Évasé',
-  denim_shorts: 'En jean',
-  chic_shorts: 'Habillé',
-  sport_shorts: 'Sport',
-  bermuda: 'Bermuda',
-  mini_skirt: 'Courte',
-  midi_skirt: 'Midi',
-  long_skirt: 'Longue',
-  pleated_skirt: 'Plissée',
-  mini_dress: 'Courte',
-  midi_dress: 'Midi',
-  maxi_dress: 'Longue',
-  evening_dress: 'De soirée',
-  shirt_dress: 'Chemise',
-  knit_dress: 'Pull',
-  long_coat: 'Manteau long',
-  trench: 'Trench',
-  puffer: 'Doudoune',
-  parka: 'Parka',
-  belt: 'Ceinture',
-  beanie: 'Bonnet',
-  cap: 'Casquette',
-  glasses: 'Lunettes',
-  bag: 'Sac',
-  earrings: "Boucles d'oreilles",
-  ring: 'Bague',
-  necklace: 'Collier',
-  scarf: 'Écharpe',
-  gloves: 'Gants',
-  hat: 'Chapeau',
-  watch: 'Montre',
-  bracelet: 'Bracelet',
-  hair_accessory: 'Accessoire cheveux',
-  boots: 'Bottes',
-  ankle_boots: 'Bottines',
-  sneakers: 'Baskets',
-  ballerinas: 'Ballerines',
-  sandals: 'Sandales',
-  heels: 'Escarpins',
-  loafers: 'Mocassins',
-  mules: 'Mules',
-  derbies: 'Derbies',
-  espadrilles: 'Espadrilles',
-};
+export const SUBCATEGORY_LABELS: Record<Subcategory, string> = LABELS.subcategory;
 
 /** Sous-catégories proposées pour chaque catégorie. */
 export const SUBCATEGORIES: Partial<Record<GarmentCategory, readonly Subcategory[]>> = {
@@ -204,34 +118,30 @@ export const SUBCATEGORIES: Partial<Record<GarmentCategory, readonly Subcategory
 
 /** Couleurs proposées (mêmes noms que ceux reconnus par l'IA côté serveur). */
 export const COLOR_OPTIONS: ReadonlyArray<{ value: string; label: string; hex: string }> = [
-  { value: 'noir', label: 'Noir', hex: '#262626' },
-  { value: 'blanc', label: 'Blanc', hex: '#FFFFFF' },
-  { value: 'creme', label: 'Crème', hex: '#EDE2CC' },
-  { value: 'beige', label: 'Beige', hex: '#D9C3A5' },
-  { value: 'gris', label: 'Gris', hex: '#A7A7AD' },
-  { value: 'marron', label: 'Marron', hex: '#7A4B2E' },
-  { value: 'camel', label: 'Camel', hex: '#B98A5B' },
-  { value: 'marine', label: 'Marine', hex: '#2B3A67' },
-  { value: 'denim', label: 'Denim', hex: '#5C7BA6' },
-  { value: 'kaki', label: 'Kaki', hex: '#8A8B5C' },
-  { value: 'bleu', label: 'Bleu', hex: '#3B6FD4' },
-  { value: 'vert', label: 'Vert', hex: '#3E8E5A' },
-  { value: 'rouge', label: 'Rouge', hex: '#B3202E' },
-  { value: 'bordeaux', label: 'Bordeaux', hex: '#6E1F2E' },
-  { value: 'rose', label: 'Rose', hex: '#E8A9B8' },
-  { value: 'jaune', label: 'Jaune', hex: '#E6C34A' },
-  { value: 'orange', label: 'Orange', hex: '#E58A3A' },
-  { value: 'violet', label: 'Violet', hex: '#7A4FA3' },
-  { value: 'multicolore', label: 'Multicolore', hex: 'conic-gradient(#e0555f, #e6c34a, #3e8e5a, #3b6fd4, #7a4fa3, #e0555f)' },
+  { value: 'noir', label: LABELS.color.noir, hex: '#262626' },
+  { value: 'blanc', label: LABELS.color.blanc, hex: '#FFFFFF' },
+  { value: 'creme', label: LABELS.color.creme, hex: '#EDE2CC' },
+  { value: 'beige', label: LABELS.color.beige, hex: '#D9C3A5' },
+  { value: 'gris', label: LABELS.color.gris, hex: '#A7A7AD' },
+  { value: 'marron', label: LABELS.color.marron, hex: '#7A4B2E' },
+  { value: 'camel', label: LABELS.color.camel, hex: '#B98A5B' },
+  { value: 'marine', label: LABELS.color.marine, hex: '#2B3A67' },
+  { value: 'denim', label: LABELS.color.denim, hex: '#5C7BA6' },
+  { value: 'kaki', label: LABELS.color.kaki, hex: '#8A8B5C' },
+  { value: 'bleu', label: LABELS.color.bleu, hex: '#3B6FD4' },
+  { value: 'vert', label: LABELS.color.vert, hex: '#3E8E5A' },
+  { value: 'rouge', label: LABELS.color.rouge, hex: '#B3202E' },
+  { value: 'bordeaux', label: LABELS.color.bordeaux, hex: '#6E1F2E' },
+  { value: 'rose', label: LABELS.color.rose, hex: '#E8A9B8' },
+  { value: 'jaune', label: LABELS.color.jaune, hex: '#E6C34A' },
+  { value: 'orange', label: LABELS.color.orange, hex: '#E58A3A' },
+  { value: 'violet', label: LABELS.color.violet, hex: '#7A4FA3' },
+  { value: 'multicolore', label: LABELS.color.multicolore, hex: 'conic-gradient(#e0555f, #e6c34a, #3e8e5a, #3b6fd4, #7a4fa3, #e0555f)' },
 ];
 
 export const Season = { Summer: 'summer', MidSeason: 'mid_season', Winter: 'winter' } as const;
 export type Season = (typeof Season)[keyof typeof Season];
-export const SEASON_LABELS: Record<Season, string> = {
-  summer: 'Été',
-  mid_season: 'Mi-saison',
-  winter: 'Hiver',
-};
+export const SEASON_LABELS: Record<Season, string> = LABELS.season;
 
 export const Occasion = {
   Work: 'work',
@@ -242,14 +152,7 @@ export const Occasion = {
   Beach: 'beach',
 } as const;
 export type Occasion = (typeof Occasion)[keyof typeof Occasion];
-export const OCCASION_LABELS: Record<Occasion, string> = {
-  work: 'Bureau',
-  city: 'Ville',
-  evening: 'Soirée',
-  casual: 'Chill',
-  event: 'Événement',
-  beach: 'Plage',
-};
+export const OCCASION_LABELS: Record<Occasion, string> = LABELS.occasion;
 
 /** Niveau de formalité déduit d'un style (utilisé par le scoring des tenues). */
 export const OCCASION_FORMALITY: Record<Occasion, number> = {

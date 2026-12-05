@@ -31,3 +31,11 @@ export async function removeImage(path: string): Promise<void> {
   const { error } = await bucket().remove([path]);
   if (error) throw error;
 }
+
+/** Supprime plusieurs photos d'un coup (les images d'exemple sont ignorées). */
+export async function removeImages(paths: string[]): Promise<void> {
+  const stored = paths.filter(isStoredImage);
+  if (stored.length === 0) return;
+  const { error } = await bucket().remove(stored);
+  if (error) throw error;
+}

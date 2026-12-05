@@ -1,32 +1,82 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { LegalDoc, legalPath } from '@/core/constants/routes';
+import { TEXTS } from '@/core/constants/texts';
 import { signOut } from '@/features/auth/auth.service';
 import { useAuth } from '@/features/auth/useAuth';
 import { useGarments, useLoadDemoGarments, useRemoveDemoGarments } from '@/features/wardrobe/hooks';
-import { TEXTS } from '@/core/constants/texts';
 import { Button } from '@/shared/components/Button/Button';
 import { ScreenHeader } from '@/shared/components/ScreenHeader/ScreenHeader';
+import { readName } from '../account.service';
+import { DeleteAccountSheet } from '../components/DeleteAccountSheet';
+import { EmailSheet } from '../components/EmailSheet';
+import { LanguagePicker } from '../components/LanguagePicker';
+import { NameSheet } from '../components/NameSheet';
+import { PasswordSheet } from '../components/PasswordSheet';
+import { ProfileIdentity } from '../components/ProfileIdentity';
+import { SettingsGroup } from '../components/SettingsGroup';
+import { SettingsRow } from '../components/SettingsRow';
+import { ThemePicker } from '../components/ThemePicker';
 import styles from './ProfileScreen.module.css';
 
+const PASSWORD_MASK = '••••••••';
+
+type SheetName = 'name' | 'email' | 'password' | 'delete';
+
 export function ProfileScreen() {
+  const navigate = useNavigate();
   const { user } = useAuth();
   const { data: garments = [] } = useGarments();
   const loadDemo = useLoadDemoGarments();
   const removeDemo = useRemoveDemoGarments();
+  const [sheet, setSheet] = useState<SheetName | null>(null);
+  const T = TEXTS.profile;
+  const name = readName(user);
+  const fullName = `${name.firstName} ${name.lastName}`.trim();
   const hasDemo = garments.some((g) => g.imagePath.startsWith('/demo/'));
+  const close = () => setSheet(null);
 
   return (
     <>
-      <ScreenHeader title={TEXTS.profile.title} />
-      <p className={styles.email}>{user?.email}</p>
-      <section className={styles.section}>
-        <h2 className={styles.heading}>{TEXTS.profile.demoTitle}</h2>
-        <p className={styles.text}>{TEXTS.profile.demoText}</p>
-        {hasDemo ? (
-          <Button variant="secondary" fullWidth loading={removeDemo.isPending} onClick={() => removeDemo.mutate()}>{TEXTS.profile.removeDemo}</Button>
-        ) : (
-          <Button variant="secondary" fullWidth loading={loadDemo.isPending} onClick={() => loadDemo.mutate()}>{TEXTS.profile.loadDemo}</Button>
-        )}
-      </section>
-      <Button variant="ghost" icon="logout" fullWidth onClick={() => void signOut()}>{TEXTS.profile.signOut}</Button>
+      <ScreenHeader title={T.title} />
+      <ProfileIdentity name={name} email={user?.email ?? ''} />
+
+      <SettingsGroup title={T.sections.account}>
+        <SettingsRow label={T.name} value={fullName || T.notSet} onClick={() => setSheet('name')} />
+        <SettingsRow label={T.email} value={user?.email} onClick={() => setSheet('email')} />
+        <SettingsRow label={T.password} value={PASSWORD_MASK} onClick={() => setSheet('password')} />
+      </SettingsGroup>
+
+      <SettingsGroup title={T.sections.preferences}>
+        <SettingsRow label={T.theme}><ThemePicker /></SettingsRow>
+        <SettingsRow label={T.language}><LanguagePicker /></SettingsRow>
+      </SettingsGroup>
+
+      <SettingsGroup title={T.sections.info}>
+        <SettingsRow label={T.terms} onClick={() => navigate(legalPath(LegalDoc.Terms))} />
+        <SettingsRow label={T.privacy} onClick={() => navigate(legalPath(LegalDoc.Privacy))} />
+      </SettingsGroup>
+
+      <SettingsGroup title={T.sections.demo}>
+        <SettingsRow label={T.demoTitle}>
+          <p className={styles.hint}>{T.demoText}</p>
+          {hasDemo ? (
+            <Button variant="secondary" fullWidth loading={removeDemo.isPending} onClick={() => removeDemo.mutate()}>{T.removeDemo}</Button>
+          ) : (
+            <Button variant="secondary" fullWidth loading={loadDemo.isPending} onClick={() => loadDemo.mutate()}>{T.loadDemo}</Button>
+          )}
+        </SettingsRow>
+      </SettingsGroup>
+
+      <SettingsGroup title={T.sections.session}>
+        <SettingsRow label={T.signOut} onClick={() => void signOut()} />
+        <SettingsRow label={T.deleteAccount} danger onClick={() => setSheet('delete')} />
+      </SettingsGroup>
+
+      {sheet === 'name' && <NameSheet initial={name} onClose={close} />}
+      {sheet === 'email' && <EmailSheet onClose={close} />}
+      {sheet === 'password' && <PasswordSheet onClose={close} />}
+      {sheet === 'delete' && <DeleteAccountSheet onClose={close} />}
     </>
   );
 }
