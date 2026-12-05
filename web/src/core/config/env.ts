@@ -7,5 +7,6 @@ const required = (key: string): string => {
 export const ENV = {
   supabaseUrl: required('VITE_SUPABASE_URL'),
   supabaseAnonKey: required('VITE_SUPABASE_ANON_KEY'),
-  apiUrl: required('VITE_API_URL').replace(/\/$/, ''),
+  /** Optionnelle : sans backend, seules les fonctions IA sont indisponibles. */
+  apiUrl: ((import.meta.env.VITE_API_URL as string | undefined) ?? '').replace(/\/$/, ''),
 } as const;
