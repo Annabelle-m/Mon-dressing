@@ -1,0 +1,6 @@
+.section { display: flex; flex-direction: column; gap: var(--space-2); }
+.title { font-size: var(--font-size-md); }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); }
+.tile { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+.image { width: 100%; aspect-ratio: 1; object-fit: contain; padding: var(--space-1); box-sizing: border-box; background: var(--color-surface); border-radius: var(--radius-sm); mix-blend-mode: multiply; }
+.name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--font-size-xs); color: var(--color-text-muted); }

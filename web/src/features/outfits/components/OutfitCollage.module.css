@@ -1,0 +1,2 @@
+.board { position: relative; width: 100%; aspect-ratio: 5 / 7; overflow: hidden; background: var(--color-surface); border-radius: var(--radius-lg); }
+.piece { position: absolute; object-fit: contain; mix-blend-mode: multiply; filter: drop-shadow(0 6px 8px rgba(74, 44, 35, 0.18)); }

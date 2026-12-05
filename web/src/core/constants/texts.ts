@@ -112,6 +112,7 @@ export const TEXTS = {
     composeTitle: 'Composer une tenue',
     saveOutfit: 'Enregistrer ma tenue',
     removePiece: 'Retirer',
+    pieces: 'Les pièces',
     detailsTitle: 'Ma tenue',
     composeHint: 'Touchez les pièces de votre dressing à inclure dans la tenue.',
     composeMinPieces: 'Choisissez au moins 2 pièces.',

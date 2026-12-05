@@ -66,6 +66,7 @@ export function CreateOutfitScreen() {
           <OutfitCard
             key={draftKey(draft)}
             outfit={draft}
+            visual="collage"
             garments={resolveGarments(draft.garmentIds, garments)}
             actions={
               <>
