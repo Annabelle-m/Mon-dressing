@@ -4,6 +4,7 @@ import {
   STUDIO_TARGET_LUMA, STUDIO_WIDTH_PX,
 } from '@/core/constants/photoStudio';
 import { IMAGE_MIME_JPEG } from '@/core/constants/limits';
+import { cleanCutout } from './cutoutMask';
 
 const LUMA = { r: 0.299, g: 0.587, b: 0.114 };
 const HISTOGRAM_SIZE = 256;
@@ -86,11 +87,10 @@ export async function renderOnWhite(cutout: Blob, studio: boolean): Promise<Blob
   const source = createCanvas(bitmap.width, bitmap.height);
   source.context.drawImage(bitmap, 0, 0);
   const pixels = source.context.getImageData(0, 0, bitmap.width, bitmap.height);
+  cleanCutout(pixels);
   const box = visibleBox(pixels);
-  if (studio) {
-    brighten(pixels);
-    source.context.putImageData(pixels, 0, 0);
-  }
+  if (studio) brighten(pixels);
+  source.context.putImageData(pixels, 0, 0);
 
   const { canvas, context } = createCanvas(STUDIO_WIDTH_PX, STUDIO_HEIGHT_PX);
   context.fillStyle = STUDIO_BACKGROUND;

@@ -19,4 +19,9 @@ export const STUDIO_SHADOW_OPACITY = 0.1;
 export const STUDIO_SHADOW_HEIGHT_RATIO = 0.05;
 
 /** Modèle de détourage exécuté dans le navigateur (la photo ne quitte pas le téléphone). */
-export const CUTOUT_MODEL = 'isnet_fp16';
+/** Version la plus précise du modèle (plus lourde à télécharger la première fois). */
+export const CUTOUT_MODEL = 'isnet';
+
+/** Transparence du modèle : en dessous de LOW le pixel est supprimé, au-dessus de HIGH il est pleinement opaque. */
+export const MASK_EDGE_LOW = 0.5;
+export const MASK_EDGE_HIGH = 0.9;

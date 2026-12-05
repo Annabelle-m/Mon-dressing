@@ -139,8 +139,9 @@ OUTER_CATEGORIES = (Category.JACKET, Category.COAT)
 
 
 class Season(str, Enum):
+    SPRING = "spring"
     SUMMER = "summer"
-    MID_SEASON = "mid_season"
+    AUTUMN = "autumn"
     WINTER = "winter"
 
 

@@ -26,6 +26,6 @@ export const labels: Labels = {
     denim: 'デニム', kaki: 'カーキ', bleu: 'ブルー', vert: 'グリーン', rouge: 'レッド', bordeaux: 'ボルドー', rose: 'ピンク', jaune: 'イエロー',
     orange: 'オレンジ', violet: 'パープル', multicolore: 'マルチカラー',
   },
-  season: { summer: '夏', mid_season: '春秋', winter: '冬' },
+  season: { spring: '春', summer: '夏', autumn: '秋', winter: '冬' },
   occasion: { work: '仕事', city: '街歩き', evening: '夜', casual: 'カジュアル', event: 'イベント', beach: 'ビーチ' },
 };

@@ -26,6 +26,6 @@ export const labels: Labels = {
     denim: 'Denim', kaki: 'Khaki', bleu: 'Blue', vert: 'Green', rouge: 'Red', bordeaux: 'Burgundy', rose: 'Pink', jaune: 'Yellow',
     orange: 'Orange', violet: 'Purple', multicolore: 'Multicolor',
   },
-  season: { summer: 'Summer', mid_season: 'Mid-season', winter: 'Winter' },
+  season: { spring: 'Spring', summer: 'Summer', autumn: 'Autumn', winter: 'Winter' },
   occasion: { work: 'Work', city: 'City', evening: 'Evening', casual: 'Casual', event: 'Event', beach: 'Beach' },
 };

@@ -67,13 +67,13 @@ def art(kind, c):
 
 # (slug, nom, marque, taille, catégorie, sous-catégorie, couleur (nom), hex, formalité, saisons, occasions)
 ITEMS = [
-    ("tee-blanc", "T-shirt blanc basique", "Uniqlo", "M", "tops", "tshirt_short", "blanc", "#FFFFFF", 2, ["summer", "mid_season"], ["casual", "city"]),
-    ("tee-marine-ml", "T-shirt marinière", "Petit Bateau", "M", "tops", "tshirt_long", "marine", "#2B3A67", 2, ["mid_season", "winter"], ["casual", "city"]),
+    ("tee-blanc", "T-shirt blanc basique", "Uniqlo", "M", "tops", "tshirt_short", "blanc", "#FFFFFF", 2, ["summer", "spring", "autumn"], ["casual", "city"]),
+    ("tee-marine-ml", "T-shirt marinière", "Petit Bateau", "M", "tops", "tshirt_long", "marine", "#2B3A67", 2, ["spring", "autumn", "winter"], ["casual", "city"]),
     ("debardeur-beige", "Débardeur côtelé", "Zara", "S", "tops", "tank", "beige", "#D9C3A5", 2, ["summer"], ["casual", "beach"]),
     ("pull-camel", "Pull en maille camel", "Maje", "M", "sweater", None, "camel", "#B98A5B", 3, [], ["city", "work"]),
     ("sweat-gris", "Sweat gris chiné", "Nike", "M", "sweatshirt", None, "gris", "#A7A7AD", 1, [], ["casual"]),
     ("veste-noire", "Blazer noir", "Sandro", "38", "jacket", None, "noir", "#262626", 4, [], ["work", "evening"]),
-    ("veste-jean", "Veste en jean", "Levi's", "M", "jacket", None, "denim", "#5C7BA6", 2, ["summer", "mid_season"], ["casual", "city"]),
+    ("veste-jean", "Veste en jean", "Levi's", "M", "jacket", None, "denim", "#5C7BA6", 2, ["summer", "spring", "autumn"], ["casual", "city"]),
     ("pantalon-noir", "Pantalon tailleur noir", "Zara", "38", "pants", None, "noir", "#2A2A2A", 4, [], ["work", "evening"]),
     ("pantalon-beige", "Pantalon fluide beige", "Mango", "38", "pants", None, "beige", "#D6C2A3", 3, [], ["city", "work"]),
     ("jean-brut", "Jean droit brut", "Levi's", "28", "jeans", None, "denim", "#3F5A82", 2, [], ["casual", "city"]),
@@ -85,8 +85,8 @@ ITEMS = [
     ("sac-marron", "Sac cabas cuir", "Longchamp", "", "accessories", "bag", "marron", "#7A4B2E", 3, [], ["work", "city"]),
     ("ceinture-noire", "Ceinture en cuir", "Zara", "85", "accessories", "belt", "noir", "#2C2C2C", 3, [], ["work", "city"]),
     ("bonnet-creme", "Bonnet en laine", "Uniqlo", "", "accessories", "beanie", "creme", "#EDE2CC", 1, ["winter"], ["casual"]),
-    ("casquette-marine", "Casquette", "New Era", "", "accessories", "cap", "marine", "#2B3A67", 1, ["summer", "mid_season"], ["casual", "beach"]),
-    ("lunettes-ecaille", "Lunettes de soleil", "Ray-Ban", "", "accessories", "glasses", "marron", "#4A2C23", 2, ["summer", "mid_season"], ["casual", "city", "beach"]),
+    ("casquette-marine", "Casquette", "New Era", "", "accessories", "cap", "marine", "#2B3A67", 1, ["summer", "spring", "autumn"], ["casual", "beach"]),
+    ("lunettes-ecaille", "Lunettes de soleil", "Ray-Ban", "", "accessories", "glasses", "marron", "#4A2C23", 2, ["summer", "spring", "autumn"], ["casual", "city", "beach"]),
     ("boucles-or", "Boucles d'oreilles dorées", "Agatha", "", "accessories", "earrings", "jaune", "#D4AF37", 3, [], ["evening", "event"]),
     ("bague-argent", "Bague argentée", "Pandora", "52", "accessories", "ring", "gris", "#C0C0C8", 3, [], ["evening", "city"]),
     ("collier-or", "Collier pendentif", "Agatha", "", "accessories", "necklace", "jaune", "#D4AF37", 3, [], ["evening", "event"]),

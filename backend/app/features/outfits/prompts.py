@@ -4,7 +4,7 @@ from app.features.morphology.advice import describe_morphology
 from app.features.morphology.schemas import Morphology
 from app.features.outfits.generator import Candidate
 
-SEASON_LABELS_FR = {Season.SUMMER: "l'été", Season.MID_SEASON: "la mi-saison", Season.WINTER: "l'hiver"}
+SEASON_LABELS_FR = {Season.SPRING: "le printemps", Season.SUMMER: "l'été", Season.AUTUMN: "l'automne", Season.WINTER: "l'hiver"}
 
 DESCRIBE_INSTRUCTIONS = """Pour chaque tenue ci-dessous, écris un titre court (3 mots max) et une description d'une phrase,
 dans un ton élégant et chaleureux, qui évoque la saison ({season}) et explique en une idée pourquoi la tenue la met en valeur

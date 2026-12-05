@@ -67,7 +67,7 @@ def test_generation_favours_flattering_outfits():
         piece("shoes", Category.SHOES, colors=("noir",)),
     ]
     morphology = Morphology(downplay=[BodyPart.BELLY])
-    candidates = build_candidates(garments, Season.MID_SEASON, None, random.Random(1), morphology=morphology)
+    candidates = build_candidates(garments, Season.SPRING, None, random.Random(1), morphology=morphology)
     best = select_top(candidates, 1, random.Random(1))[0]
     assert "crop" not in {g.id for g in best.garments}
 

@@ -16,7 +16,7 @@ export const DEMO_GARMENTS: DemoGarment[] = [
     "formality": 2,
     "seasons": [
       "summer",
-      "mid_season"
+      "spring", "autumn"
     ],
     "occasions": [
       "casual",
@@ -35,7 +35,7 @@ export const DEMO_GARMENTS: DemoGarment[] = [
     ],
     "formality": 2,
     "seasons": [
-      "mid_season",
+      "spring", "autumn",
       "winter"
     ],
     "occasions": [
@@ -125,7 +125,7 @@ export const DEMO_GARMENTS: DemoGarment[] = [
     "formality": 2,
     "seasons": [
       "summer",
-      "mid_season"
+      "spring", "autumn"
     ],
     "occasions": [
       "casual",
@@ -340,7 +340,7 @@ export const DEMO_GARMENTS: DemoGarment[] = [
     "formality": 1,
     "seasons": [
       "summer",
-      "mid_season"
+      "spring", "autumn"
     ],
     "occasions": [
       "casual",
@@ -360,7 +360,7 @@ export const DEMO_GARMENTS: DemoGarment[] = [
     "formality": 2,
     "seasons": [
       "summer",
-      "mid_season"
+      "spring", "autumn"
     ],
     "occasions": [
       "casual",

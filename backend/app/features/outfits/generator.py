@@ -21,7 +21,7 @@ SCORE_JITTER = 8.0
 LAYERING_PROBABILITY = 0.5
 
 # Probabilité d'ajouter une veste ou un manteau selon la saison.
-OUTER_PROBABILITY: dict[Season, float] = {Season.SUMMER: 0.1, Season.MID_SEASON: 0.7, Season.WINTER: 1.0}
+OUTER_PROBABILITY: dict[Season, float] = {Season.SPRING: 0.6, Season.SUMMER: 0.1, Season.AUTUMN: 0.8, Season.WINTER: 1.0}
 # Superposition d'un pull/sweat sur un haut léger, seulement quand il fait froid.
 LAYERING_SEASONS = frozenset({Season.WINTER})
 LAYER_CATEGORIES = (Category.SWEATER, Category.SWEATSHIRT)

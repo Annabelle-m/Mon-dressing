@@ -139,7 +139,7 @@ export const COLOR_OPTIONS: ReadonlyArray<{ value: string; label: string; hex: s
   { value: 'multicolore', label: LABELS.color.multicolore, hex: 'conic-gradient(#e0555f, #e6c34a, #3e8e5a, #3b6fd4, #7a4fa3, #e0555f)' },
 ];
 
-export const Season = { Summer: 'summer', MidSeason: 'mid_season', Winter: 'winter' } as const;
+export const Season = { Spring: 'spring', Summer: 'summer', Autumn: 'autumn', Winter: 'winter' } as const;
 export type Season = (typeof Season)[keyof typeof Season];
 export const SEASON_LABELS: Record<Season, string> = LABELS.season;
 

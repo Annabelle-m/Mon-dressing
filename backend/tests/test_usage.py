@@ -66,6 +66,6 @@ def test_generation_puts_underused_piece_forward():
     ]
     liked = [["fav_top", "pants", "shoes"]] * 4
     boost = UsageBoost(compute_usage(garments, liked, []), len(liked))
-    candidates = build_candidates(garments, Season.MID_SEASON, None, random.Random(3), boost=boost)
+    candidates = build_candidates(garments, Season.SPRING, None, random.Random(3), boost=boost)
     best = max(candidates, key=lambda c: c.score)
     assert "rare_top" in {g.id for g in best.garments}

@@ -28,7 +28,7 @@ Defined in `supabase/schema.sql`.
 | category | text | `top`, `bottom`, `dress`, `outerwear`, `shoes`, `bag` |
 | colors | text[] | values from a fixed palette |
 | formality | smallint | 1 (very casual) to 5 (very formal) |
-| seasons | text[] | `summer`, `mid_season`, `winter` |
+| seasons | text[] | `spring`, `summer`, `autumn`, `winter` |
 | occasions | text[] | `work`, `city`, `evening`, `casual`, `event` |
 | image_path | text | path in the `garments` bucket |
 | created_at | timestamptz | |
@@ -65,7 +65,7 @@ Multipart upload (`file`: jpeg, png or webp, 5 MB max). Returns the detected gar
   "category": "outerwear",
   "colors": ["marron"],
   "formality": 4,
-  "seasons": ["mid_season", "winter"],
+  "seasons": ["autumn", "winter"],
   "occasions": ["work", "city"]
 }
 ```

@@ -18,7 +18,7 @@ WARDROBE = [
 
 
 def candidates(taste=None, tries=300):
-    return build_candidates(WARDROBE, Season.MID_SEASON, None, random.Random(1), tries=tries, taste=taste)
+    return build_candidates(WARDROBE, Season.SPRING, None, random.Random(1), tries=tries, taste=taste)
 
 
 def test_disliked_outfit_is_never_proposed_again():

@@ -113,8 +113,9 @@ export const labels: Labels = {
     multicolore: 'Multicolore',
   },
   season: {
+    spring: 'Printemps',
     summer: 'Été',
-    mid_season: 'Mi-saison',
+    autumn: 'Automne',
     winter: 'Hiver',
   },
   occasion: {

@@ -48,7 +48,7 @@ def test_cannot_build_without_bottom_or_dress():
 def test_generates_distinct_top_outfits():
     garments = [make(f"t{i}", Category.TOPS) for i in range(4)] + [make(f"b{i}", Category.PANTS) for i in range(3)]
     garments += [make("s", Category.SHOES)]
-    candidates = build_candidates(garments, Season.MID_SEASON, None, random.Random(1))
+    candidates = build_candidates(garments, Season.SPRING, None, random.Random(1))
     top = select_top(candidates, 3)
     assert len(top) == 3
     assert len({c.base_id for c in top}) == 3
@@ -84,14 +84,18 @@ def test_at_most_one_accessory_per_type():
     garments = [make("t", Category.TOPS), make("p", Category.PANTS)] + [
         make(f"bag{i}", Category.ACCESSORIES, subcategory=Subcategory.BAG) for i in range(5)
     ]
-    for candidate in build_candidates(garments, Season.MID_SEASON, None, random.Random(6)):
+    for candidate in build_candidates(garments, Season.SPRING, None, random.Random(6)):
         assert sum(1 for g in candidate.garments if g.category == Category.ACCESSORIES) <= 1
 
 
 def test_current_season_by_month():
     assert current_season(date(2026, 7, 1)) == Season.SUMMER
     assert current_season(date(2026, 1, 1)) == Season.WINTER
-    assert current_season(date(2026, 4, 1)) == Season.MID_SEASON
+    assert current_season(date(2026, 4, 1)) == Season.SPRING
+    assert current_season(date(2026, 10, 1)) == Season.AUTUMN
+    assert current_season(date(2026, 12, 1)) == Season.WINTER
+    assert current_season(date(2026, 3, 1)) == Season.SPRING
+    assert current_season(date(2026, 9, 1)) == Season.AUTUMN
 
 
 def test_inactive_pieces_are_never_selected():
@@ -99,12 +103,12 @@ def test_inactive_pieces_are_never_selected():
         make("t1", Category.TOPS), make("t2", Category.TOPS, is_active=False),
         make("p", Category.PANTS), make("s", Category.SHOES),
     ]
-    candidates = build_candidates(garments, Season.MID_SEASON, None, random.Random(7))
+    candidates = build_candidates(garments, Season.SPRING, None, random.Random(7))
     assert candidates and all("t2" not in c.key for c in candidates)
 
 
 def test_select_top_varies_between_runs():
     garments = [make(f"t{i}", Category.TOPS) for i in range(6)] + [make(f"p{i}", Category.PANTS) for i in range(4)]
-    candidates = build_candidates(garments, Season.MID_SEASON, None, random.Random(8))
+    candidates = build_candidates(garments, Season.SPRING, None, random.Random(8))
     picks = {select_top(candidates, 1, random.Random(seed))[0].key for seed in range(20)}
     assert len(picks) > 1
