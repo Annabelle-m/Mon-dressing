@@ -1,4 +1,4 @@
-.card { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4); background: var(--color-bg); border-radius: var(--radius-lg); box-shadow: var(--shadow-soft); }
+.card { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4); background: var(--color-card); border-radius: var(--radius-lg); box-shadow: var(--shadow-soft); }
 .thumbs { display: flex; gap: var(--space-2); overflow-x: auto; }
 .thumb { flex: none; width: 4.5rem; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius-sm); background: var(--color-surface); }
 .title { font-size: var(--font-size-lg); }

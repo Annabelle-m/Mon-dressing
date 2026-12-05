@@ -23,6 +23,8 @@
   --color-card: var(--color-white);
   --color-board: var(--color-beige);
   --color-overlay: rgba(74, 44, 35, 0.45);
+  --color-on-image: #fff7f0;
+  --color-image-shade: rgba(74, 44, 35, 0.8);
   --color-danger: #b3261e;
 
   /* Typographie */
