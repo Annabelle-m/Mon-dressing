@@ -50,6 +50,7 @@
   /* Layout */
   --app-max-width: 480px;
   --nav-height: 4rem;
+  --z-nav: 10;
   --control-height: 3.25rem;
   --transition-fast: 150ms ease;
 }

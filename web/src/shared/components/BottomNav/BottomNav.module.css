@@ -1,5 +1,5 @@
 .nav {
-  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); z-index: var(--z-nav);
   width: 100%; max-width: var(--app-max-width); height: var(--nav-height);
   display: flex; justify-content: space-around; align-items: center;
   background: var(--color-bg); border-top: 1px solid var(--color-border);
