@@ -11,3 +11,4 @@ export const OUTFIT_THUMBNAILS_MAX = 5;
 export const MIN_OUTFIT_PIECES = 2;
 export const DEMO_IMAGE_PREFIX = '/demo/';
 export const HOME_RECENT_COUNT = 8;
+export const OUTFIT_TITLE_MAX_LENGTH = 60;

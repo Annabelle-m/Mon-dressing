@@ -40,6 +40,11 @@ export async function setFavorite(id: string, isFavorite: boolean): Promise<void
   if (error) throw error;
 }
 
+export async function renameOutfit(id: string, title: string): Promise<void> {
+  const { error } = await supabase.from(TABLE).update({ title }).eq('id', id);
+  if (error) throw error;
+}
+
 export async function deleteOutfit(id: string): Promise<void> {
   const { error } = await supabase.from(TABLE).delete().eq('id', id);
   if (error) throw error;

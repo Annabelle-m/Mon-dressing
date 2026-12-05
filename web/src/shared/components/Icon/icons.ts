@@ -10,6 +10,8 @@ export const ICON_PATHS = {
   chat: 'M4 5h16v11H9l-5 4z',
   camera: 'M4 8h4l1.5-2h5L16 8h4v11H4zM12 16.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
   logout: 'M9 4H4v16h5M16 8l4 4-4 4M20 12H9',
+  edit: 'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',
+  check: 'M5 12.5l4.5 4.5L19 7',
   trash: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',
 } as const;
 
