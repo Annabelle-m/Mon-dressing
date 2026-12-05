@@ -1,0 +1,2 @@
+.error { color: var(--color-danger); font-size: var(--font-size-sm); }
+.actions { display: flex; align-items: center; gap: var(--space-3); }

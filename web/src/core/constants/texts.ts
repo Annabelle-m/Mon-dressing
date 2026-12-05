@@ -2,7 +2,7 @@
 export const TEXTS = {
   appName: 'Mon Dressing',
   nav: { home: 'Accueil', wardrobe: 'Dressing', stylist: 'Styliste', favorites: 'Favoris', profile: 'Profil' },
-  common: { loading: 'Chargement…', retry: 'Réessayer', error: 'Une erreur est survenue.', cancel: 'Annuler', save: 'Enregistrer', delete: 'Supprimer', back: 'Retour' },
+  common: { loading: 'Chargement…', retry: 'Réessayer', error: 'Une erreur est survenue.', cancel: 'Annuler', save: 'Enregistrer', delete: 'Supprimer', back: 'Retour', close: 'Fermer' },
   auth: {
     tagline: 'Votre dressing. Votre style. Votre styliste IA.',
     email: 'Adresse email',
@@ -109,6 +109,8 @@ export const TEXTS = {
     compose: 'Composer moi-même',
     generateAi: 'Générer par IA',
     composeTitle: 'Composer une tenue',
+    saveOutfit: 'Enregistrer ma tenue',
+    detailsTitle: 'Ma tenue',
     composeHint: 'Touchez les pièces de votre dressing à inclure dans la tenue.',
     composeMinPieces: 'Choisissez au moins 2 pièces.',
     titleLabel: 'Nom de la tenue',
