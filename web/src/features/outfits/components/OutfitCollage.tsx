@@ -1,13 +1,13 @@
 import { useMemo } from 'react';
 import type { Garment } from '@/features/wardrobe/types';
-import { layoutCollage } from '../collageLayout';
+import { boardAspectRatio, layoutCollage } from '../collageLayout';
 import styles from './OutfitCollage.module.css';
 
 /** Visuel de la tenue façon planche de tendance, pour mieux se projeter. */
 export function OutfitCollage({ garments }: { garments: Garment[] }) {
   const placements = useMemo(() => layoutCollage(garments), [garments]);
   return (
-    <div className={styles.board}>
+    <div className={styles.board} style={{ aspectRatio: boardAspectRatio(placements.length) }}>
       {placements.map(({ garment, rect }) => (
         <img
           key={garment.id}

@@ -90,3 +90,16 @@ export function layoutCollage(garments: Garment[]): Placement[] {
   }
   return placements;
 }
+
+const FULL_BOARD_RATIO = 5 / 7;
+const MEDIUM_BOARD_RATIO = 5 / 6;
+const COMPACT_BOARD_RATIO = 1;
+const COMPACT_MAX_PIECES = 5;
+const MEDIUM_MAX_PIECES = 7;
+
+/** Moins il y a de pièces, plus la planche est courte : pas de grand vide autour des pièces. */
+export function boardAspectRatio(pieceCount: number): number {
+  if (pieceCount <= COMPACT_MAX_PIECES) return COMPACT_BOARD_RATIO;
+  if (pieceCount <= MEDIUM_MAX_PIECES) return MEDIUM_BOARD_RATIO;
+  return FULL_BOARD_RATIO;
+}
