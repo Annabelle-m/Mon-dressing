@@ -12,7 +12,6 @@ export const ICON_PATHS = {
   logout: 'M9 4H4v16h5M16 8l4 4-4 4M20 12H9',
   edit: 'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',
   check: 'M5 12.5l4.5 4.5L19 7',
-  outfit: 'M8 3L3 6l2 5 3-1v11h8V10l3 1 2-5-5-3a4 4 0 0 1-8 0z',
   close: 'M6 6l12 12M18 6L6 18',
   trash: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',
 } as const;

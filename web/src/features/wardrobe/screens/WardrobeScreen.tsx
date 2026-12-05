@@ -42,7 +42,7 @@ export function WardrobeScreen() {
           <>
             {garments.length > 0 && (
               <button type="button" className={screenHeaderStyles.iconButton} onClick={toggleSelecting} aria-pressed={selecting} aria-label={selecting ? TEXTS.wardrobe.cancelSelect : TEXTS.wardrobe.select}>
-                <Icon name={selecting ? 'close' : 'outfit'} />
+                <Icon name={selecting ? 'close' : 'hanger'} />
               </button>
             )}
             <button type="button" className={screenHeaderStyles.iconButton} onClick={() => navigate(ROUTES.wardrobeAdd)} aria-label={TEXTS.wardrobe.addTitle}>
