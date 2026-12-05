@@ -6,6 +6,8 @@ import { VitePWA } from 'vite-plugin-pwa';
 const APP_NAME = 'Mon Dressing';
 const THEME_COLOR = '#6E1F2E';
 const BACKGROUND_COLOR = '#FAF3EC';
+/** Moteur de détourage (chargé à la demande) : trop lourd pour être mis en cache à l'installation. */
+const PRECACHE_IGNORED = ['**/*.wasm', '**/ort*'];
 
 export default defineConfig({
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
@@ -13,6 +15,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
+      workbox: { globIgnores: PRECACHE_IGNORED },
       manifest: {
         name: APP_NAME,
         short_name: APP_NAME,
