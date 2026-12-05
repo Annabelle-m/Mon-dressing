@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from 'react';
+import { useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import {
   CATEGORY_LABELS, CATEGORY_ORDER, OCCASION_LABELS, SEASON_LABELS,
   SUBCATEGORIES, SUBCATEGORY_LABELS, type Occasion, type Season,
@@ -21,7 +21,9 @@ const toggle = <T,>(list: T[], value: T): T[] => (list.includes(value) ? list.fi
 const entries = <T extends string>(labels: Record<T, string>) => (Object.keys(labels) as T[]).map((value) => ({ value, label: labels[value] }));
 
 interface GarmentFormProps {
-  previewUrl: string;
+  previewUrl?: string;
+  /** Remplace l'aperçu simple (ex. choix entre plusieurs versions de la photo). */
+  renderPhoto?: (draft: Pick<NewGarment, 'name' | 'isActive'>) => ReactNode;
   initial: NewGarment;
   saving: boolean;
   submitLabel?: string;
@@ -29,7 +31,7 @@ interface GarmentFormProps {
   onCancel: () => void;
 }
 
-export function GarmentForm({ previewUrl, initial, saving, submitLabel = TEXTS.common.save, onSubmit, onCancel }: GarmentFormProps) {
+export function GarmentForm({ previewUrl = '', renderPhoto, initial, saving, submitLabel = TEXTS.common.save, onSubmit, onCancel }: GarmentFormProps) {
   const [draft, setDraft] = useState<NewGarment>(initial);
   const { data: garments = [] } = useGarments();
   const wardrobeBrands = useMemo(() => garments.map((g) => g.brand), [garments]);
@@ -43,7 +45,7 @@ export function GarmentForm({ previewUrl, initial, saving, submitLabel = TEXTS.c
 
   return (
     <form className={styles.form} onSubmit={handleSubmit}>
-      <GarmentPhoto url={previewUrl} alt={draft.name} inactive={!draft.isActive} />
+      {renderPhoto?.(draft) ?? <GarmentPhoto url={previewUrl} alt={draft.name} inactive={!draft.isActive} />}
       <Switch label={TEXTS.wardrobe.active} description={TEXTS.wardrobe.activeHint} checked={draft.isActive} onChange={(isActive) => patch({ isActive })} />
 
       <FormSection title={TEXTS.wardrobe.sectionInfo}>

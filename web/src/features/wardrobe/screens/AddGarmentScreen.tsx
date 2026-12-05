@@ -1,4 +1,4 @@
-import { useEffect, useState, type ChangeEvent } from 'react';
+import { useState, type ChangeEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FORMALITY_DEFAULT, GarmentCategory } from '@/core/constants/garment';
 import { ROUTES } from '@/core/constants/routes';
@@ -8,7 +8,9 @@ import { Icon } from '@/shared/components/Icon/Icon';
 import { ScreenHeader } from '@/shared/components/ScreenHeader/ScreenHeader';
 import { ScreenMessage } from '@/shared/components/ScreenMessage/ScreenMessage';
 import { GarmentForm } from '../components/GarmentForm';
+import { PhotoVersionPicker } from '../components/PhotoVersionPicker';
 import { useAnalyzeGarment, useCreateGarment } from '../hooks';
+import { usePhotoVersions } from '../photo/usePhotoVersions';
 import type { NewGarment } from '../types';
 import styles from './AddGarmentScreen.module.css';
 
@@ -25,46 +27,43 @@ const EMPTY_GARMENT: NewGarment = {
   occasions: [],
 };
 
-interface Picked {
-  image: Blob;
-  previewUrl: string;
-}
-
 export function AddGarmentScreen() {
   const navigate = useNavigate();
   const analyze = useAnalyzeGarment();
   const create = useCreateGarment();
-  const [picked, setPicked] = useState<Picked | null>(null);
-
-  useEffect(() => () => { if (picked) URL.revokeObjectURL(picked.previewUrl); }, [picked]);
+  const [original, setOriginal] = useState<Blob | null>(null);
+  /** Version de la photo choisie (studio, détourée ou originale) : c'est elle qui est enregistrée. */
+  const [image, setImage] = useState<Blob | null>(null);
+  const photo = usePhotoVersions(original);
 
   const handleFile = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (!file) return;
-    const image = await resizeImage(file);
-    setPicked({ image, previewUrl: URL.createObjectURL(image) });
-    analyze.mutate(image);
+    const resized = await resizeImage(file);
+    setOriginal(resized);
+    setImage(resized);
+    analyze.mutate(resized);
   };
 
   const handleSubmit = (garment: NewGarment) =>
-    create.mutate({ garment, image: picked!.image }, { onSuccess: () => navigate(ROUTES.wardrobe) });
+    create.mutate({ garment, image: image ?? original! }, { onSuccess: () => navigate(ROUTES.wardrobe) });
 
   return (
     <>
       <ScreenHeader title={TEXTS.wardrobe.addTitle} showBack />
-      {!picked && (
+      {!original && (
         <label className={styles.picker}>
           <Icon name="camera" size={36} />
           <span>{TEXTS.wardrobe.pickPhoto}</span>
           <input className={styles.hidden} type="file" accept="image/*" capture="environment" onChange={handleFile} />
         </label>
       )}
-      {picked && analyze.isPending && <ScreenMessage>{TEXTS.wardrobe.analyzing}</ScreenMessage>}
-      {picked && !analyze.isPending && (
+      {original && analyze.isPending && <ScreenMessage>{TEXTS.wardrobe.analyzing}</ScreenMessage>}
+      {original && !analyze.isPending && (
         <>
           {analyze.isError && <p className={styles.notice}>{TEXTS.wardrobe.analyzeFailed}</p>}
           <GarmentForm
-            previewUrl={picked.previewUrl}
+            renderPhoto={(draft) => <PhotoVersionPicker photo={photo} alt={draft.name} inactive={!draft.isActive} onChange={setImage} />}
             initial={{ ...EMPTY_GARMENT, ...analyze.data }}
             saving={create.isPending}
             onSubmit={handleSubmit}

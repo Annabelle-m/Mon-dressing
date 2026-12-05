@@ -66,6 +66,12 @@ export const ui: Ui = {
     hint: 'Oft abgelehnt, nie geliebt. Verkaufen oder spenden?',
     empty: 'Keine vergessenen Teile: Dein ganzer Schrank bekommt seine Chance.',
   },
+  photoStudio: {
+    title: 'Foto',
+    processing: 'Foto wird vorbereitet…',
+    failed: 'Freistellen nicht möglich: Das Originalfoto wird verwendet.',
+    versions: { studio: 'Studio', cutout: 'Freigestellt', original: 'Original' },
+  },
   wardrobe: {
     title: 'Mein Kleiderschrank',
     allCategories: 'Alle Kategorien',

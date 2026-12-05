@@ -6,6 +6,7 @@ from fastapi import HTTPException, status
 from app.core.constants import COLOR_PALETTE, FORMALITY_DEFAULT, FORMALITY_MAX, FORMALITY_MIN, SUBCATEGORIES_BY_CATEGORY, Category, Occasion, Season, Subcategory
 from app.core.gemini import GeminiClient
 from app.core.messages import Msg
+from app.features.garments.brand import clean_brand
 from app.features.garments.prompts import ANALYZE_GARMENT_PROMPT
 from app.features.garments.schemas import GarmentAnalysis
 
@@ -40,6 +41,7 @@ def sanitize_analysis(raw: Any) -> GarmentAnalysis:
     category = Category(raw["category"])
     return GarmentAnalysis(
         name=str(raw.get("name") or DEFAULT_NAME),
+        brand=clean_brand(raw.get("brand")),
         category=category,
         subcategory=_subcategory(category, raw.get("subcategory")),
         colors=colors,

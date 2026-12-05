@@ -14,6 +14,7 @@ _SUBCATEGORY_HELP = "; ".join(
 ANALYZE_GARMENT_PROMPT = f"""Tu analyses la photo d'un vêtement ou accessoire pour un dressing numérique.
 Réponds uniquement avec un objet JSON ayant ces clés :
 - "name": nom court en français (ex: "Blazer marron")
+- "brand": marque uniquement si elle est lisible sur la photo (étiquette, logo, inscription), sinon "" (ne la devine jamais)
 - "category": une valeur parmi [{_values(Category)}]
 - "subcategory": une valeur parmi [{_SUBCATEGORY_HELP}] correspondant à la catégorie, sinon null
 - "colors": liste (1 à 3) de couleurs parmi [{", ".join(COLOR_PALETTE)}]

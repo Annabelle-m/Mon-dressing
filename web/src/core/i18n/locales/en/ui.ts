@@ -66,6 +66,12 @@ export const ui: Ui = {
     hint: 'Often rejected, never loved. Consider selling or donating them.',
     empty: 'No forgotten pieces: your whole wardrobe gets its chance.',
   },
+  photoStudio: {
+    title: 'Photo',
+    processing: 'Preparing your photo…',
+    failed: 'Cut-out failed: the original photo will be used.',
+    versions: { studio: 'Studio', cutout: 'Cut out', original: 'Original' },
+  },
   wardrobe: {
     title: 'My wardrobe',
     allCategories: 'All categories',

@@ -66,6 +66,12 @@ export const ui: Ui = {
     hint: 'よく却下され、お気に入りにならないアイテムです。売るか寄付を検討しましょう。',
     empty: '忘れられたアイテムはありません。',
   },
+  photoStudio: {
+    title: '写真',
+    processing: '写真を準備しています…',
+    failed: '切り抜きできませんでした。元の写真を使用します。',
+    versions: { studio: 'スタジオ', cutout: '切り抜き', original: '元の写真' },
+  },
   wardrobe: {
     title: 'マイクローゼット',
     allCategories: 'すべてのカテゴリ',

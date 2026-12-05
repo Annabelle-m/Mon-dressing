@@ -64,6 +64,12 @@ export const ui = {
     hint: 'Souvent refusées, jamais aimées. Pensez à les vendre ou les donner.',
     empty: 'Aucune pièce oubliée : tout votre dressing a sa chance.',
   },
+  photoStudio: {
+    title: 'Photo',
+    processing: 'Photo en cours de préparation…',
+    failed: 'Détourage impossible : la photo d’origine sera utilisée.',
+    versions: { studio: 'Studio', cutout: 'Détourée', original: 'Originale' },
+  },
   wardrobe: {
     title: 'Mon dressing',
     allCategories: 'Toutes catégories',

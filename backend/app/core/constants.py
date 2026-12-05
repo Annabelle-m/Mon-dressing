@@ -179,6 +179,7 @@ NEUTRAL_COLORS = frozenset(
     {"noir", "blanc", "creme", "beige", "gris", "marron", "camel", "marine", "denim", "kaki"}
 )
 
+BRAND_MAX_LENGTH = 60
 ALLOWED_IMAGE_TYPES = frozenset({"image/jpeg", "image/png", "image/webp"})
 MAX_IMAGE_BYTES = 5 * 1024 * 1024
 

@@ -5,6 +5,7 @@ from app.core.constants import FORMALITY_DEFAULT, FORMALITY_MAX, FORMALITY_MIN, 
 
 class GarmentAnalysis(BaseModel):
     name: str
+    brand: str = ""
     category: Category
     subcategory: Subcategory | None = None
     colors: list[str] = Field(default_factory=list)
