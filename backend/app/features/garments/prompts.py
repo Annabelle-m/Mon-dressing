@@ -1,0 +1,16 @@
+from app.core.constants import COLOR_PALETTE, FORMALITY_MAX, FORMALITY_MIN, Category, Occasion, Season
+
+
+def _values(enum_cls: type) -> str:
+    return ", ".join(member.value for member in enum_cls)
+
+
+ANALYZE_GARMENT_PROMPT = f"""Tu analyses la photo d'un vêtement ou accessoire pour un dressing numérique.
+Réponds uniquement avec un objet JSON ayant ces clés :
+- "name": nom court en français (ex: "Blazer marron")
+- "category": une valeur parmi [{_values(Category)}]
+- "colors": liste (1 à 3) de couleurs parmi [{", ".join(COLOR_PALETTE)}]
+- "formality": entier de {FORMALITY_MIN} (très décontracté) à {FORMALITY_MAX} (très habillé)
+- "seasons": liste parmi [{_values(Season)}]
+- "occasions": liste parmi [{_values(Occasion)}]
+Si la photo ne montre aucun vêtement, réponds {{"category": null}}."""
