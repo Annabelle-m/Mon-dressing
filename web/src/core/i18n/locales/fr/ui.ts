@@ -127,6 +127,8 @@ export const ui = {
     analyzeFailed: "Analyse impossible, remplissez les informations à la main.",
   },
   outfits: {
+    around: 'Autour de la pièce',
+    createAround: 'Créer une tenue avec cette pièce',
     title: 'Mes tenues',
     empty: "Aucune tenue enregistrée pour l'instant.",
     newTitle: 'Créer une tenue',

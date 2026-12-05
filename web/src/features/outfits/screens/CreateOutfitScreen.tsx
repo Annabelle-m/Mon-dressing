@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { OCCASION_LABELS, SEASON_LABELS, type Occasion, type Season } from '@/core/constants/garment';
 import { TEXTS } from '@/core/constants/texts';
 import { Button } from '@/shared/components/Button/Button';
@@ -13,6 +14,7 @@ import { OutfitCard } from '../components/OutfitCard';
 import { resolveGarments } from '../garmentLookup';
 import { useDislikedOutfits, useDislikeOutfit, useGenerateOutfits, useOutfits, useSaveOutfit, useUndoDislike } from '../hooks';
 import { useOutfitHistory } from '../useOutfitHistory';
+import type { FocusLocationState } from '../focusState';
 import { buildTaste } from '../taste';
 import type { OutfitDraft } from '../types';
 import styles from './CreateOutfitScreen.module.css';
@@ -32,6 +34,9 @@ export function CreateOutfitScreen() {
   const [occasion, setOccasion] = useState<Occasion | null>(null);
   const [season, setSeason] = useState<Season | null>(currentSeason());
   const [dislikeNoted, setDislikeNoted] = useState(false);
+  const focusId = (useLocation().state as FocusLocationState | null)?.focusId ?? null;
+  const focus = garments.find((g) => g.id === focusId);
+  const autoStarted = useRef(false);
   /** Une tenue est « enregistrée » si une tenue sauvegardée a exactement les mêmes pièces. */
   const savedOutfitOf = (draft: OutfitDraft) => outfits.find((o) => compositionKey(o.garmentIds) === compositionKey(draft.garmentIds));
 
@@ -40,9 +45,17 @@ export function CreateOutfitScreen() {
   /** Génère une tenue en tenant compte des favoris et des tenues déjà refusées. */
   const runGenerate = (justDisliked: string[][] = []) =>
     generate.mutate(
-      { garments, occasion, season, ...buildTaste(outfits, [...justDisliked, ...dislikedHistory]) },
+      { garments, occasion, season, focusId: focus?.id, ...buildTaste(outfits, [...justDisliked, ...dislikedHistory]) },
       { onSuccess: (drafts) => show(drafts, justDisliked.length > 0) },
     );
+
+  /** Arrivée depuis une pièce du dressing : les tenues se génèrent dès que le dressing est chargé. */
+  useEffect(() => {
+    if (!focus || autoStarted.current) return;
+    autoStarted.current = true;
+    runGenerate();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [focus]);
 
   const handleGenerate = () => {
     setDislikeNoted(false);
@@ -65,6 +78,7 @@ export function CreateOutfitScreen() {
     <>
       <ScreenHeader title={TEXTS.outfits.newTitle} showBack />
       <div className={styles.options}>
+        {focus && <p className={styles.label}>{TEXTS.outfits.around} : {focus.name}</p>}
         <OptionGroup label={TEXTS.outfits.style} labels={OCCASION_LABELS} value={occasion} onChange={setOccasion} />
         <OptionGroup label={TEXTS.outfits.season} labels={SEASON_LABELS} value={season} onChange={setSeason} />
         <p className={styles.label}>{TEXTS.outfits.seasonHint}</p>

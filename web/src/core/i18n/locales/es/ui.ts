@@ -129,6 +129,8 @@ export const ui: Ui = {
     analyzeFailed: 'No se pudo analizar, rellena los datos a mano.',
   },
   outfits: {
+    around: 'Alrededor de la prenda',
+    createAround: 'Crear un look con esta prenda',
     title: 'Mis looks',
     empty: 'Aún no hay ningún look guardado.',
     newTitle: 'Crear un look',

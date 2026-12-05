@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { garmentDetailPath, ROUTES } from '@/core/constants/routes';
 import { TEXTS } from '@/core/constants/texts';
+import type { FocusLocationState } from '@/features/outfits/focusState';
 import type { ComposeLocationState } from '@/features/outfits/composeState';
 import { useIdSelection } from '@/shared/hooks/useIdSelection';
 import { Button } from '@/shared/components/Button/Button';
@@ -74,6 +75,7 @@ export function WardrobeScreen() {
           <GarmentGrid
             garments={filter.visible}
             selectedIds={selecting ? selection.ids : undefined}
+            onCreateOutfit={selecting ? undefined : (g) => navigate(ROUTES.outfitNew, { state: { focusId: g.id } satisfies FocusLocationState })}
             onSelect={(g) => (selecting ? selection.toggle(g.id) : navigate(garmentDetailPath(g.id)))}
           />
           {selecting && <SelectionBar selected={garments.filter((g) => selection.ids.has(g.id))} onRemove={(g) => selection.toggle(g.id)} onCreateOutfit={createOutfit} />}

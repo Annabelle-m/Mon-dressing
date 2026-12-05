@@ -14,9 +14,11 @@ interface GenerateParams extends Taste {
   occasion: Occasion | null;
   season: Season | null;
   morphology?: Morphology;
+  /** Pièce imposée dans toutes les tenues générées. */
+  focusId?: string | null;
 }
 
-export async function generateOutfits({ garments, occasion, season, liked, disliked, morphology }: GenerateParams): Promise<OutfitDraft[]> {
+export async function generateOutfits({ garments, occasion, season, liked, disliked, morphology, focusId }: GenerateParams): Promise<OutfitDraft[]> {
   const result = await apiPost<GeneratedOutfitDto[]>('/outfits/generate', {
     garments: garments.map(toApiGarment),
     occasion,
@@ -26,6 +28,7 @@ export async function generateOutfits({ garments, occasion, season, liked, disli
     disliked,
     morphology: morphology ? toDto(morphology) : null,
     language: CURRENT_LANGUAGE,
+    focus_id: focusId ?? null,
   });
   return result.map((dto) => ({
     title: dto.title,

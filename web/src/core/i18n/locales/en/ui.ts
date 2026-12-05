@@ -129,6 +129,8 @@ export const ui: Ui = {
     analyzeFailed: 'Analysis failed, please fill in the details by hand.',
   },
   outfits: {
+    around: 'Built around',
+    createAround: 'Create an outfit with this piece',
     title: 'My outfits',
     empty: 'No saved outfit yet.',
     newTitle: 'Create an outfit',

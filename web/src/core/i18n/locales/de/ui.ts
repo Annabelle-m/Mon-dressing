@@ -129,6 +129,8 @@ export const ui: Ui = {
     analyzeFailed: 'Analyse nicht möglich, bitte die Angaben von Hand ausfüllen.',
   },
   outfits: {
+    around: 'Rund um das Teil',
+    createAround: 'Outfit mit diesem Teil erstellen',
     title: 'Meine Outfits',
     empty: 'Noch kein Outfit gespeichert.',
     newTitle: 'Outfit erstellen',

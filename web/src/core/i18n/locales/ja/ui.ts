@@ -129,6 +129,8 @@ export const ui: Ui = {
     analyzeFailed: '解析できませんでした。情報を手入力してください。',
   },
   outfits: {
+    around: 'このアイテム中心',
+    createAround: 'このアイテムでコーデを作る',
     title: 'マイコーデ',
     empty: '保存したコーデはまだありません。',
     newTitle: 'コーデを作る',
