@@ -60,6 +60,12 @@ export const ui: Ui = {
     emptyTitle: 'Starte deinen Kleiderschrank',
     emptyText: 'Füge deine Teile per Foto hinzu oder probiere es mit Beispielkleidung.',
   },
+  forgotten: {
+    title: 'Vergessene Teile',
+    link: 'vergessene Teile',
+    hint: 'Oft abgelehnt, nie geliebt. Verkaufen oder spenden?',
+    empty: 'Keine vergessenen Teile: Dein ganzer Schrank bekommt seine Chance.',
+  },
   wardrobe: {
     title: 'Mein Kleiderschrank',
     allCategories: 'Alle Kategorien',

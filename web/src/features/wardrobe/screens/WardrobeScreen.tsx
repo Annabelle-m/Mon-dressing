@@ -8,6 +8,7 @@ import { Button } from '@/shared/components/Button/Button';
 import { Icon } from '@/shared/components/Icon/Icon';
 import { ScreenHeader, screenHeaderStyles } from '@/shared/components/ScreenHeader/ScreenHeader';
 import { ScreenMessage } from '@/shared/components/ScreenMessage/ScreenMessage';
+import { ForgottenBanner } from '@/features/usage/components/ForgottenBanner';
 import { GarmentFilters } from '../components/GarmentFilters';
 import { GarmentGrid } from '../components/GarmentGrid';
 import { SelectionBar } from '../components/SelectionBar';
@@ -64,6 +65,7 @@ export function WardrobeScreen() {
       {garments.length > 0 && (
         <>
           <GarmentFilters season={filter.season} onSeasonChange={filter.setSeason} category={filter.category} subcategory={filter.subcategory} onCategoryChange={filter.setCategory} onSubcategoryChange={filter.setSubcategory} />
+          <ForgottenBanner />
           <div className={styles.meta}>
             <p className={styles.count}>{filter.visible.length} {TEXTS.wardrobe.piecesCount}</p>
             {filter.isFiltered && <button type="button" className={styles.reset} onClick={filter.reset}>{TEXTS.wardrobe.resetFilters}</button>}

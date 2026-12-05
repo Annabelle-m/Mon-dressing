@@ -11,6 +11,7 @@ from app.features.morphology.scoring import morphology_adjustment
 from app.features.outfits.schemas import GarmentIn
 from app.features.outfits.scoring import score_outfit
 from app.features.outfits.taste import TasteProfile
+from app.features.usage.usage import UsageBoost
 
 CANDIDATE_TRIES = 400
 DRESS_PROBABILITY = 0.3
@@ -114,6 +115,7 @@ def build_candidates(
     tries: int = CANDIDATE_TRIES,
     taste: TasteProfile | None = None,
     morphology: Morphology | None = None,
+    boost: UsageBoost | None = None,
 ) -> list[Candidate]:
     groups = group_by_category(filter_for_season(garments, season))
     if not can_build_outfit(groups):
@@ -126,6 +128,8 @@ def build_candidates(
         pieces += _pick_outer(groups, season, rng)
         pieces += _pick_accessories(groups[Category.ACCESSORIES], rng)
         candidate = Candidate(tuple(pieces), score_outfit(pieces, season, occasion) + morphology_adjustment(pieces, morphology))
+        if boost:
+            candidate = Candidate(candidate.garments, candidate.score + boost.points(pieces))
         if taste and taste.is_blocked(candidate.key):
             continue
         if taste:

@@ -60,6 +60,12 @@ export const ui: Ui = {
     emptyTitle: 'クローゼットを始めましょう',
     emptyText: '服を写真で追加するか、サンプルの服でお試しください。',
   },
+  forgotten: {
+    title: '忘れられたアイテム',
+    link: '忘れられたアイテム',
+    hint: 'よく却下され、お気に入りにならないアイテムです。売るか寄付を検討しましょう。',
+    empty: '忘れられたアイテムはありません。',
+  },
   wardrobe: {
     title: 'マイクローゼット',
     allCategories: 'すべてのカテゴリ',

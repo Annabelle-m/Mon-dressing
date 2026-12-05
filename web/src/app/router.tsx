@@ -13,6 +13,7 @@ import { MorphologyScreen } from '@/features/morphology/screens/MorphologyScreen
 import { LegalScreen } from '@/features/profile/screens/LegalScreen';
 import { ProfileScreen } from '@/features/profile/screens/ProfileScreen';
 import { StylistScreen } from '@/features/stylist/screens/StylistScreen';
+import { ForgottenScreen } from '@/features/usage/screens/ForgottenScreen';
 import { GarmentDetailScreen } from '@/features/wardrobe/screens/GarmentDetailScreen';
 import { AddGarmentScreen } from '@/features/wardrobe/screens/AddGarmentScreen';
 import { WardrobeScreen } from '@/features/wardrobe/screens/WardrobeScreen';
@@ -30,6 +31,7 @@ export const router = createBrowserRouter([
           { path: ROUTES.home, element: <HomeScreen /> },
           { path: ROUTES.wardrobe, element: <WardrobeScreen /> },
           { path: ROUTES.wardrobeAdd, element: <AddGarmentScreen /> },
+          { path: ROUTES.wardrobeForgotten, element: <ForgottenScreen /> },
           { path: ROUTES.garmentDetail, element: <GarmentDetailScreen /> },
           { path: ROUTES.outfits, element: <OutfitsScreen /> },
           { path: ROUTES.outfitNew, element: <CreateOutfitScreen /> },

@@ -19,10 +19,10 @@ ROLE_LABELS = {"user": "Utilisatrice", "assistant": "Styliste"}
 
 def build_stylist_prompt(
     message: str, garments: list[GarmentIn], history: list[ChatMessage],
-    morphology: Morphology | None = None, language: Language = Language.FR,
+    morphology: Morphology | None = None, language: Language = Language.FR, underused: frozenset[str] = frozenset(),
 ) -> str:
     wardrobe = "\n".join(
-        f"- id={g.id} | {g.name or g.category.value} | {g.category.value}{'/' + g.subcategory.value if g.subcategory else ''} | saisons={'/'.join(sorted(x.value for x in g.effective_seasons))} | {'/'.join(g.colors)}"
+        f"- id={g.id} | {g.name or g.category.value} | {g.category.value}{'/' + g.subcategory.value if g.subcategory else ''} | saisons={'/'.join(sorted(x.value for x in g.effective_seasons))} | {'/'.join(g.colors)}{' | peu portée : à proposer en priorité' if g.id in underused else ''}"
         for g in garments
     )
     conversation = "\n".join(f"{ROLE_LABELS[m.role]} : {m.content}" for m in history)

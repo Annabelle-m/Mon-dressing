@@ -58,6 +58,12 @@ export const ui = {
     emptyTitle: 'Commencez votre dressing',
     emptyText: 'Ajoutez vos pièces en photo, ou essayez avec des vêtements fictifs.',
   },
+  forgotten: {
+    title: 'Pièces oubliées',
+    link: 'pièces oubliées',
+    hint: 'Souvent refusées, jamais aimées. Pensez à les vendre ou les donner.',
+    empty: 'Aucune pièce oubliée : tout votre dressing a sa chance.',
+  },
   wardrobe: {
     title: 'Mon dressing',
     allCategories: 'Toutes catégories',

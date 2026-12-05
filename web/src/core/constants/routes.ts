@@ -4,6 +4,7 @@ export const ROUTES = {
   home: '/',
   wardrobe: '/wardrobe',
   wardrobeAdd: '/wardrobe/add',
+  wardrobeForgotten: '/wardrobe/forgotten',
   garmentDetail: '/wardrobe/:id',
   outfits: '/outfits',
   outfitNew: '/outfits/new',

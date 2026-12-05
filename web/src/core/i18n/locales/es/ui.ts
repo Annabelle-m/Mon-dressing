@@ -60,6 +60,12 @@ export const ui: Ui = {
     emptyTitle: 'Empieza tu armario',
     emptyText: 'Añade tus prendas con una foto o prueba con ropa de ejemplo.',
   },
+  forgotten: {
+    title: 'Prendas olvidadas',
+    link: 'prendas olvidadas',
+    hint: 'Rechazadas a menudo, nunca queridas. Piensa en venderlas o donarlas.',
+    empty: 'Ninguna prenda olvidada: todo tu armario tiene su oportunidad.',
+  },
   wardrobe: {
     title: 'Mi armario',
     allCategories: 'Todas las categorías',

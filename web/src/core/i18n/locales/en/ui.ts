@@ -60,6 +60,12 @@ export const ui: Ui = {
     emptyTitle: 'Start your wardrobe',
     emptyText: 'Add your pieces with a photo, or try it with sample clothes.',
   },
+  forgotten: {
+    title: 'Forgotten pieces',
+    link: 'forgotten pieces',
+    hint: 'Often rejected, never loved. Consider selling or donating them.',
+    empty: 'No forgotten pieces: your whole wardrobe gets its chance.',
+  },
   wardrobe: {
     title: 'My wardrobe',
     allCategories: 'All categories',
