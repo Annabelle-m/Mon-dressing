@@ -72,7 +72,7 @@ export const ui: Ui = {
   },
   visibility: {
     title: 'Categorías ocultas',
-    intro: 'Una categoría oculta desaparece en toda la app: armario, conjuntos sugeridos, creación de conjuntos y estilista. Tus prendas no se borran.',
+    intro: 'Una categoría o subcategoría oculta desaparece en toda la app: armario, conjuntos sugeridos, creación de conjuntos y estilista. Tus prendas no se borran.',
     hidden: 'Oculta',
     shown: 'Visible',
     hiddenCount: 'ocultas',

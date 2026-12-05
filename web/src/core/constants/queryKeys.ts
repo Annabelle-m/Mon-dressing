@@ -3,6 +3,6 @@ export const QUERY_KEYS = {
   outfits: ['outfits'],
   dislikedOutfits: ['disliked-outfits'],
   morphology: ['morphology'],
-  hiddenCategories: ['hidden-categories'],
+  visibility: ['visibility'],
   garmentUsage: ['garment-usage'],
 } as const;

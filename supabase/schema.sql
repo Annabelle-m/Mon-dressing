@@ -111,3 +111,6 @@ create policy "style_profiles_update_own" on public.style_profiles
 create policy "style_profiles_delete_own" on public.style_profiles
   for delete using (user_id = auth.uid());
 alter table public.style_profiles add column if not exists hidden_categories text[] not null default '{}';
+
+-- Sous-catégories masquées (Profil > Catégories masquées).
+alter table public.style_profiles add column if not exists hidden_subcategories text[] not null default '{}';

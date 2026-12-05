@@ -72,7 +72,7 @@ export const ui: Ui = {
   },
   visibility: {
     title: 'Ausgeblendete Kategorien',
-    intro: 'Eine ausgeblendete Kategorie verschwindet überall: Kleiderschrank, vorgeschlagene Outfits, Outfit-Erstellung und Stylistin. Deine Teile werden nicht gelöscht.',
+    intro: 'Eine ausgeblendete Kategorie oder Unterkategorie verschwindet überall: Kleiderschrank, vorgeschlagene Outfits, Outfit-Erstellung und Stylistin. Deine Teile werden nicht gelöscht.',
     hidden: 'Ausgeblendet',
     shown: 'Sichtbar',
     hiddenCount: 'ausgeblendet',

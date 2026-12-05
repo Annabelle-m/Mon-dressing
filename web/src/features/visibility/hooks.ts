@@ -1,23 +1,23 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { QUERY_KEYS } from '@/core/constants/queryKeys';
-import type { GarmentCategory } from '@/core/constants/garment';
-import { fetchHiddenCategories, saveHiddenCategories } from './visibility.repository';
+import type { Visibility } from './types';
+import { fetchVisibility, saveVisibility } from './visibility.repository';
 
-export const useHiddenCategories = () => useQuery({ queryKey: QUERY_KEYS.hiddenCategories, queryFn: fetchHiddenCategories });
+export const useVisibility = () => useQuery({ queryKey: QUERY_KEYS.visibility, queryFn: fetchVisibility });
 
 /** Enregistre à chaque bascule : l'affichage change tout de suite, puis revient en arrière en cas d'échec. */
-export function useSetHiddenCategories() {
+export function useSetVisibility() {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: saveHiddenCategories,
-    onMutate: async (next: GarmentCategory[]) => {
-      await client.cancelQueries({ queryKey: QUERY_KEYS.hiddenCategories });
-      const previous = client.getQueryData<GarmentCategory[]>(QUERY_KEYS.hiddenCategories);
-      client.setQueryData(QUERY_KEYS.hiddenCategories, next);
+    mutationFn: saveVisibility,
+    onMutate: async (next: Visibility) => {
+      await client.cancelQueries({ queryKey: QUERY_KEYS.visibility });
+      const previous = client.getQueryData<Visibility>(QUERY_KEYS.visibility);
+      client.setQueryData(QUERY_KEYS.visibility, next);
       return { previous };
     },
     onError: (_error, _next, context) => {
-      if (context?.previous) client.setQueryData(QUERY_KEYS.hiddenCategories, context.previous);
+      if (context?.previous) client.setQueryData(QUERY_KEYS.visibility, context.previous);
     },
   });
 }

@@ -2,17 +2,21 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback } from 'react';
 import { QUERY_KEYS } from '@/core/constants/queryKeys';
 import { useAuth } from '@/features/auth/useAuth';
-import { useHiddenCategories } from '@/features/visibility/hooks';
+import { useVisibility } from '@/features/visibility/hooks';
+import { hiddenCount, isGarmentHidden } from '@/features/visibility/types';
 import { analyzeGarment } from './wardrobe.api';
 import {
   createGarment, deleteDemoGarments, deleteGarment, fetchGarments, insertDemoGarments, setGarmentActive, updateGarment,
 } from './wardrobe.repository';
 import type { Garment, NewGarment } from './types';
 
-/** Les pièces des catégories masquées (Profil) disparaissent partout dans l'application. */
+/** Les pièces des catégories et sous-catégories masquées (Profil) disparaissent partout dans l'application. */
 export function useGarments() {
-  const { data: hidden } = useHiddenCategories();
-  const select = useCallback((garments: Garment[]) => (hidden?.length ? garments.filter((g) => !hidden.includes(g.category)) : garments), [hidden]);
+  const { data: hidden } = useVisibility();
+  const select = useCallback(
+    (garments: Garment[]) => (hidden && hiddenCount(hidden) > 0 ? garments.filter((g) => !isGarmentHidden(hidden, g.category, g.subcategory)) : garments),
+    [hidden],
+  );
   return useQuery({ queryKey: QUERY_KEYS.garments, queryFn: fetchGarments, select });
 }
 

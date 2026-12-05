@@ -72,7 +72,7 @@ export const ui: Ui = {
   },
   visibility: {
     title: 'Hidden categories',
-    intro: 'A hidden category disappears everywhere: wardrobe, suggested outfits, outfit creation and the stylist. Your pieces are not deleted.',
+    intro: 'A hidden category or subcategory disappears everywhere: wardrobe, suggested outfits, outfit creation and the stylist. Your pieces are not deleted.',
     hidden: 'Hidden',
     shown: 'Shown',
     hiddenCount: 'hidden',
