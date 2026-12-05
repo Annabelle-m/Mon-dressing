@@ -1,6 +1,7 @@
 import { Navigate, createBrowserRouter } from 'react-router-dom';
 import { ROUTES } from '@/core/constants/routes';
 import { RequireAuth } from '@/features/auth/components/RequireAuth';
+import { ResetPasswordScreen } from '@/features/auth/screens/ResetPasswordScreen';
 import { LoginScreen } from '@/features/auth/screens/LoginScreen';
 import { FavoritesScreen } from '@/features/favorites/screens/FavoritesScreen';
 import { HomeScreen } from '@/features/home/screens/HomeScreen';
@@ -15,6 +16,7 @@ import { AppLayout } from './AppLayout';
 
 export const router = createBrowserRouter([
   { path: ROUTES.login, element: <LoginScreen /> },
+  { path: ROUTES.resetPassword, element: <ResetPasswordScreen /> },
   {
     element: <RequireAuth />,
     children: [

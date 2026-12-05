@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<body style="margin:0;padding:0;background:#F6F1EB;font-family:Helvetica,Arial,sans-serif;color:#2B2124;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F6F1EB;padding:32px 16px;">
+    <tr><td align="center">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;background:#FFFFFF;border-radius:16px;overflow:hidden;">
+        <tr><td align="center" style="background:#6E1F2E;padding:28px 24px;">
+          <span style="font-family:Georgia,'Times New Roman',serif;font-size:28px;letter-spacing:.5px;color:#FFFFFF;">Mon Dressing</span>
+        </td></tr>
+        <tr><td style="padding:32px 28px 8px 28px;">
+          <h1 style="margin:0 0 16px 0;font-family:Georgia,'Times New Roman',serif;font-size:24px;font-weight:600;color:#6E1F2E;">Votre lien de connexion</h1>
+          <p style="margin:0 0 24px 0;font-size:16px;line-height:1.6;">Cliquez sur le bouton ci-dessous pour vous connecter à Mon Dressing.</p>
+        </td></tr>
+        <tr><td align="center" style="padding:0 28px 24px 28px;">
+          <a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#6E1F2E;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:16px;padding:14px 32px;border-radius:999px;">Me connecter</a>
+        </td></tr>
+        <tr><td style="padding:0 28px 32px 28px;">
+          <p style="margin:0 0 12px 0;font-size:14px;line-height:1.5;color:#6B5F63;">Ce lien est à usage unique. Si vous n’êtes pas à l’origine de cette demande, ignorez cet email.</p>
+          <p style="margin:0;font-size:12px;line-height:1.5;color:#9A8F93;">Le bouton ne fonctionne pas ? Copiez ce lien dans votre navigateur :<br><span style="word-break:break-all;">{{ .ConfirmationURL }}</span></p>
+        </td></tr>
+      </table>
+      <p style="margin:16px 0 0 0;font-size:12px;color:#9A8F93;">Votre dressing. Votre style. Votre styliste IA.</p>
+    </td></tr>
+  </table>
+</body>
+</html>

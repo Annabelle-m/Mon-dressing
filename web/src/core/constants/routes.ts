@@ -1,5 +1,6 @@
 export const ROUTES = {
   login: '/login',
+  resetPassword: '/reset-password',
   home: '/',
   wardrobe: '/wardrobe',
   wardrobeAdd: '/wardrobe/add',

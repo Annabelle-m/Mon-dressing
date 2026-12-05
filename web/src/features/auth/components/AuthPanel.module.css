@@ -1,0 +1,4 @@
+.panel { display: flex; flex-direction: column; gap: var(--space-4); text-align: center; }
+.title { font-size: var(--font-size-xl, 1.5rem); }
+.hint { color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.error { color: var(--color-danger); font-size: var(--font-size-sm); }
