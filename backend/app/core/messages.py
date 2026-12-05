@@ -6,6 +6,7 @@ class Msg:
     UNSUPPORTED_IMAGE = "Format d'image non supporté (jpeg, png ou webp)."
     IMAGE_TOO_LARGE = "Image trop lourde."
     AI_UNAVAILABLE = "Le service d'IA est momentanément indisponible."
+    AI_NOT_CONFIGURED = "L'IA n'est pas encore activée (clé Gemini manquante)."
     AI_BAD_RESPONSE = "Réponse de l'IA inexploitable."
     GARMENT_NOT_RECOGNIZED = "Vêtement non reconnu sur la photo."
     NOT_ENOUGH_GARMENTS = "Il faut au moins un haut et un bas, ou une robe."

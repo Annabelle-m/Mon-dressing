@@ -22,6 +22,8 @@ class GeminiClient:
     async def generate_json(
         self, prompt: str, image: bytes | None = None, mime_type: str | None = None
     ) -> Any:
+        if not self._api_key:
+            raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, Msg.AI_NOT_CONFIGURED)
         parts: list[dict[str, Any]] = [{"text": prompt}]
         if image is not None and mime_type:
             encoded = base64.b64encode(image).decode()
