@@ -1,0 +1,51 @@
+-- Mon Dressing — schéma Supabase (à exécuter dans SQL Editor)
+
+create table if not exists public.garments (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  name text not null,
+  category text not null check (category in ('top','bottom','dress','outerwear','shoes','bag')),
+  colors text[] not null default '{}',
+  formality smallint not null default 3 check (formality between 1 and 5),
+  seasons text[] not null default '{}',
+  occasions text[] not null default '{}',
+  image_path text not null,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.outfits (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  title text not null,
+  description text not null default '',
+  garment_ids uuid[] not null,
+  occasion text,
+  season text,
+  score numeric,
+  is_favorite boolean not null default false,
+  created_at timestamptz not null default now()
+);
+
+create index if not exists garments_user_idx on public.garments(user_id, created_at desc);
+create index if not exists outfits_user_idx on public.outfits(user_id, created_at desc);
+
+-- Row Level Security : chaque utilisatrice ne voit que ses données
+alter table public.garments enable row level security;
+alter table public.outfits enable row level security;
+
+create policy "garments_own" on public.garments
+  for all using (user_id = auth.uid()) with check (user_id = auth.uid());
+create policy "outfits_own" on public.outfits
+  for all using (user_id = auth.uid()) with check (user_id = auth.uid());
+
+-- Storage : bucket privé, un dossier par utilisatrice (<user_id>/fichier.jpg)
+insert into storage.buckets (id, name, public)
+values ('garments', 'garments', false)
+on conflict (id) do nothing;
+
+create policy "garments_files_select" on storage.objects
+  for select using (bucket_id = 'garments' and (storage.foldername(name))[1] = auth.uid()::text);
+create policy "garments_files_insert" on storage.objects
+  for insert with check (bucket_id = 'garments' and (storage.foldername(name))[1] = auth.uid()::text);
+create policy "garments_files_delete" on storage.objects
+  for delete using (bucket_id = 'garments' and (storage.foldername(name))[1] = auth.uid()::text);
