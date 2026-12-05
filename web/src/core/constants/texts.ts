@@ -109,6 +109,7 @@ export const TEXTS = {
     generateAi: 'Générer par IA',
     composeTitle: 'Composer une tenue',
     saveOutfit: 'Enregistrer ma tenue',
+    removePiece: 'Retirer',
     detailsTitle: 'Ma tenue',
     composeHint: 'Touchez les pièces de votre dressing à inclure dans la tenue.',
     composeMinPieces: 'Choisissez au moins 2 pièces.',
