@@ -1,0 +1,10 @@
+export const IMAGE_MAX_SIZE_PX = 1024;
+export const IMAGE_JPEG_QUALITY = 0.8;
+export const IMAGE_MIME_JPEG = 'image/jpeg';
+export const IMAGE_EXTENSION = 'jpg';
+export const SIGNED_URL_TTL_SECONDS = 60 * 60;
+export const QUERY_STALE_TIME_MS = 30 * 60 * 1000;
+export const STORAGE_BUCKET = 'garments';
+export const MIN_PASSWORD_LENGTH = 6;
+export const GENERATED_OUTFITS_COUNT = 3;
+export const OUTFIT_THUMBNAILS_MAX = 5;
