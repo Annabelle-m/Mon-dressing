@@ -41,7 +41,7 @@ export function WardrobeScreen() {
       )}
       {garments.length > 0 && (
         <>
-          <GarmentFilters category={filter.category} subcategory={filter.subcategory} onCategoryChange={filter.setCategory} onSubcategoryChange={filter.setSubcategory} />
+          <GarmentFilters season={filter.season} onSeasonChange={filter.setSeason} category={filter.category} subcategory={filter.subcategory} onCategoryChange={filter.setCategory} onSubcategoryChange={filter.setSubcategory} />
           <div className={styles.spacer} />
           {filter.visible.length === 0 && <ScreenMessage>{TEXTS.wardrobe.emptyFilter}</ScreenMessage>}
           <GarmentGrid garments={filter.visible} onSelect={(g) => navigate(garmentDetailPath(g.id))} />

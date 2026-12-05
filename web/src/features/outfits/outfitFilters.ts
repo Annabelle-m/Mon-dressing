@@ -1,4 +1,5 @@
-import type { Occasion, Season } from '@/core/constants/garment';
+import { Season, type Occasion } from '@/core/constants/garment';
+import { effectiveSeasons } from '@/core/utils/garmentSeasons';
 import type { Garment } from '@/features/wardrobe/types';
 import { resolveGarments } from './garmentLookup';
 import type { Outfit } from './types';
@@ -15,13 +16,12 @@ export function outfitOccasions(outfit: Outfit, garments: Garment[]): Occasion[]
   return [...counts].filter(([, count]) => count * 2 > pieces.length).map(([o]) => o);
 }
 
-/** Saison d'une tenue : celle choisie, sinon celles que toutes les pièces renseignées acceptent. */
+/** Saison d'une tenue : celle choisie, sinon celles que toutes ses pièces acceptent. */
 export function outfitSeasons(outfit: Outfit, garments: Garment[]): Season[] {
   if (outfit.season) return [outfit.season];
-  const pieces = resolveGarments(outfit.garmentIds, garments).filter((g) => g.seasons.length > 0);
+  const pieces = resolveGarments(outfit.garmentIds, garments);
   if (pieces.length === 0) return [];
-  const [first, ...rest] = pieces;
-  return first.seasons.filter((s) => rest.every((p) => p.seasons.includes(s)));
+  return Object.values(Season).filter((s) => pieces.every((p) => effectiveSeasons(p).includes(s)));
 }
 
 export function matchesFilters(outfit: Outfit, garments: Garment[], season: Season | null, occasion: Occasion | null): boolean {

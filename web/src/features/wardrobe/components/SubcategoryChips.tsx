@@ -1,7 +1,8 @@
 import { SUBCATEGORIES, SUBCATEGORY_LABELS, type Subcategory } from '@/core/constants/garment';
+import { TEXTS } from '@/core/constants/texts';
 import { Chip } from '@/shared/components/Chip/Chip';
-import { CATEGORY_FILTER_ALL, type CategoryFilter } from './CategoryTabs';
-import styles from './SubcategoryChips.module.css';
+import { CATEGORY_FILTER_ALL, type CategoryFilter } from './CategoryChips';
+import styles from './GarmentFilters.module.css';
 
 interface SubcategoryChipsProps {
   category: CategoryFilter;
@@ -9,15 +10,16 @@ interface SubcategoryChipsProps {
   onChange: (value: Subcategory | null) => void;
 }
 
-/** Affiche les types (ex. baskets, bottines) de la catégorie choisie, s'il y en a. */
+/** Types de la catégorie choisie (ex. manches courtes, baskets), s'il y en a. */
 export function SubcategoryChips({ category, value, onChange }: SubcategoryChipsProps) {
   if (category === CATEGORY_FILTER_ALL) return null;
   const options = SUBCATEGORIES[category];
   if (!options) return null;
   return (
-    <div className={styles.row}>
+    <div className={`${styles.wrap} ${styles.types}`} role="group" aria-label={TEXTS.wardrobe.subcategory}>
+      <Chip small label={TEXTS.wardrobe.allSubcategories} selected={value === null} onClick={() => onChange(null)} />
       {options.map((option) => (
-        <Chip key={option} label={SUBCATEGORY_LABELS[option]} selected={value === option} onClick={() => onChange(value === option ? null : option)} />
+        <Chip key={option} small label={SUBCATEGORY_LABELS[option]} selected={value === option} onClick={() => onChange(value === option ? null : option)} />
       ))}
     </div>
   );

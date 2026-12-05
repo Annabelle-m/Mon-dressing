@@ -58,7 +58,7 @@ export function ComposeOutfitScreen() {
     <>
       <ScreenHeader title={TEXTS.outfits.composeTitle} showBack />
       <p className={styles.hint}>{TEXTS.outfits.composeHint}</p>
-      <GarmentFilters category={filter.category} subcategory={filter.subcategory} onCategoryChange={filter.setCategory} onSubcategoryChange={filter.setSubcategory} />
+      <GarmentFilters season={filter.season} onSeasonChange={filter.setSeason} category={filter.category} subcategory={filter.subcategory} onCategoryChange={filter.setCategory} onSubcategoryChange={filter.setSubcategory} />
       <div className={styles.spacer} />
       {isLoading && <ScreenMessage>{TEXTS.common.loading}</ScreenMessage>}
       {!isLoading && filter.visible.length === 0 && <ScreenMessage>{TEXTS.wardrobe.empty}</ScreenMessage>}

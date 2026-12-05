@@ -1,10 +1,12 @@
 import { useMemo, useState } from 'react';
-import type { GarmentCategory, Subcategory } from '@/core/constants/garment';
-import { CATEGORY_FILTER_ALL, type CategoryFilter } from './components/CategoryTabs';
+import type { GarmentCategory, Season, Subcategory } from '@/core/constants/garment';
+import { effectiveSeasons } from '@/core/utils/garmentSeasons';
+import { CATEGORY_FILTER_ALL, type CategoryFilter } from './components/CategoryChips';
 import type { Garment } from './types';
 
-/** Filtre par catégorie puis, si elle en a, par sous-catégorie. */
+/** Filtre par saison, catégorie puis, si elle en a, par type. */
 export function useGarmentFilter(garments: Garment[]) {
+  const [season, setSeason] = useState<Season | null>(null);
   const [category, setCategoryState] = useState<CategoryFilter>(CATEGORY_FILTER_ALL);
   const [subcategory, setSubcategory] = useState<Subcategory | null>(null);
 
@@ -16,10 +18,13 @@ export function useGarmentFilter(garments: Garment[]) {
   const visible = useMemo(
     () =>
       garments.filter(
-        (g) => (category === CATEGORY_FILTER_ALL || g.category === (category as GarmentCategory)) && (!subcategory || g.subcategory === subcategory),
+        (g) =>
+          (!season || effectiveSeasons(g).includes(season)) &&
+          (category === CATEGORY_FILTER_ALL || g.category === (category as GarmentCategory)) &&
+          (!subcategory || g.subcategory === subcategory),
       ),
-    [garments, category, subcategory],
+    [garments, season, category, subcategory],
   );
 
-  return { category, subcategory, setCategory, setSubcategory, visible };
+  return { season, setSeason, category, subcategory, setCategory, setSubcategory, visible };
 }
