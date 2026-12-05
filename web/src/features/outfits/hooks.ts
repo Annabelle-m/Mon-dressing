@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { QUERY_KEYS } from '@/core/constants/queryKeys';
+import { useMorphology } from '@/features/morphology/hooks';
 import { generateOutfits } from './outfits.api';
 import { deleteDislikedOutfit, fetchDislikedOutfits, saveDislikedOutfit } from './dislikes.repository';
 import { deleteOutfit, fetchOutfits, renameOutfit, saveOutfit, updateOutfitMeta, setFavorite } from './outfits.repository';
@@ -7,7 +8,11 @@ import type { OutfitDraft } from './types';
 
 export const useOutfits = () => useQuery({ queryKey: QUERY_KEYS.outfits, queryFn: fetchOutfits });
 
-export const useGenerateOutfits = () => useMutation({ mutationFn: generateOutfits });
+/** La morphologie du profil est jointe à chaque génération pour que la styliste adapte ses tenues. */
+export function useGenerateOutfits() {
+  const { data: morphology } = useMorphology();
+  return useMutation({ mutationFn: (params: Parameters<typeof generateOutfits>[0]) => generateOutfits({ ...params, morphology }) });
+}
 
 function useOutfitMutation<TVariables>(fn: (variables: TVariables) => Promise<void>) {
   const client = useQueryClient();

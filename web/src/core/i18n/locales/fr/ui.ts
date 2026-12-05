@@ -144,7 +144,7 @@ export const ui = {
   profile: {
     title: 'Profil',
     guest: 'Mon profil',
-    sections: { account: 'Mon compte', preferences: 'Préférences', info: 'Informations', demo: 'Test', session: 'Session' },
+    sections: { style: 'Mon style', account: 'Mon compte', preferences: 'Préférences', info: 'Informations', demo: 'Test', session: 'Session' },
     name: 'Nom et prénom',
     firstName: 'Prénom',
     lastName: 'Nom',
@@ -177,6 +177,18 @@ export const ui = {
     demoText: 'Ajoutez une trentaine de pièces d’exemple pour tester les tenues, les filtres et l’IA. Vous pourrez les retirer en un geste.',
     loadDemo: 'Ajouter les vêtements fictifs',
     removeDemo: 'Retirer les vêtements fictifs',
+  },
+  morphology: {
+    title: 'Ma morphologie',
+    intro: 'Votre styliste s’en sert pour composer des tenues qui vous mettent en valeur. Tout est facultatif, modifiable à tout moment, et rien n’est partagé.',
+    saved: 'Enregistré ✓',
+    summaryEmpty: 'À renseigner',
+    height: { title: 'Ma taille', options: { petite: { label: 'Petite', hint: 'Moins de 1,60 m' }, average: { label: 'Moyenne', hint: 'Entre 1,60 m et 1,72 m' }, tall: { label: 'Grande', hint: 'Plus de 1,72 m' } } },
+    build: { title: 'Mon gabarit', options: { slim: { label: 'Mince', hint: 'Silhouette fine, peu de volume' }, in_shape: { label: 'In shape', hint: 'Silhouette tonique et sportive' }, average: { label: 'Moyen', hint: 'Ni très mince, ni très rond' }, curvy: { label: 'Curvy', hint: 'Formes généreuses, courbes marquées' } } },
+    shape: { title: 'Ma forme', help: 'Regardez-vous de face : comparez la largeur de vos épaules, de votre taille et de vos hanches.', options: { h: { label: 'H · Rectangle', hint: 'Épaules, taille et hanches de largeur proche. Taille peu marquée.' }, x: { label: 'X · Sablier', hint: 'Épaules et hanches équilibrées, taille bien marquée.' }, a: { label: 'A · Poire', hint: 'Hanches plus larges que les épaules, taille marquée.' }, v: { label: 'V · Triangle inversé', hint: 'Épaules plus larges que les hanches.' }, o: { label: 'O · Pomme', hint: 'Rondeur centrée sur le ventre, jambes et bras plus fins.' }, unknown: { label: 'Je ne sais pas', hint: 'Pas de souci : on choisira des coupes qui vont à toutes.' } } },
+    highlight: { title: 'À mettre en valeur', hint: 'Ce que vous aimez et voulez voir ressortir.' },
+    downplay: { title: 'À ne pas accentuer', hint: 'Des zones avec lesquelles vous êtes moins à l’aise : votre styliste choisira des coupes qui les adoucissent, en toute discrétion.' },
+    parts: { waist: 'Taille', legs: 'Jambes', arms: 'Bras', shoulders: 'Épaules', hips: 'Hanches', bust: 'Poitrine', belly: 'Ventre', thighs: 'Cuisses' },
   },
 };
 

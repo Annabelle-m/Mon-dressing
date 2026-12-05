@@ -3,6 +3,9 @@ import { GENERATED_OUTFITS_COUNT } from '@/core/constants/limits';
 import type { Occasion, Season } from '@/core/constants/garment';
 import { toApiGarment } from '@/features/wardrobe/apiGarment';
 import type { Garment } from '@/features/wardrobe/types';
+import { CURRENT_LANGUAGE } from '@/core/i18n/current';
+import { toDto } from '@/features/morphology/morphology.mapper';
+import type { Morphology } from '@/features/morphology/types';
 import type { Taste } from './taste';
 import type { GeneratedOutfitDto, OutfitDraft } from './types';
 
@@ -10,9 +13,10 @@ interface GenerateParams extends Taste {
   garments: Garment[];
   occasion: Occasion | null;
   season: Season | null;
+  morphology?: Morphology;
 }
 
-export async function generateOutfits({ garments, occasion, season, liked, disliked }: GenerateParams): Promise<OutfitDraft[]> {
+export async function generateOutfits({ garments, occasion, season, liked, disliked, morphology }: GenerateParams): Promise<OutfitDraft[]> {
   const result = await apiPost<GeneratedOutfitDto[]>('/outfits/generate', {
     garments: garments.map(toApiGarment),
     occasion,
@@ -20,6 +24,8 @@ export async function generateOutfits({ garments, occasion, season, liked, disli
     count: GENERATED_OUTFITS_COUNT,
     liked,
     disliked,
+    morphology: morphology ? toDto(morphology) : null,
+    language: CURRENT_LANGUAGE,
   });
   return result.map((dto) => ({
     title: dto.title,

@@ -146,7 +146,7 @@ export const ui: Ui = {
   profile: {
     title: 'Profile',
     guest: 'My profile',
-    sections: { account: 'My account', preferences: 'Preferences', info: 'Information', demo: 'Testing', session: 'Session' },
+    sections: { style: 'My style', account: 'My account', preferences: 'Preferences', info: 'Information', demo: 'Testing', session: 'Session' },
     name: 'First and last name',
     firstName: 'First name',
     lastName: 'Last name',
@@ -179,5 +179,17 @@ export const ui: Ui = {
     demoText: 'Add about thirty sample pieces to try outfits, filters and the AI. You can remove them in one tap.',
     loadDemo: 'Add the sample clothes',
     removeDemo: 'Remove the sample clothes',
+  },
+  morphology: {
+    title: 'My body shape',
+    intro: 'Your stylist uses this to build outfits that flatter you. Everything is optional, can be changed at any time, and nothing is shared.',
+    saved: 'Saved ✓',
+    summaryEmpty: 'To fill in',
+    height: { title: 'My height', options: { petite: { label: 'Petite', hint: 'Under 5 ft 3 (1.60 m)' }, average: { label: 'Average', hint: 'Between 5 ft 3 and 5 ft 8' }, tall: { label: 'Tall', hint: 'Over 5 ft 8 (1.72 m)' } } },
+    build: { title: 'My build', options: { slim: { label: 'Slim', hint: 'Slender frame, little volume' }, in_shape: { label: 'In shape', hint: 'Toned, athletic frame' }, average: { label: 'Average', hint: 'Neither very slim nor very round' }, curvy: { label: 'Curvy', hint: 'Fuller figure, defined curves' } } },
+    shape: { title: 'My shape', help: 'Look at yourself from the front: compare the width of your shoulders, waist and hips.', options: { h: { label: 'H · Rectangle', hint: 'Shoulders, waist and hips of similar width. Waist not very defined.' }, x: { label: 'X · Hourglass', hint: 'Balanced shoulders and hips, clearly defined waist.' }, a: { label: 'A · Pear', hint: 'Hips wider than the shoulders, defined waist.' }, v: { label: 'V · Inverted triangle', hint: 'Shoulders wider than the hips.' }, o: { label: 'O · Apple', hint: 'Roundness centered on the belly, slimmer legs and arms.' }, unknown: { label: 'I don’t know', hint: 'No worries: we will pick cuts that suit everyone.' } } },
+    highlight: { title: 'To highlight', hint: 'What you love and want to stand out.' },
+    downplay: { title: 'Not to emphasize', hint: 'Areas you feel less comfortable with: your stylist will choose cuts that soften them, discreetly.' },
+    parts: { waist: 'Waist', legs: 'Legs', arms: 'Arms', shoulders: 'Shoulders', hips: 'Hips', bust: 'Bust', belly: 'Belly', thighs: 'Thighs' },
   },
 };

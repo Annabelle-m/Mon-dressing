@@ -146,7 +146,7 @@ export const ui: Ui = {
   profile: {
     title: 'プロフィール',
     guest: 'マイプロフィール',
-    sections: { account: 'アカウント', preferences: '設定', info: '情報', demo: 'テスト', session: 'セッション' },
+    sections: { style: 'マイスタイル', account: 'アカウント', preferences: '設定', info: '情報', demo: 'テスト', session: 'セッション' },
     name: '氏名',
     firstName: '名',
     lastName: '姓',
@@ -179,5 +179,17 @@ export const ui: Ui = {
     demoText: 'コーデやフィルター、AIを試すために、サンプルのアイテムを約30点追加します。ワンタップで削除できます。',
     loadDemo: 'サンプルの服を追加',
     removeDemo: 'サンプルの服を削除',
+  },
+  morphology: {
+    title: '体型',
+    intro: 'スタイリストがあなたに似合うコーデを作るために使います。すべて任意で、いつでも変更でき、共有されません。',
+    saved: '保存しました ✓',
+    summaryEmpty: '未設定',
+    height: { title: '身長', options: { petite: { label: '小柄', hint: '160cm未満' }, average: { label: '標準', hint: '160〜172cm' }, tall: { label: '高め', hint: '172cm以上' } } },
+    build: { title: '体格', options: { slim: { label: '細め', hint: '華奢でボリュームが少ない' }, in_shape: { label: '引き締まり', hint: '筋肉質でスポーティー' }, average: { label: '標準', hint: '細すぎず丸すぎない' }, curvy: { label: 'カーヴィー', hint: 'ふくよかで曲線が豊か' } } },
+    shape: { title: '体型タイプ', help: '正面から見て、肩・ウエスト・ヒップの幅を比べてみましょう。', options: { h: { label: 'H・ストレート', hint: '肩・ウエスト・ヒップの幅が近く、ウエストのくびれが少ない。' }, x: { label: 'X・砂時計', hint: '肩とヒップのバランスが良く、ウエストがしっかりくびれている。' }, a: { label: 'A・洋ナシ', hint: 'ヒップが肩より広く、ウエストにくびれがある。' }, v: { label: 'V・逆三角形', hint: '肩がヒップより広い。' }, o: { label: 'O・りんご', hint: 'お腹まわりに丸みがあり、脚や腕は細め。' }, unknown: { label: 'わからない', hint: '大丈夫です。誰にでも似合う形を選びます。' } } },
+    highlight: { title: '引き立てたい部分', hint: '好きで、目立たせたい部分。' },
+    downplay: { title: '目立たせたくない部分', hint: '気になる部分。スタイリストがさりげなくカバーする形を選びます。' },
+    parts: { waist: 'ウエスト', legs: '脚', arms: '腕', shoulders: '肩', hips: 'ヒップ', bust: 'バスト', belly: 'お腹', thighs: '太もも' },
   },
 };

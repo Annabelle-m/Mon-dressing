@@ -146,7 +146,7 @@ export const ui: Ui = {
   profile: {
     title: 'Profil',
     guest: 'Mein Profil',
-    sections: { account: 'Mein Konto', preferences: 'Einstellungen', info: 'Informationen', demo: 'Test', session: 'Sitzung' },
+    sections: { style: 'Mein Stil', account: 'Mein Konto', preferences: 'Einstellungen', info: 'Informationen', demo: 'Test', session: 'Sitzung' },
     name: 'Vor- und Nachname',
     firstName: 'Vorname',
     lastName: 'Nachname',
@@ -179,5 +179,17 @@ export const ui: Ui = {
     demoText: 'Füge etwa dreißig Beispielteile hinzu, um Outfits, Filter und die KI zu testen. Du kannst sie mit einem Tipp wieder entfernen.',
     loadDemo: 'Beispielkleidung hinzufügen',
     removeDemo: 'Beispielkleidung entfernen',
+  },
+  morphology: {
+    title: 'Meine Figur',
+    intro: 'Deine Stylistin nutzt das, um Outfits zusammenzustellen, die dir schmeicheln. Alles ist freiwillig, jederzeit änderbar und wird nicht geteilt.',
+    saved: 'Gespeichert ✓',
+    summaryEmpty: 'Auszufüllen',
+    height: { title: 'Meine Größe', options: { petite: { label: 'Klein', hint: 'Unter 1,60 m' }, average: { label: 'Mittel', hint: 'Zwischen 1,60 m und 1,72 m' }, tall: { label: 'Groß', hint: 'Über 1,72 m' } } },
+    build: { title: 'Meine Statur', options: { slim: { label: 'Schlank', hint: 'Zarte Figur, wenig Volumen' }, in_shape: { label: 'In Form', hint: 'Durchtrainierte, sportliche Figur' }, average: { label: 'Normal', hint: 'Weder sehr schlank noch sehr rund' }, curvy: { label: 'Curvy', hint: 'Vollere Figur, ausgeprägte Kurven' } } },
+    shape: { title: 'Meine Form', help: 'Betrachte dich von vorn: vergleiche die Breite von Schultern, Taille und Hüfte.', options: { h: { label: 'H · Rechteck', hint: 'Schultern, Taille und Hüfte etwa gleich breit. Taille kaum betont.' }, x: { label: 'X · Sanduhr', hint: 'Schultern und Hüfte ausgewogen, Taille deutlich betont.' }, a: { label: 'A · Birne', hint: 'Hüfte breiter als die Schultern, Taille betont.' }, v: { label: 'V · Umgekehrtes Dreieck', hint: 'Schultern breiter als die Hüfte.' }, o: { label: 'O · Apfel', hint: 'Rundung um den Bauch, schlankere Beine und Arme.' }, unknown: { label: 'Weiß ich nicht', hint: 'Kein Problem: wir wählen Schnitte, die jeder stehen.' } } },
+    highlight: { title: 'Betonen', hint: 'Was du liebst und hervorheben möchtest.' },
+    downplay: { title: 'Nicht betonen', hint: 'Bereiche, mit denen du dich weniger wohlfühlst: deine Stylistin wählt Schnitte, die sie dezent umspielen.' },
+    parts: { waist: 'Taille', legs: 'Beine', arms: 'Arme', shoulders: 'Schultern', hips: 'Hüfte', bust: 'Brust', belly: 'Bauch', thighs: 'Oberschenkel' },
   },
 };

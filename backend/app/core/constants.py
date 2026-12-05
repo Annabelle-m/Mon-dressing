@@ -153,6 +153,19 @@ class Occasion(str, Enum):
     BEACH = "beach"
 
 
+class Language(str, Enum):
+    FR = "fr"
+    EN = "en"
+    ES = "es"
+    DE = "de"
+    JA = "ja"
+
+
+# Nom de la langue, utilisé dans les consignes données à l'IA.
+LANGUAGE_NAMES: dict[Language, str] = {
+    Language.FR: "français", Language.EN: "anglais", Language.ES: "espagnol", Language.DE: "allemand", Language.JA: "japonais",
+}
+
 FORMALITY_MIN = 1
 FORMALITY_MAX = 5
 FORMALITY_DEFAULT = 3

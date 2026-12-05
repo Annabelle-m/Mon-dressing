@@ -6,6 +6,8 @@ from dataclasses import dataclass
 from app.core.constants import (
     BOTTOM_CATEGORIES, OUTER_CATEGORIES, UPPER_CATEGORIES, Category, Occasion, Season,
 )
+from app.features.morphology.schemas import Morphology
+from app.features.morphology.scoring import morphology_adjustment
 from app.features.outfits.schemas import GarmentIn
 from app.features.outfits.scoring import score_outfit
 from app.features.outfits.taste import TasteProfile
@@ -42,7 +44,8 @@ class Candidate:
         return self.garments[0].id
 
 
-def _clamp(score: float) -> float:
+def clamp_score(score: float) -> float:
+    """Note affichée (0 à 100) ; le classement interne peut dépasser pour mieux départager."""
     return max(0.0, min(100.0, score))
 
 
@@ -110,6 +113,7 @@ def build_candidates(
     rng: random.Random,
     tries: int = CANDIDATE_TRIES,
     taste: TasteProfile | None = None,
+    morphology: Morphology | None = None,
 ) -> list[Candidate]:
     groups = group_by_category(filter_for_season(garments, season))
     if not can_build_outfit(groups):
@@ -121,11 +125,11 @@ def build_candidates(
         pieces += [rng.choice(groups[Category.SHOES])] if groups[Category.SHOES] else []
         pieces += _pick_outer(groups, season, rng)
         pieces += _pick_accessories(groups[Category.ACCESSORIES], rng)
-        candidate = Candidate(tuple(pieces), score_outfit(pieces, season, occasion))
+        candidate = Candidate(tuple(pieces), score_outfit(pieces, season, occasion) + morphology_adjustment(pieces, morphology))
         if taste and taste.is_blocked(candidate.key):
             continue
         if taste:
-            candidate = Candidate(candidate.garments, _clamp(candidate.score + taste.adjustment(pieces)))
+            candidate = Candidate(candidate.garments, candidate.score + taste.adjustment(pieces))
         seen.setdefault(candidate.key, candidate)
     return list(seen.values())
 

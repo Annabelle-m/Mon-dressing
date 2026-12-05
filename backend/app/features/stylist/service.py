@@ -7,7 +7,7 @@ EMPTY_REPLY = "Je n'ai pas de conseil à te donner pour l'instant."
 
 async def chat(gemini: GeminiClient, request: ChatRequest) -> ChatResponse:
     garments = [g for g in request.garments if g.is_active]
-    prompt = build_stylist_prompt(request.message, garments, request.history)
+    prompt = build_stylist_prompt(request.message, garments, request.history, request.morphology, request.language)
     raw = await gemini.generate_json(prompt)
     if not isinstance(raw, dict):
         return ChatResponse(reply=EMPTY_REPLY)

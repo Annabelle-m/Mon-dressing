@@ -1,7 +1,10 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { LegalDoc, legalPath } from '@/core/constants/routes';
+import { LegalDoc, ROUTES, legalPath } from '@/core/constants/routes';
 import { TEXTS } from '@/core/constants/texts';
+import type { Morphology } from '@/features/morphology/types';
+import { useMorphology } from '@/features/morphology/hooks';
+import { isMorphologyEmpty } from '@/features/morphology/morphology.mapper';
 import { signOut } from '@/features/auth/auth.service';
 import { useAuth } from '@/features/auth/useAuth';
 import { useGarments, useLoadDemoGarments, useRemoveDemoGarments } from '@/features/wardrobe/hooks';
@@ -21,6 +24,12 @@ import styles from './ProfileScreen.module.css';
 
 const PASSWORD_MASK = '••••••••';
 
+/** Résumé court affiché sur la ligne : taille, gabarit et forme choisis. */
+const morphologySummary = (m: Morphology): string =>
+  [m.height && TEXTS.morphology.height.options[m.height].label, m.build && TEXTS.morphology.build.options[m.build].label, m.bodyShape && TEXTS.morphology.shape.options[m.bodyShape].label]
+    .filter(Boolean)
+    .join(' · ') || TEXTS.morphology.title;
+
 type SheetName = 'name' | 'email' | 'password' | 'delete';
 
 export function ProfileScreen() {
@@ -29,6 +38,7 @@ export function ProfileScreen() {
   const { data: garments = [] } = useGarments();
   const loadDemo = useLoadDemoGarments();
   const removeDemo = useRemoveDemoGarments();
+  const { data: morphology } = useMorphology();
   const [sheet, setSheet] = useState<SheetName | null>(null);
   const T = TEXTS.profile;
   const name = readName(user);
@@ -40,6 +50,10 @@ export function ProfileScreen() {
     <>
       <ScreenHeader title={T.title} />
       <ProfileIdentity name={name} email={user?.email ?? ''} />
+
+      <SettingsGroup title={T.sections.style}>
+        <SettingsRow label={TEXTS.morphology.title} value={morphology && !isMorphologyEmpty(morphology) ? morphologySummary(morphology) : TEXTS.morphology.summaryEmpty} onClick={() => navigate(ROUTES.morphology)} />
+      </SettingsGroup>
 
       <SettingsGroup title={T.sections.account}>
         <SettingsRow label={T.name} value={fullName || T.notSet} onClick={() => setSheet('name')} />

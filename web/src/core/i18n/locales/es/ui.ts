@@ -146,7 +146,7 @@ export const ui: Ui = {
   profile: {
     title: 'Perfil',
     guest: 'Mi perfil',
-    sections: { account: 'Mi cuenta', preferences: 'Preferencias', info: 'Información', demo: 'Pruebas', session: 'Sesión' },
+    sections: { style: 'Mi estilo', account: 'Mi cuenta', preferences: 'Preferencias', info: 'Información', demo: 'Pruebas', session: 'Sesión' },
     name: 'Nombre y apellidos',
     firstName: 'Nombre',
     lastName: 'Apellidos',
@@ -179,5 +179,17 @@ export const ui: Ui = {
     demoText: 'Añade unas treinta prendas de ejemplo para probar looks, filtros y la IA. Podrás quitarlas con un toque.',
     loadDemo: 'Añadir la ropa de ejemplo',
     removeDemo: 'Quitar la ropa de ejemplo',
+  },
+  morphology: {
+    title: 'Mi morfología',
+    intro: 'Tu estilista la usa para crear looks que te favorezcan. Todo es opcional, puedes cambiarlo cuando quieras y no se comparte.',
+    saved: 'Guardado ✓',
+    summaryEmpty: 'Por completar',
+    height: { title: 'Mi altura', options: { petite: { label: 'Baja', hint: 'Menos de 1,60 m' }, average: { label: 'Media', hint: 'Entre 1,60 m y 1,72 m' }, tall: { label: 'Alta', hint: 'Más de 1,72 m' } } },
+    build: { title: 'Mi complexión', options: { slim: { label: 'Delgada', hint: 'Figura fina, poco volumen' }, in_shape: { label: 'In shape', hint: 'Figura tonificada y atlética' }, average: { label: 'Media', hint: 'Ni muy delgada ni muy redondeada' }, curvy: { label: 'Curvy', hint: 'Formas generosas, curvas marcadas' } } },
+    shape: { title: 'Mi forma', help: 'Mírate de frente: compara el ancho de tus hombros, de tu cintura y de tus caderas.', options: { h: { label: 'H · Rectángulo', hint: 'Hombros, cintura y caderas de ancho parecido. Cintura poco marcada.' }, x: { label: 'X · Reloj de arena', hint: 'Hombros y caderas equilibrados, cintura bien marcada.' }, a: { label: 'A · Pera', hint: 'Caderas más anchas que los hombros, cintura marcada.' }, v: { label: 'V · Triángulo invertido', hint: 'Hombros más anchos que las caderas.' }, o: { label: 'O · Manzana', hint: 'Redondez centrada en el vientre, piernas y brazos más finos.' }, unknown: { label: 'No lo sé', hint: 'Sin problema: elegiremos cortes que sientan bien a todas.' } } },
+    highlight: { title: 'Para realzar', hint: 'Lo que te gusta y quieres que destaque.' },
+    downplay: { title: 'Para no acentuar', hint: 'Zonas con las que te sientes menos cómoda: tu estilista elegirá cortes que las suavicen, con discreción.' },
+    parts: { waist: 'Cintura', legs: 'Piernas', arms: 'Brazos', shoulders: 'Hombros', hips: 'Caderas', bust: 'Pecho', belly: 'Vientre', thighs: 'Muslos' },
   },
 };

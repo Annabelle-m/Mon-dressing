@@ -12,6 +12,7 @@ export const ROUTES = {
   stylist: '/stylist',
   favorites: '/favorites',
   profile: '/profile',
+  morphology: '/profile/morphology',
   legal: '/profile/legal/:doc',
 } as const;
 
