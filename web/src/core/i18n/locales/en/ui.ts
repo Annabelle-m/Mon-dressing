@@ -66,6 +66,10 @@ export const ui: Ui = {
     hint: 'Often rejected, never loved. Consider selling or donating them.',
     empty: 'No forgotten pieces: your whole wardrobe gets its chance.',
   },
+  analysis: {
+    steps: ['Analyzing the garment…', 'Detecting colors…', 'Identifying the style…', 'Preparing the details…'],
+    reassurance: 'A few seconds: everything is working as expected.',
+  },
   photoStudio: {
     title: 'Photo',
     processing: 'Preparing your photo…',

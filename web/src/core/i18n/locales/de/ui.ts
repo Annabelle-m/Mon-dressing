@@ -66,6 +66,10 @@ export const ui: Ui = {
     hint: 'Oft abgelehnt, nie geliebt. Verkaufen oder spenden?',
     empty: 'Keine vergessenen Teile: Dein ganzer Schrank bekommt seine Chance.',
   },
+  analysis: {
+    steps: ['Kleidungsstück wird analysiert…', 'Farben werden erkannt…', 'Stil wird bestimmt…', 'Details werden vorbereitet…'],
+    reassurance: 'Nur wenige Sekunden: Alles läuft normal.',
+  },
   photoStudio: {
     title: 'Foto',
     processing: 'Foto wird vorbereitet…',

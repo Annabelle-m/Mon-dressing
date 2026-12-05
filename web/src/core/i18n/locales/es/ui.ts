@@ -66,6 +66,10 @@ export const ui: Ui = {
     hint: 'Rechazadas a menudo, nunca queridas. Piensa en venderlas o donarlas.',
     empty: 'Ninguna prenda olvidada: todo tu armario tiene su oportunidad.',
   },
+  analysis: {
+    steps: ['Analizando la prenda…', 'Detectando los colores…', 'Identificando el estilo…', 'Preparando la ficha…'],
+    reassurance: 'Unos segundos: todo va con normalidad.',
+  },
   photoStudio: {
     title: 'Foto',
     processing: 'Preparando tu foto…',

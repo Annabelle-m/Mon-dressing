@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { TEXTS } from '@/core/constants/texts';
 import { cx } from '@/core/utils/cx';
 import { PhotoVersion, type PhotoVersions } from '../photo/usePhotoVersions';
+import { Spinner } from '@/shared/components/Spinner/Spinner';
 import { GarmentPhoto } from './GarmentPhoto';
 import styles from './PhotoVersionPicker.module.css';
 
@@ -30,7 +31,7 @@ export function PhotoVersionPicker({ photo, alt, inactive, onChange }: PhotoVers
   return (
     <div className={styles.picker}>
       {selected && <GarmentPhoto url={selected.url} alt={alt} inactive={inactive} />}
-      {status === 'processing' && <p className={styles.status}>{TEXTS.photoStudio.processing}</p>}
+      {status === 'processing' && <p className={styles.status}><Spinner size={16} />{TEXTS.photoStudio.processing}</p>}
       {status === 'failed' && <p className={styles.status}>{TEXTS.photoStudio.failed}</p>}
       {status === 'ready' && (
         <div className={styles.choices} role="radiogroup" aria-label={TEXTS.photoStudio.title}>

@@ -4,6 +4,7 @@ import { FORMALITY_DEFAULT, GarmentCategory } from '@/core/constants/garment';
 import { ROUTES } from '@/core/constants/routes';
 import { TEXTS } from '@/core/constants/texts';
 import { resizeImage } from '@/core/utils/image';
+import { LoadingPanel } from '@/shared/components/LoadingPanel/LoadingPanel';
 import { Icon } from '@/shared/components/Icon/Icon';
 import { ScreenHeader } from '@/shared/components/ScreenHeader/ScreenHeader';
 import { ScreenMessage } from '@/shared/components/ScreenMessage/ScreenMessage';
@@ -58,7 +59,7 @@ export function AddGarmentScreen() {
           <input className={styles.hidden} type="file" accept="image/*" capture="environment" onChange={handleFile} />
         </label>
       )}
-      {original && analyze.isPending && <ScreenMessage>{TEXTS.wardrobe.analyzing}</ScreenMessage>}
+      {original && analyze.isPending && <LoadingPanel imageUrl={photo.options.original?.url} steps={TEXTS.analysis.steps} reassurance={TEXTS.analysis.reassurance} />}
       {original && !analyze.isPending && (
         <>
           {analyze.isError && <p className={styles.notice}>{TEXTS.wardrobe.analyzeFailed}</p>}

@@ -64,6 +64,10 @@ export const ui = {
     hint: 'Souvent refusées, jamais aimées. Pensez à les vendre ou les donner.',
     empty: 'Aucune pièce oubliée : tout votre dressing a sa chance.',
   },
+  analysis: {
+    steps: ['Analyse du vêtement…', 'Reconnaissance des couleurs…', 'Identification du style…', 'Préparation de la fiche…'],
+    reassurance: 'Quelques secondes : tout se passe normalement.',
+  },
   photoStudio: {
     title: 'Photo',
     processing: 'Photo en cours de préparation…',

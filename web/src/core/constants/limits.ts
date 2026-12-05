@@ -14,3 +14,5 @@ export const HOME_RECENT_COUNT = 5;
 export const OUTFIT_TITLE_MAX_LENGTH = 60;
 /** Nombre maximal de tenues aimées / refusées envoyées à l'IA pour apprendre les goûts. */
 export const TASTE_HISTORY_MAX = 200;
+/** Délai entre deux messages d'avancement pendant l'analyse d'une photo. */
+export const LOADING_STEP_INTERVAL_MS = 2500;

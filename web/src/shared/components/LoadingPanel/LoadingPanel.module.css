@@ -1,0 +1,10 @@
+.panel { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); padding: var(--space-4) 0; text-align: center; }
+.frame { position: relative; width: 100%; max-height: 24rem; aspect-ratio: 4 / 5; border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: var(--shadow-soft); overflow: hidden; }
+.image { width: 100%; height: 100%; object-fit: cover; animation: breathe 2.4s ease-in-out infinite; }
+.scan { position: absolute; left: 0; right: 0; top: 0; height: 30%; background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.45), transparent); animation: sweep 2.2s ease-in-out infinite; }
+.step { display: flex; align-items: center; gap: var(--space-2); color: var(--color-text); font-weight: 500; animation: fade 0.4s ease; }
+.reassurance { color: var(--color-text-muted); font-size: var(--font-size-sm); }
+@keyframes sweep { 0% { transform: translateY(-100%); } 100% { transform: translateY(340%); } }
+@keyframes breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.82; } }
+@keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .scan, .image { animation: none; } }
