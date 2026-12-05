@@ -15,7 +15,7 @@ ANALYZE_GARMENT_PROMPT = f"""Tu analyses la photo d'un vêtement ou accessoire p
 Réponds uniquement avec un objet JSON ayant ces clés :
 - "name": nom court en français (ex: "Blazer marron")
 - "category": une valeur parmi [{_values(Category)}]
-- "subcategory": pour tops, accessories et shoes uniquement, une valeur parmi [{_SUBCATEGORY_HELP}], sinon null
+- "subcategory": une valeur parmi [{_SUBCATEGORY_HELP}] correspondant à la catégorie, sinon null
 - "colors": liste (1 à 3) de couleurs parmi [{", ".join(COLOR_PALETTE)}]
 - "formality": entier de {FORMALITY_MIN} (très décontracté) à {FORMALITY_MAX} (très habillé)
 - "seasons": liste parmi [{_values(Season)}]

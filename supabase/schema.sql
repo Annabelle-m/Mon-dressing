@@ -7,9 +7,7 @@ create table if not exists public.garments (
   category text not null check (category in (
     'tops','sweater','sweatshirt','jacket','pants','jeans','shorts','skirt','dress','coat','accessories','shoes')),
   subcategory text check (subcategory is null or subcategory in (
-    'tshirt_short','tshirt_long','tank',
-    'belt','beanie','cap','glasses','bag','earrings','ring','necklace',
-    'boots','ankle_boots','sneakers','ballerinas','sandals','heels')),
+    'tshirt_short','tshirt_long','tank','blouse','top','shirt','polo','bodysuit','crop_top','sweater_light','sweater_warm','turtleneck','cardigan','sweat_hooded','sweat_no_hood','sweat_sport','sweat_zip','blazer','leather_jacket','denim_jacket','bomber','tailored_pants','wide_pants','straight_pants','cargo','jogger','leggings','skinny_jeans','straight_jeans','wide_jeans','mom_jeans','flare_jeans','denim_shorts','chic_shorts','sport_shorts','bermuda','mini_skirt','midi_skirt','long_skirt','pleated_skirt','mini_dress','midi_dress','maxi_dress','evening_dress','shirt_dress','knit_dress','long_coat','trench','puffer','parka','belt','beanie','cap','glasses','bag','earrings','ring','necklace','scarf','gloves','hat','watch','bracelet','hair_accessory','boots','ankle_boots','sneakers','ballerinas','sandals','heels','loafers','mules','derbies','espadrilles')),
   colors text[] not null default '{}',
   formality smallint not null default 3 check (formality between 1 and 5),
   seasons text[] not null default '{}',

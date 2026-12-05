@@ -1,8 +1,9 @@
-import { CATEGORY_LABELS, CATEGORY_ORDER, SEASON_LABELS, SUBCATEGORIES, SUBCATEGORY_LABELS, type Season, type Subcategory } from '@/core/constants/garment';
+import { CATEGORY_LABELS, CATEGORY_ORDER, SEASON_LABELS, type Season, type Subcategory } from '@/core/constants/garment';
 import { TEXTS } from '@/core/constants/texts';
 import { SelectPill } from '@/shared/components/SelectPill/SelectPill';
 import { CATEGORY_FILTER_ALL, type CategoryFilter } from '../categoryFilter';
 import styles from './GarmentFilters.module.css';
+import { SubcategoryChips } from './SubcategoryChips';
 
 const EMPTY = '';
 
@@ -25,23 +26,15 @@ interface GarmentFiltersProps {
   onSubcategoryChange: (value: Subcategory | null) => void;
 }
 
-/** Une seule ligne de filtres compacts : saison, catégorie et, si elle en a, type. */
+/** Saison et catégorie en pastilles compactes ; les types de la catégorie choisie en bulles dessous. */
 export function GarmentFilters({ season, category, subcategory, onSeasonChange, onCategoryChange, onSubcategoryChange }: GarmentFiltersProps) {
-  const types = category === CATEGORY_FILTER_ALL ? undefined : SUBCATEGORIES[category];
-
   return (
     <div className={styles.filters}>
-      <SelectPill label={TEXTS.outfits.season} value={season ?? EMPTY} emptyValue={EMPTY} options={SEASON_OPTIONS} onChange={(value) => onSeasonChange(value ? (value as Season) : null)} />
-      <SelectPill label={TEXTS.wardrobe.category} value={category} emptyValue={CATEGORY_FILTER_ALL} options={CATEGORY_OPTIONS} onChange={(value) => onCategoryChange(value as CategoryFilter)} />
-      {types && (
-        <SelectPill
-          label={TEXTS.wardrobe.subcategory}
-          value={subcategory ?? EMPTY}
-          emptyValue={EMPTY}
-          options={[{ value: EMPTY, label: TEXTS.wardrobe.allSubcategories }, ...types.map((key) => ({ value: key, label: SUBCATEGORY_LABELS[key] }))]}
-          onChange={(value) => onSubcategoryChange(value ? (value as Subcategory) : null)}
-        />
-      )}
+      <div className={styles.pills}>
+        <SelectPill label={TEXTS.outfits.season} value={season ?? EMPTY} emptyValue={EMPTY} options={SEASON_OPTIONS} onChange={(value) => onSeasonChange(value ? (value as Season) : null)} />
+        <SelectPill label={TEXTS.wardrobe.category} value={category} emptyValue={CATEGORY_FILTER_ALL} options={CATEGORY_OPTIONS} onChange={(value) => onCategoryChange(value as CategoryFilter)} />
+      </div>
+      {category !== CATEGORY_FILTER_ALL && <SubcategoryChips category={category} value={subcategory} onChange={onSubcategoryChange} />}
     </div>
   );
 }
