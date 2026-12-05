@@ -9,6 +9,7 @@ from app.core.constants import Season
 from app.features.outfits.generator import Candidate, build_candidates, select_top
 from app.features.outfits.prompts import build_describe_prompt
 from app.features.outfits.schemas import GenerateRequest, OutfitOut
+from app.features.outfits.taste import TasteProfile
 
 FALLBACK_TITLE = "Tenue {index}"
 
@@ -34,10 +35,14 @@ async def _describe(gemini: GeminiClient, candidates: list[Candidate], season: S
 async def generate_outfits(gemini: GeminiClient, request: GenerateRequest) -> list[OutfitOut]:
     rng = random.Random()
     season = request.season or current_season()
-    candidates = build_candidates(request.garments, season, request.occasion, rng)
+    taste = TasteProfile(request.garments, request.liked, request.disliked)
+    candidates = build_candidates(request.garments, season, request.occasion, rng, taste=taste)
     top = select_top(candidates, request.count, rng)
     if not top:
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, Msg.NOT_ENOUGH_FOR_SEASON)
+        # Rien de nouveau : soit tout a déjà été refusé, soit le dressing est insuffisant.
+        has_any = build_candidates(request.garments, season, request.occasion, rng)
+        message = Msg.NO_NEW_OUTFIT if has_any else Msg.NOT_ENOUGH_FOR_SEASON
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, message)
 
     texts = await _describe(gemini, top, season)
     return [

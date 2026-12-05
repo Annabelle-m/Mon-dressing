@@ -1,7 +1,7 @@
 from pydantic import BaseModel, Field
 
 from app.core.constants import (
-    FORMALITY_DEFAULT, FORMALITY_MAX, FORMALITY_MIN, MAX_GARMENTS_PER_REQUEST, Category, Occasion, Season, Subcategory,
+    FORMALITY_DEFAULT, FORMALITY_MAX, FORMALITY_MIN, MAX_GARMENTS_PER_REQUEST, MAX_TASTE_OUTFITS, Category, Occasion, Season, Subcategory,
 )
 from app.core.seasons import default_seasons
 
@@ -31,6 +31,8 @@ class GenerateRequest(BaseModel):
     occasion: Occasion | None = None
     season: Season | None = None
     count: int = Field(default=DEFAULT_OUTFIT_COUNT, ge=1, le=MAX_OUTFIT_COUNT)
+    liked: list[list[str]] = Field(default_factory=list, max_length=MAX_TASTE_OUTFITS)
+    disliked: list[list[str]] = Field(default_factory=list, max_length=MAX_TASTE_OUTFITS)
 
 
 class OutfitOut(BaseModel):

@@ -104,6 +104,8 @@ export const TEXTS = {
     generateAnother: 'Générer une autre tenue',
     generating: 'Création en cours…',
     saved: 'Enregistrée',
+    dislike: "Je n'aime pas",
+    dislikeNoted: 'Noté : je m’en souviendrai et je ne vous reproposerai pas cette tenue.',
     notEnough: "Ajoutez au moins un haut et un bas, ou une robe, pour générer des tenues.",
     compose: 'Composer moi-même',
     generateAi: 'Générer par IA',

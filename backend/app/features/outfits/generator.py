@@ -8,6 +8,7 @@ from app.core.constants import (
 )
 from app.features.outfits.schemas import GarmentIn
 from app.features.outfits.scoring import score_outfit
+from app.features.outfits.taste import TasteProfile
 
 CANDIDATE_TRIES = 400
 DRESS_PROBABILITY = 0.3
@@ -39,6 +40,10 @@ class Candidate:
             if g.category == Category.DRESS or g.category in UPPER_CATEGORIES:
                 return g.id
         return self.garments[0].id
+
+
+def _clamp(score: float) -> float:
+    return max(0.0, min(100.0, score))
 
 
 def filter_for_season(garments: list[GarmentIn], season: Season) -> list[GarmentIn]:
@@ -104,6 +109,7 @@ def build_candidates(
     occasion: Occasion | None,
     rng: random.Random,
     tries: int = CANDIDATE_TRIES,
+    taste: TasteProfile | None = None,
 ) -> list[Candidate]:
     groups = group_by_category(filter_for_season(garments, season))
     if not can_build_outfit(groups):
@@ -116,6 +122,10 @@ def build_candidates(
         pieces += _pick_outer(groups, season, rng)
         pieces += _pick_accessories(groups[Category.ACCESSORIES], rng)
         candidate = Candidate(tuple(pieces), score_outfit(pieces, season, occasion))
+        if taste and taste.is_blocked(candidate.key):
+            continue
+        if taste:
+            candidate = Candidate(candidate.garments, _clamp(candidate.score + taste.adjustment(pieces)))
         seen.setdefault(candidate.key, candidate)
     return list(seen.values())
 
