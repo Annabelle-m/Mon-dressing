@@ -1,5 +1,6 @@
 import { GarmentCategory, Subcategory } from '@/core/constants/garment';
 import type { Garment } from '@/features/wardrobe/types';
+import { fitToBoard } from './collageFit';
 
 /** Position d'une pièce sur la planche, en % de sa largeur et de sa hauteur. */
 export interface Rect {
@@ -20,21 +21,21 @@ type SlotName =
   | 'scarf' | 'glasses' | 'bag' | 'headwear' | 'gloves' | 'belt'
   | 'extra1' | 'extra2';
 
-/** Disposition « planche de tendance » : pièce principale au centre, le reste autour (la ceinture reste à côté : posée sur la robe, elle disparaît). */
+/** Disposition « planche de tendance » serrée (planche 2/3) : pièce principale au centre, accessoires grands autour. */
 const SLOTS: Record<SlotName, Rect> = {
-  dress: { x: 27, y: 5, w: 46, h: 86, z: 1 },
-  upper: { x: 26, y: 4, w: 48, h: 38, z: 1 },
-  bottom: { x: 29, y: 36, w: 42, h: 56, z: 2 },
-  outer: { x: 0, y: 3, w: 38, h: 36, z: 3 },
-  headwear: { x: 3, y: 42, w: 24, h: 20, z: 3 },
-  belt: { x: 3, y: 64, w: 28, h: 12, z: 3 },
-  gloves: { x: 3, y: 78, w: 24, h: 18, z: 3 },
-  scarf: { x: 64, y: 2, w: 34, h: 32, z: 3 },
-  glasses: { x: 68, y: 37, w: 30, h: 10, z: 3 },
-  bag: { x: 66, y: 49, w: 32, h: 26, z: 3 },
-  shoes: { x: 64, y: 76, w: 34, h: 22, z: 3 },
-  extra1: { x: 30, y: 92, w: 14, h: 8, z: 3 },
-  extra2: { x: 46, y: 92, w: 14, h: 8, z: 3 },
+  dress: { x: 24, y: 3, w: 52, h: 85, z: 1 },
+  upper: { x: 27, y: 6, w: 48, h: 40, z: 2 },
+  bottom: { x: 24, y: 32, w: 46, h: 56, z: 1 },
+  outer: { x: 0, y: 3, w: 44, h: 34, z: 1 },
+  scarf: { x: 68, y: 2, w: 32, h: 34, z: 3 },
+  glasses: { x: 72, y: 37, w: 27, h: 10, z: 3 },
+  bag: { x: 68, y: 48, w: 31, h: 24, z: 3 },
+  shoes: { x: 68, y: 73, w: 32, h: 20, z: 3 },
+  headwear: { x: 2, y: 47, w: 26, h: 18, z: 3 },
+  gloves: { x: 1, y: 66, w: 26, h: 18, z: 3 },
+  belt: { x: 2, y: 86, w: 28, h: 10, z: 3 },
+  extra1: { x: 32, y: 89, w: 20, h: 10, z: 3 },
+  extra2: { x: 54, y: 89, w: 20, h: 10, z: 3 },
 };
 
 const OVERFLOW_SLOTS: readonly SlotName[] = ['extra1', 'extra2'];
@@ -88,14 +89,14 @@ export function layoutCollage(garments: Garment[]): Placement[] {
     taken.add(slot);
     placements.push({ garment, rect: SLOTS[slot] });
   }
-  return placements;
+  return fitToBoard(placements);
 }
 
-const FULL_BOARD_RATIO = 5 / 7;
-const MEDIUM_BOARD_RATIO = 5 / 6;
+const FULL_BOARD_RATIO = 2 / 3;
+const MEDIUM_BOARD_RATIO = 4 / 5;
 const COMPACT_BOARD_RATIO = 1;
-const COMPACT_MAX_PIECES = 5;
-const MEDIUM_MAX_PIECES = 7;
+const COMPACT_MAX_PIECES = 3;
+const MEDIUM_MAX_PIECES = 5;
 
 /** Moins il y a de pièces, plus la planche est courte : pas de grand vide autour des pièces. */
 export function boardAspectRatio(pieceCount: number): number {
