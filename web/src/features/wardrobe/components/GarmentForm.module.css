@@ -2,7 +2,7 @@
 .group { display: flex; flex-direction: column; gap: var(--space-2); }
 .label { font-size: var(--font-size-sm); color: var(--color-text-muted); }
 .chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.row { display: grid; grid-template-columns: 3fr 2fr; gap: var(--space-3); }
+.row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--space-3); }
 .help { font-size: var(--font-size-xs); color: var(--color-text-muted); }
 .actions {
   position: sticky; bottom: var(--nav-height); display: flex; gap: var(--space-3);

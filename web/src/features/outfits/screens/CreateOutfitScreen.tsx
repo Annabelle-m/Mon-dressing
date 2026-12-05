@@ -32,7 +32,7 @@ export function CreateOutfitScreen() {
     <>
       <ScreenHeader title={TEXTS.outfits.newTitle} showBack />
       <div className={styles.options}>
-        <OptionGroup label={TEXTS.outfits.occasion} labels={OCCASION_LABELS} value={occasion} onChange={setOccasion} />
+        <OptionGroup label={TEXTS.outfits.style} labels={OCCASION_LABELS} value={occasion} onChange={setOccasion} />
         <OptionGroup label={TEXTS.outfits.season} labels={SEASON_LABELS} value={season} onChange={setSeason} />
         <p className={styles.label}>{TEXTS.outfits.seasonHint}</p>
         <Button fullWidth icon="sparkle" loading={generate.isPending} onClick={() => generate.mutate({ garments, occasion, season })}>

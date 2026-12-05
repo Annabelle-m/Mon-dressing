@@ -1,9 +1,10 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import {
-  CATEGORY_LABELS, CATEGORY_ORDER, FORMALITY_LABELS, FORMALITY_LEVELS, OCCASION_LABELS, SEASON_LABELS,
+  CATEGORY_LABELS, CATEGORY_ORDER, OCCASION_LABELS, SEASON_LABELS,
   SUBCATEGORIES, SUBCATEGORY_LABELS, type Occasion, type Season,
 } from '@/core/constants/garment';
 import { TEXTS } from '@/core/constants/texts';
+import { formalityFromOccasions } from '@/core/utils/formality';
 import { Button } from '@/shared/components/Button/Button';
 import { Field } from '@/shared/components/Field/Field';
 import { Switch } from '@/shared/components/Switch/Switch';
@@ -37,7 +38,7 @@ export function GarmentForm({ previewUrl, initial, saving, submitLabel = TEXTS.c
 
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
-    onSubmit({ ...draft, name: draft.name.trim(), brand: draft.brand.trim(), size: draft.size.trim() });
+    onSubmit({ ...draft, formality: formalityFromOccasions(draft.occasions, draft.formality), name: draft.name.trim(), brand: draft.brand.trim(), size: draft.size.trim() });
   };
 
   return (
@@ -75,12 +76,6 @@ export function GarmentForm({ previewUrl, initial, saving, submitLabel = TEXTS.c
       </FormSection>
 
       <FormSection title={TEXTS.wardrobe.sectionStyle}>
-        <ChipGroup
-          label={TEXTS.wardrobe.formality}
-          options={FORMALITY_LEVELS.map((value) => ({ value, label: FORMALITY_LABELS[value] }))}
-          isSelected={(value) => draft.formality === value}
-          onToggle={(formality) => patch({ formality })}
-        />
         <ChipGroup<Season>
           label={TEXTS.wardrobe.seasons}
           options={entries(SEASON_LABELS)}

@@ -128,12 +128,14 @@ export const OCCASION_LABELS: Record<Occasion, string> = {
   beach: 'Plage',
 };
 
-export const FORMALITY_LEVELS = [1, 2, 3, 4, 5] as const;
-export const FORMALITY_DEFAULT = 3;
-export const FORMALITY_LABELS: Record<number, string> = {
-  1: 'Très décontracté',
-  2: 'Décontracté',
-  3: 'Polyvalent',
-  4: 'Habillé',
-  5: 'Très habillé',
+/** Niveau de formalité déduit d'un style (utilisé par le scoring des tenues). */
+export const OCCASION_FORMALITY: Record<Occasion, number> = {
+  beach: 1,
+  casual: 2,
+  city: 3,
+  work: 4,
+  evening: 4,
+  event: 5,
 };
+
+export const FORMALITY_DEFAULT = 3;
