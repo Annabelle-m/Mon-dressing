@@ -9,7 +9,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SVG_DIR = ROOT / "web" / "public" / "demo"
 TS_FILE = ROOT / "web" / "src" / "features" / "wardrobe" / "demoGarments.ts"
-BACKGROUND = "#EFE3D6"
 STROKE = "rgba(74,44,35,0.35)"
 
 SLEEVELESS = "M110 60 L130 60 Q150 110 170 60 L190 60 L200 130 L210 330 L90 330 L100 130 Z"
@@ -103,7 +102,7 @@ ITEMS = [
 def svg(kind, color):
     return (
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400">'
-        f'<rect width="300" height="400" fill="{BACKGROUND}"/>{art(kind, color)}</svg>'
+        f'{art(kind, color)}</svg>'
     )
 
 

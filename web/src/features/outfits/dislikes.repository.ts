@@ -14,3 +14,9 @@ export async function saveDislikedOutfit(garmentIds: string[]): Promise<void> {
   const { error } = await supabase.from(TABLE).insert({ garment_ids: garmentIds });
   if (error) throw error;
 }
+
+/** Annule un refus (clic par erreur) : supprime les refus portant exactement cette composition. */
+export async function deleteDislikedOutfit(garmentIds: string[]): Promise<void> {
+  const { error } = await supabase.from(TABLE).delete().contains('garment_ids', garmentIds).containedBy('garment_ids', garmentIds);
+  if (error) throw error;
+}

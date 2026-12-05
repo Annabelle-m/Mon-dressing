@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { QUERY_KEYS } from '@/core/constants/queryKeys';
 import { generateOutfits } from './outfits.api';
-import { fetchDislikedOutfits, saveDislikedOutfit } from './dislikes.repository';
+import { deleteDislikedOutfit, fetchDislikedOutfits, saveDislikedOutfit } from './dislikes.repository';
 import { deleteOutfit, fetchOutfits, renameOutfit, saveOutfit, updateOutfitMeta, setFavorite } from './outfits.repository';
 import type { OutfitDraft } from './types';
 
@@ -27,4 +27,9 @@ export const useDislikedOutfits = () => useQuery({ queryKey: QUERY_KEYS.disliked
 export const useDislikeOutfit = () => {
   const client = useQueryClient();
   return useMutation({ mutationFn: saveDislikedOutfit, onSuccess: () => client.invalidateQueries({ queryKey: QUERY_KEYS.dislikedOutfits }) });
+};
+
+export const useUndoDislike = () => {
+  const client = useQueryClient();
+  return useMutation({ mutationFn: deleteDislikedOutfit, onSuccess: () => client.invalidateQueries({ queryKey: QUERY_KEYS.dislikedOutfits }) });
 };

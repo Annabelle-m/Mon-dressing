@@ -105,6 +105,7 @@ export const TEXTS = {
     generating: 'Création en cours…',
     saved: 'Enregistrée',
     dislike: "Je n'aime pas",
+    previous: 'Revenir à la tenue précédente',
     dislikeNoted: 'Noté : je m’en souviendrai et je ne vous reproposerai pas cette tenue.',
     notEnough: "Ajoutez au moins un haut et un bas, ou une robe, pour générer des tenues.",
     compose: 'Composer moi-même',
