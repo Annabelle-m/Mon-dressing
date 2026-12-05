@@ -13,7 +13,7 @@ export function SelectionBar({ count, onCreateOutfit }: SelectionBarProps) {
   return (
     <div className={styles.bar}>
       <span className={styles.count}>{count} {TEXTS.outfits.selectedCount}</span>
-      <Button disabled={count < MIN_OUTFIT_PIECES} onClick={onCreateOutfit}>{TEXTS.wardrobe.createOutfit}</Button>
+      <Button icon="outfit" disabled={count < MIN_OUTFIT_PIECES} onClick={onCreateOutfit}>{TEXTS.wardrobe.createOutfit}</Button>
     </div>
   );
 }
