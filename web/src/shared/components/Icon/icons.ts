@@ -1,0 +1,16 @@
+export const ICON_PATHS = {
+  home: 'M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z',
+  hanger: 'M12 8V7a2 2 0 1 0-2-2M12 8l9 7.2a1 1 0 0 1-.6 1.8H3.6a1 1 0 0 1-.6-1.8z',
+  sparkle: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z',
+  heart: 'M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z',
+  user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
+  plus: 'M12 5v14M5 12h14',
+  back: 'M15 5l-7 7 7 7',
+  calendar: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',
+  chat: 'M4 5h16v11H9l-5 4z',
+  camera: 'M4 8h4l1.5-2h5L16 8h4v11H4zM12 16.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  logout: 'M9 4H4v16h5M16 8l4 4-4 4M20 12H9',
+  trash: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',
+} as const;
+
+export type IconName = keyof typeof ICON_PATHS;
