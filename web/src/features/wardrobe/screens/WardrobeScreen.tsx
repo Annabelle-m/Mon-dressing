@@ -1,25 +1,21 @@
-import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ROUTES } from '@/core/constants/routes';
 import { TEXTS } from '@/core/constants/texts';
 import { Icon } from '@/shared/components/Icon/Icon';
 import { ScreenHeader, screenHeaderStyles } from '@/shared/components/ScreenHeader/ScreenHeader';
 import { ScreenMessage } from '@/shared/components/ScreenMessage/ScreenMessage';
-import { CATEGORY_FILTER_ALL, CategoryTabs, type CategoryFilter } from '../components/CategoryTabs';
+import { GarmentFilters } from '../components/GarmentFilters';
 import { GarmentGrid } from '../components/GarmentGrid';
 import { useDeleteGarment, useGarments } from '../hooks';
+import { useGarmentFilter } from '../useGarmentFilter';
 import type { Garment } from '../types';
 
 export function WardrobeScreen() {
   const navigate = useNavigate();
   const { data: garments = [], isLoading, isError } = useGarments();
   const deleteGarment = useDeleteGarment();
-  const [filter, setFilter] = useState<CategoryFilter>(CATEGORY_FILTER_ALL);
-
-  const visible = useMemo(
-    () => (filter === CATEGORY_FILTER_ALL ? garments : garments.filter((g) => g.category === filter)),
-    [garments, filter],
-  );
+  const filter = useGarmentFilter(garments);
+  const { visible } = filter;
 
   const handleSelect = (garment: Garment) => {
     if (window.confirm(`${TEXTS.wardrobe.deleteConfirm}\n${garment.name}`)) deleteGarment.mutate(garment);
@@ -35,7 +31,7 @@ export function WardrobeScreen() {
           </button>
         }
       />
-      <CategoryTabs value={filter} onChange={setFilter} />
+      <GarmentFilters category={filter.category} subcategory={filter.subcategory} onCategoryChange={filter.setCategory} onSubcategoryChange={filter.setSubcategory} />
       <div style={{ height: 'var(--space-3)' }} />
       {isLoading && <ScreenMessage>{TEXTS.common.loading}</ScreenMessage>}
       {isError && <ScreenMessage>{TEXTS.common.error}</ScreenMessage>}

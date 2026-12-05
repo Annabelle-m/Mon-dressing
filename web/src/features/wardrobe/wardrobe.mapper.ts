@@ -4,6 +4,7 @@ export const toGarment = (row: GarmentRow, imageUrl: string): Garment => ({
   id: row.id,
   name: row.name,
   category: row.category,
+  subcategory: row.subcategory,
   colors: row.colors,
   formality: row.formality,
   seasons: row.seasons,

@@ -1,7 +1,7 @@
 """Scoring stylistique d'une tenue (fonctions pures, testables)."""
 from collections.abc import Sequence
 
-from app.core.constants import FORMALITY_MAX, FORMALITY_MIN, NEUTRAL_COLORS, Category, Occasion, Season
+from app.core.constants import FORMALITY_MAX, FORMALITY_MIN, NEUTRAL_COLORS, OUTER_CATEGORIES, Category, Occasion, Season
 from app.features.outfits.schemas import GarmentIn
 
 WEIGHT_COLOR = 0.35
@@ -13,7 +13,8 @@ SCORE_SCALE = 100
 
 # Score couleur selon le nombre de couleurs vives distinctes (0, 1, 2, 3 et plus)
 COLOR_SCORE_BY_ACCENT_COUNT = (1.0, 0.8, 0.4, 0.0)
-EXTRA_CATEGORIES = (Category.OUTERWEAR, Category.BAG)
+# Une tenue est plus finie avec une couche extérieure et un accessoire.
+EXTRA_CATEGORY_GROUPS = (frozenset(OUTER_CATEGORIES), frozenset({Category.ACCESSORIES}))
 
 
 def color_score(garments: Sequence[GarmentIn]) -> float:
@@ -28,16 +29,20 @@ def formality_score(garments: Sequence[GarmentIn]) -> float:
     return 1 - spread / (FORMALITY_MAX - FORMALITY_MIN)
 
 
+def _values(garment: GarmentIn, attribute: str):
+    return garment.effective_seasons if attribute == "seasons" else (getattr(garment, attribute) or [])
+
+
 def _match_ratio(garments: Sequence[GarmentIn], attribute: str, target: Season | Occasion | None) -> float:
     if target is None:
         return 1.0
-    matches = sum(1 for g in garments if not getattr(g, attribute) or target in getattr(g, attribute))
+    matches = sum(1 for g in garments if not (values := _values(g, attribute)) or target in values)
     return matches / len(garments)
 
 
 def extras_score(garments: Sequence[GarmentIn]) -> float:
     present = {g.category for g in garments}
-    return sum(1 for c in EXTRA_CATEGORIES if c in present) / len(EXTRA_CATEGORIES)
+    return sum(1 for group in EXTRA_CATEGORY_GROUPS if present & group) / len(EXTRA_CATEGORY_GROUPS)
 
 
 def score_outfit(

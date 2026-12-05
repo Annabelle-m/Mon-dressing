@@ -1,8 +1,9 @@
 from pydantic import BaseModel, Field
 
 from app.core.constants import (
-    FORMALITY_DEFAULT, FORMALITY_MAX, FORMALITY_MIN, MAX_GARMENTS_PER_REQUEST, Category, Occasion, Season,
+    FORMALITY_DEFAULT, FORMALITY_MAX, FORMALITY_MIN, MAX_GARMENTS_PER_REQUEST, Category, Occasion, Season, Subcategory,
 )
+from app.core.seasons import default_seasons
 
 DEFAULT_OUTFIT_COUNT = 3
 MAX_OUTFIT_COUNT = 5
@@ -12,10 +13,16 @@ class GarmentIn(BaseModel):
     id: str
     name: str = ""
     category: Category
+    subcategory: Subcategory | None = None
     colors: list[str] = Field(default_factory=list)
     formality: int = Field(default=FORMALITY_DEFAULT, ge=FORMALITY_MIN, le=FORMALITY_MAX)
     seasons: list[Season] = Field(default_factory=list)
     occasions: list[Occasion] = Field(default_factory=list)
+
+    @property
+    def effective_seasons(self) -> frozenset[Season]:
+        """Saisons renseignées, sinon saisons habituelles de ce type de pièce."""
+        return frozenset(self.seasons) or default_seasons(self.category, self.subcategory)
 
 
 class GenerateRequest(BaseModel):

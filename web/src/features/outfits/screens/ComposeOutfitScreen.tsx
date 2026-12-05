@@ -1,0 +1,76 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { MIN_OUTFIT_PIECES } from '@/core/constants/limits';
+import { ROUTES } from '@/core/constants/routes';
+import { TEXTS } from '@/core/constants/texts';
+import { Button } from '@/shared/components/Button/Button';
+import { Field } from '@/shared/components/Field/Field';
+import { ScreenHeader } from '@/shared/components/ScreenHeader/ScreenHeader';
+import { ScreenMessage } from '@/shared/components/ScreenMessage/ScreenMessage';
+import { GarmentFilters } from '@/features/wardrobe/components/GarmentFilters';
+import { GarmentGrid } from '@/features/wardrobe/components/GarmentGrid';
+import { useGarments } from '@/features/wardrobe/hooks';
+import { useGarmentFilter } from '@/features/wardrobe/useGarmentFilter';
+import { FavoriteButton } from '../components/FavoriteButton';
+import { useSaveOutfit } from '../hooks';
+import styles from './ComposeOutfitScreen.module.css';
+
+const toggle = (set: ReadonlySet<string>, id: string): Set<string> => {
+  const next = new Set(set);
+  if (!next.delete(id)) next.add(id);
+  return next;
+};
+
+/** Création manuelle : l'utilisatrice choisit elle-même les pièces de sa tenue. */
+export function ComposeOutfitScreen() {
+  const navigate = useNavigate();
+  const { data: garments = [], isLoading } = useGarments();
+  const save = useSaveOutfit();
+  const filter = useGarmentFilter(garments);
+  const [selected, setSelected] = useState<ReadonlySet<string>>(new Set());
+  const [title, setTitle] = useState('');
+  const [isFavorite, setIsFavorite] = useState(false);
+
+  const canSave = selected.size >= MIN_OUTFIT_PIECES;
+
+  const handleSave = () =>
+    save.mutate(
+      {
+        draft: {
+          title: title.trim() || TEXTS.outfits.defaultManualTitle,
+          description: '',
+          garmentIds: garments.filter((g) => selected.has(g.id)).map((g) => g.id),
+          occasion: null,
+          season: null,
+          score: null,
+          source: 'manual',
+        },
+        isFavorite,
+      },
+      { onSuccess: () => navigate(ROUTES.outfits) },
+    );
+
+  return (
+    <>
+      <ScreenHeader title={TEXTS.outfits.composeTitle} showBack />
+      <p className={styles.hint}>{TEXTS.outfits.composeHint}</p>
+      <GarmentFilters category={filter.category} subcategory={filter.subcategory} onCategoryChange={filter.setCategory} onSubcategoryChange={filter.setSubcategory} />
+      <div className={styles.spacer} />
+      {isLoading && <ScreenMessage>{TEXTS.common.loading}</ScreenMessage>}
+      {!isLoading && filter.visible.length === 0 && <ScreenMessage>{TEXTS.wardrobe.empty}</ScreenMessage>}
+      <GarmentGrid garments={filter.visible} selectedIds={selected} onSelect={(g) => setSelected((current) => toggle(current, g.id))} />
+      <div className={styles.footer}>
+        <Field label={TEXTS.outfits.titleLabel} value={title} onChange={(e) => setTitle(e.target.value)} />
+        <p className={styles.hint}>
+          {selected.size} {TEXTS.outfits.selectedCount}
+          {!canSave && ` — ${TEXTS.outfits.composeMinPieces}`}
+        </p>
+        {save.isError && <p className={styles.error}>{TEXTS.common.error}</p>}
+        <div className={styles.actions}>
+          <FavoriteButton active={isFavorite} label={TEXTS.nav.favorites} onClick={() => setIsFavorite((v) => !v)} />
+          <Button fullWidth disabled={!canSave} loading={save.isPending} onClick={handleSave}>{TEXTS.common.save}</Button>
+        </div>
+      </div>
+    </>
+  );
+}

@@ -1,15 +1,25 @@
-"""Génération de combinaisons de tenues cohérentes à partir des pièces disponibles."""
+"""Génération de combinaisons de tenues cohérentes (saison, pièces complémentaires)."""
 import random
 from collections import defaultdict
 from dataclasses import dataclass
 
-from app.core.constants import Category, Occasion, Season
+from app.core.constants import (
+    BOTTOM_CATEGORIES, OUTER_CATEGORIES, UPPER_CATEGORIES, Category, Occasion, Season,
+)
 from app.features.outfits.schemas import GarmentIn
 from app.features.outfits.scoring import score_outfit
 
 CANDIDATE_TRIES = 400
 DRESS_PROBABILITY = 0.3
-OPTIONAL_PIECE_PROBABILITY = 0.5
+ACCESSORY_PROBABILITY = 0.4
+MAX_ACCESSORIES = 2
+LAYERING_PROBABILITY = 0.5
+
+# Probabilité d'ajouter une veste ou un manteau selon la saison.
+OUTER_PROBABILITY: dict[Season, float] = {Season.SUMMER: 0.1, Season.MID_SEASON: 0.7, Season.WINTER: 1.0}
+# Superposition d'un pull/sweat sur un haut léger, seulement quand il fait froid.
+LAYERING_SEASONS = frozenset({Season.WINTER})
+LAYER_CATEGORIES = (Category.SWEATER, Category.SWEATSHIRT)
 
 
 @dataclass(frozen=True)
@@ -25,9 +35,13 @@ class Candidate:
     def base_id(self) -> str:
         """Pièce principale (robe ou haut) utilisée pour diversifier les résultats."""
         for g in self.garments:
-            if g.category in (Category.DRESS, Category.TOP):
+            if g.category == Category.DRESS or g.category in UPPER_CATEGORIES:
                 return g.id
         return self.garments[0].id
+
+
+def filter_for_season(garments: list[GarmentIn], season: Season) -> list[GarmentIn]:
+    return [g for g in garments if season in g.effective_seasons]
 
 
 def group_by_category(garments: list[GarmentIn]) -> dict[Category, list[GarmentIn]]:
@@ -37,41 +51,68 @@ def group_by_category(garments: list[GarmentIn]) -> dict[Category, list[GarmentI
     return groups
 
 
+def _of(groups: dict[Category, list[GarmentIn]], categories: tuple[Category, ...]) -> list[GarmentIn]:
+    return [g for category in categories for g in groups[category]]
+
+
 def can_build_outfit(groups: dict[Category, list[GarmentIn]]) -> bool:
-    has_pair = bool(groups[Category.TOP]) and bool(groups[Category.BOTTOM])
+    has_pair = bool(_of(groups, UPPER_CATEGORIES)) and bool(_of(groups, BOTTOM_CATEGORIES))
     return has_pair or bool(groups[Category.DRESS])
 
 
-def _pick_base(groups: dict[Category, list[GarmentIn]], rng: random.Random) -> list[GarmentIn]:
+def _pick_base(groups: dict[Category, list[GarmentIn]], season: Season, rng: random.Random) -> list[GarmentIn]:
     dresses = groups[Category.DRESS]
-    has_pair = bool(groups[Category.TOP]) and bool(groups[Category.BOTTOM])
-    use_dress = bool(dresses) and (not has_pair or rng.random() < DRESS_PROBABILITY)
-    if use_dress:
+    uppers, bottoms = _of(groups, UPPER_CATEGORIES), _of(groups, BOTTOM_CATEGORIES)
+    has_pair = bool(uppers) and bool(bottoms)
+    if dresses and (not has_pair or rng.random() < DRESS_PROBABILITY):
         return [rng.choice(dresses)]
-    return [rng.choice(groups[Category.TOP]), rng.choice(groups[Category.BOTTOM])]
+    upper = rng.choice(uppers)
+    base = [upper, rng.choice(bottoms)]
+    layers = _of(groups, LAYER_CATEGORIES)
+    if season in LAYERING_SEASONS and upper.category == Category.TOPS and layers and rng.random() < LAYERING_PROBABILITY:
+        base.append(rng.choice(layers))
+    return base
 
 
-def _pick_optional(items: list[GarmentIn], rng: random.Random, probability: float) -> list[GarmentIn]:
-    return [rng.choice(items)] if items and rng.random() < probability else []
+def _pick_outer(groups: dict[Category, list[GarmentIn]], season: Season, rng: random.Random) -> list[GarmentIn]:
+    outers = _of(groups, OUTER_CATEGORIES)
+    if not outers or rng.random() >= OUTER_PROBABILITY[season]:
+        return []
+    if season == Season.WINTER:
+        coats = groups[Category.COAT]
+        return [rng.choice(coats or outers)]
+    return [rng.choice(outers)]
+
+
+def _pick_accessories(items: list[GarmentIn], rng: random.Random) -> list[GarmentIn]:
+    """Au plus une pièce par type d'accessoire (pas deux sacs, par exemple)."""
+    shuffled = rng.sample(items, len(items))
+    chosen: dict[object, GarmentIn] = {}
+    for item in shuffled:
+        if len(chosen) == MAX_ACCESSORIES:
+            break
+        if item.subcategory not in chosen and rng.random() < ACCESSORY_PROBABILITY:
+            chosen[item.subcategory] = item
+    return list(chosen.values())
 
 
 def build_candidates(
     garments: list[GarmentIn],
-    season: Season | None,
+    season: Season,
     occasion: Occasion | None,
     rng: random.Random,
     tries: int = CANDIDATE_TRIES,
 ) -> list[Candidate]:
-    groups = group_by_category(garments)
+    groups = group_by_category(filter_for_season(garments, season))
     if not can_build_outfit(groups):
         return []
 
     seen: dict[frozenset[str], Candidate] = {}
     for _ in range(tries):
-        pieces = _pick_base(groups, rng)
-        pieces += _pick_optional(groups[Category.SHOES], rng, 1.0)
-        pieces += _pick_optional(groups[Category.OUTERWEAR], rng, OPTIONAL_PIECE_PROBABILITY)
-        pieces += _pick_optional(groups[Category.BAG], rng, OPTIONAL_PIECE_PROBABILITY)
+        pieces = _pick_base(groups, season, rng)
+        pieces += [rng.choice(groups[Category.SHOES])] if groups[Category.SHOES] else []
+        pieces += _pick_outer(groups, season, rng)
+        pieces += _pick_accessories(groups[Category.ACCESSORIES], rng)
         candidate = Candidate(tuple(pieces), score_outfit(pieces, season, occasion))
         seen.setdefault(candidate.key, candidate)
     return list(seen.values())

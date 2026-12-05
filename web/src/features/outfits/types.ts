@@ -1,12 +1,15 @@
 import type { Occasion, Season } from '@/core/constants/garment';
 
+export type OutfitSource = 'ai' | 'manual';
+
 export interface OutfitDraft {
   title: string;
   description: string;
   garmentIds: string[];
   occasion: Occasion | null;
   season: Season | null;
-  score: number;
+  score: number | null;
+  source: OutfitSource;
 }
 
 export interface Outfit extends OutfitDraft {
@@ -23,6 +26,7 @@ export interface OutfitRow {
   season: Season | null;
   score: number | null;
   is_favorite: boolean;
+  source: OutfitSource;
 }
 
 export interface GeneratedOutfitDto {

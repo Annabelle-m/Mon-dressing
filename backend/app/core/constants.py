@@ -3,12 +3,55 @@ from enum import Enum
 
 
 class Category(str, Enum):
-    TOP = "top"
-    BOTTOM = "bottom"
+    TOPS = "tops"
+    SWEATER = "sweater"
+    SWEATSHIRT = "sweatshirt"
+    JACKET = "jacket"
+    PANTS = "pants"
+    JEANS = "jeans"
+    SHORTS = "shorts"
+    SKIRT = "skirt"
     DRESS = "dress"
-    OUTERWEAR = "outerwear"
+    COAT = "coat"
+    ACCESSORIES = "accessories"
     SHOES = "shoes"
+
+
+class Subcategory(str, Enum):
+    TSHIRT_SHORT = "tshirt_short"
+    TSHIRT_LONG = "tshirt_long"
+    TANK = "tank"
+    BELT = "belt"
+    BEANIE = "beanie"
+    CAP = "cap"
+    GLASSES = "glasses"
     BAG = "bag"
+    EARRINGS = "earrings"
+    RING = "ring"
+    NECKLACE = "necklace"
+    BOOTS = "boots"
+    ANKLE_BOOTS = "ankle_boots"
+    SNEAKERS = "sneakers"
+    BALLERINAS = "ballerinas"
+    SANDALS = "sandals"
+    HEELS = "heels"
+
+
+SUBCATEGORIES_BY_CATEGORY: dict[Category, tuple[Subcategory, ...]] = {
+    Category.TOPS: (Subcategory.TSHIRT_SHORT, Subcategory.TSHIRT_LONG, Subcategory.TANK),
+    Category.ACCESSORIES: (
+        Subcategory.BELT, Subcategory.BEANIE, Subcategory.CAP, Subcategory.GLASSES,
+        Subcategory.BAG, Subcategory.EARRINGS, Subcategory.RING, Subcategory.NECKLACE,
+    ),
+    Category.SHOES: (
+        Subcategory.BOOTS, Subcategory.ANKLE_BOOTS, Subcategory.SNEAKERS,
+        Subcategory.BALLERINAS, Subcategory.SANDALS, Subcategory.HEELS,
+    ),
+}
+
+UPPER_CATEGORIES = (Category.TOPS, Category.SWEATER, Category.SWEATSHIRT)
+BOTTOM_CATEGORIES = (Category.PANTS, Category.JEANS, Category.SHORTS, Category.SKIRT)
+OUTER_CATEGORIES = (Category.JACKET, Category.COAT)
 
 
 class Season(str, Enum):

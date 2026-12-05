@@ -14,7 +14,8 @@ import styles from './AddGarmentScreen.module.css';
 
 const EMPTY_GARMENT: NewGarment = {
   name: '',
-  category: GarmentCategory.Top,
+  category: GarmentCategory.Tops,
+  subcategory: null,
   colors: [],
   formality: FORMALITY_DEFAULT,
   seasons: [],

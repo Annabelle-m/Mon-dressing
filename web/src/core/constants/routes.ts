@@ -6,6 +6,7 @@ export const ROUTES = {
   wardrobeAdd: '/wardrobe/add',
   outfits: '/outfits',
   outfitNew: '/outfits/new',
+  outfitCompose: '/outfits/compose',
   outfitDetail: '/outfits/:id',
   stylist: '/stylist',
   favorites: '/favorites',

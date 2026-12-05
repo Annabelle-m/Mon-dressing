@@ -28,7 +28,8 @@ export function OutfitCard({ outfit, garments, to, actions }: OutfitCardProps) {
       <div className={styles.meta}>
         {outfit.occasion && <Chip label={OCCASION_LABELS[outfit.occasion]} />}
         {outfit.season && <Chip label={SEASON_LABELS[outfit.season]} />}
-        <Chip label={`${TEXTS.outfits.score} ${Math.round(outfit.score)}%`} />
+        {outfit.score !== null && <Chip label={`${TEXTS.outfits.score} ${Math.round(outfit.score)}%`} />}
+        <Chip label={outfit.source === 'manual' ? TEXTS.outfits.sourceManual : TEXTS.outfits.sourceAi} />
       </div>
     </>
   );

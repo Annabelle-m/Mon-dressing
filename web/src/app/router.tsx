@@ -5,6 +5,7 @@ import { ResetPasswordScreen } from '@/features/auth/screens/ResetPasswordScreen
 import { LoginScreen } from '@/features/auth/screens/LoginScreen';
 import { FavoritesScreen } from '@/features/favorites/screens/FavoritesScreen';
 import { HomeScreen } from '@/features/home/screens/HomeScreen';
+import { ComposeOutfitScreen } from '@/features/outfits/screens/ComposeOutfitScreen';
 import { CreateOutfitScreen } from '@/features/outfits/screens/CreateOutfitScreen';
 import { OutfitDetailScreen } from '@/features/outfits/screens/OutfitDetailScreen';
 import { OutfitsScreen } from '@/features/outfits/screens/OutfitsScreen';
@@ -28,6 +29,7 @@ export const router = createBrowserRouter([
           { path: ROUTES.wardrobeAdd, element: <AddGarmentScreen /> },
           { path: ROUTES.outfits, element: <OutfitsScreen /> },
           { path: ROUTES.outfitNew, element: <CreateOutfitScreen /> },
+          { path: ROUTES.outfitCompose, element: <ComposeOutfitScreen /> },
           { path: ROUTES.outfitDetail, element: <OutfitDetailScreen /> },
           { path: ROUTES.stylist, element: <StylistScreen /> },
           { path: ROUTES.favorites, element: <FavoritesScreen /> },

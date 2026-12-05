@@ -5,6 +5,7 @@ export const toApiGarment = (g: Garment) => ({
   id: g.id,
   name: g.name,
   category: g.category,
+  subcategory: g.subcategory,
   colors: g.colors,
   formality: g.formality,
   seasons: g.seasons,

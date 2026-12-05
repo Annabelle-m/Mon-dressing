@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { OCCASION_LABELS, SEASON_LABELS, type Occasion, type Season } from '@/core/constants/garment';
 import { TEXTS } from '@/core/constants/texts';
 import { Button } from '@/shared/components/Button/Button';
+import { currentSeason } from '@/core/utils/season';
 import { Chip } from '@/shared/components/Chip/Chip';
 import { ScreenHeader } from '@/shared/components/ScreenHeader/ScreenHeader';
 import { ScreenMessage } from '@/shared/components/ScreenMessage/ScreenMessage';
@@ -26,16 +27,19 @@ function OptionGroup<T extends string>({ label, labels, value, onChange }: { lab
   );
 }
 
+const draftKey = (draft: OutfitDraft): string => draft.title + draft.garmentIds.join();
+
 export function CreateOutfitScreen() {
   const { data: garments = [] } = useGarments();
   const generate = useGenerateOutfits();
   const save = useSaveOutfit();
   const [occasion, setOccasion] = useState<Occasion | null>(null);
-  const [season, setSeason] = useState<Season | null>(null);
-  const [savedTitles, setSavedTitles] = useState<Set<string>>(new Set());
+  const [season, setSeason] = useState<Season | null>(currentSeason());
+  /** Tenues déjà enregistrées (clé → favorite ou non). */
+  const [savedKeys, setSavedKeys] = useState<Map<string, boolean>>(new Map());
 
   const handleSave = (draft: OutfitDraft, isFavorite: boolean) =>
-    save.mutate({ draft, isFavorite }, { onSuccess: () => setSavedTitles((s) => new Set(s).add(draft.title)) });
+    save.mutate({ draft, isFavorite }, { onSuccess: () => setSavedKeys((s) => new Map(s).set(draftKey(draft), isFavorite)) });
 
   return (
     <>
@@ -43,6 +47,7 @@ export function CreateOutfitScreen() {
       <div className={styles.options}>
         <OptionGroup label={TEXTS.outfits.occasion} labels={OCCASION_LABELS} value={occasion} onChange={setOccasion} />
         <OptionGroup label={TEXTS.outfits.season} labels={SEASON_LABELS} value={season} onChange={setSeason} />
+        <p className={styles.label}>{TEXTS.outfits.seasonHint}</p>
         <Button fullWidth icon="sparkle" loading={generate.isPending} onClick={() => generate.mutate({ garments, occasion, season })}>
           {TEXTS.outfits.generate}
         </Button>
@@ -51,15 +56,19 @@ export function CreateOutfitScreen() {
       <div className={styles.results}>
         {generate.data?.map((draft) => (
           <OutfitCard
-            key={draft.title + draft.garmentIds.join()}
+            key={draftKey(draft)}
             outfit={draft}
             garments={resolveGarments(draft.garmentIds, garments)}
             actions={
               <>
-                <Button variant="secondary" disabled={savedTitles.has(draft.title)} onClick={() => handleSave(draft, false)}>
-                  {savedTitles.has(draft.title) ? TEXTS.outfits.saved : TEXTS.common.save}
+                <Button variant="secondary" disabled={savedKeys.has(draftKey(draft))} onClick={() => handleSave(draft, false)}>
+                  {savedKeys.has(draftKey(draft)) ? TEXTS.outfits.saved : TEXTS.common.save}
                 </Button>
-                <FavoriteButton active={false} label={TEXTS.nav.favorites} onClick={() => handleSave(draft, true)} />
+                <FavoriteButton
+                  active={savedKeys.get(draftKey(draft)) === true}
+                  label={TEXTS.nav.favorites}
+                  onClick={() => !savedKeys.has(draftKey(draft)) && handleSave(draft, true)}
+                />
               </>
             }
           />

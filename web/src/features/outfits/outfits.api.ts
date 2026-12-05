@@ -25,5 +25,6 @@ export async function generateOutfits({ garments, occasion, season }: GeneratePa
     score: dto.score,
     occasion,
     season,
+    source: 'ai',
   }));
 }

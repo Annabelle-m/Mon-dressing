@@ -4,7 +4,12 @@ create table if not exists public.garments (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
   name text not null,
-  category text not null check (category in ('top','bottom','dress','outerwear','shoes','bag')),
+  category text not null check (category in (
+    'tops','sweater','sweatshirt','jacket','pants','jeans','shorts','skirt','dress','coat','accessories','shoes')),
+  subcategory text check (subcategory is null or subcategory in (
+    'tshirt_short','tshirt_long','tank',
+    'belt','beanie','cap','glasses','bag','earrings','ring','necklace',
+    'boots','ankle_boots','sneakers','ballerinas','sandals','heels')),
   colors text[] not null default '{}',
   formality smallint not null default 3 check (formality between 1 and 5),
   seasons text[] not null default '{}',
@@ -23,6 +28,7 @@ create table if not exists public.outfits (
   season text,
   score numeric,
   is_favorite boolean not null default false,
+  source text not null default 'ai' check (source in ('ai','manual')),
   created_at timestamptz not null default now()
 );
 

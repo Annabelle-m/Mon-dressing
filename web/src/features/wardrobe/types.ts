@@ -1,9 +1,10 @@
-import type { GarmentCategory, Occasion, Season } from '@/core/constants/garment';
+import type { GarmentCategory, Occasion, Season, Subcategory } from '@/core/constants/garment';
 
 export interface Garment {
   id: string;
   name: string;
   category: GarmentCategory;
+  subcategory: Subcategory | null;
   colors: string[];
   formality: number;
   seasons: Season[];
@@ -18,6 +19,7 @@ export interface GarmentRow {
   id: string;
   name: string;
   category: GarmentCategory;
+  subcategory: Subcategory | null;
   colors: string[];
   formality: number;
   seasons: Season[];

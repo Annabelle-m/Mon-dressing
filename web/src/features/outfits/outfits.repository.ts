@@ -10,7 +10,8 @@ const toOutfit = (row: OutfitRow): Outfit => ({
   garmentIds: row.garment_ids,
   occasion: row.occasion,
   season: row.season,
-  score: row.score ?? 0,
+  score: row.score,
+  source: row.source,
   isFavorite: row.is_favorite,
 });
 
@@ -28,6 +29,7 @@ export async function saveOutfit(draft: OutfitDraft, isFavorite: boolean): Promi
     occasion: draft.occasion,
     season: draft.season,
     score: draft.score,
+    source: draft.source,
     is_favorite: isFavorite,
   });
   if (error) throw error;

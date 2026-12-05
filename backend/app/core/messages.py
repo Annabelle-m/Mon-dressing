@@ -9,3 +9,4 @@ class Msg:
     AI_BAD_RESPONSE = "Réponse de l'IA inexploitable."
     GARMENT_NOT_RECOGNIZED = "Vêtement non reconnu sur la photo."
     NOT_ENOUGH_GARMENTS = "Il faut au moins un haut et un bas, ou une robe."
+    NOT_ENOUGH_FOR_SEASON = "Pas assez de pièces adaptées à cette saison (il faut un haut et un bas, ou une robe)."

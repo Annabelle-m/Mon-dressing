@@ -1,23 +1,83 @@
 export const GarmentCategory = {
-  Top: 'top',
-  Bottom: 'bottom',
+  Tops: 'tops',
+  Sweater: 'sweater',
+  Sweatshirt: 'sweatshirt',
+  Jacket: 'jacket',
+  Pants: 'pants',
+  Jeans: 'jeans',
+  Shorts: 'shorts',
+  Skirt: 'skirt',
   Dress: 'dress',
-  Outerwear: 'outerwear',
+  Coat: 'coat',
+  Accessories: 'accessories',
   Shoes: 'shoes',
-  Bag: 'bag',
 } as const;
 export type GarmentCategory = (typeof GarmentCategory)[keyof typeof GarmentCategory];
 
 export const CATEGORY_LABELS: Record<GarmentCategory, string> = {
-  top: 'Hauts',
-  bottom: 'Bas',
+  tops: 'Tops',
+  sweater: 'Pulls',
+  sweatshirt: 'Sweats',
+  jacket: 'Vestes',
+  pants: 'Pantalons',
+  jeans: 'Jeans',
+  shorts: 'Shorts',
+  skirt: 'Jupes',
   dress: 'Robes',
-  outerwear: 'Vestes',
+  coat: 'Manteaux',
+  accessories: 'Accessoires',
   shoes: 'Chaussures',
-  bag: 'Sacs',
 };
 
 export const CATEGORY_ORDER = Object.values(GarmentCategory);
+
+export const Subcategory = {
+  TshirtShort: 'tshirt_short',
+  TshirtLong: 'tshirt_long',
+  Tank: 'tank',
+  Belt: 'belt',
+  Beanie: 'beanie',
+  Cap: 'cap',
+  Glasses: 'glasses',
+  Bag: 'bag',
+  Earrings: 'earrings',
+  Ring: 'ring',
+  Necklace: 'necklace',
+  Boots: 'boots',
+  AnkleBoots: 'ankle_boots',
+  Sneakers: 'sneakers',
+  Ballerinas: 'ballerinas',
+  Sandals: 'sandals',
+  Heels: 'heels',
+} as const;
+export type Subcategory = (typeof Subcategory)[keyof typeof Subcategory];
+
+export const SUBCATEGORY_LABELS: Record<Subcategory, string> = {
+  tshirt_short: 'T-shirt manches courtes',
+  tshirt_long: 'T-shirt manches longues',
+  tank: 'Débardeur',
+  belt: 'Ceinture',
+  beanie: 'Bonnet',
+  cap: 'Casquette',
+  glasses: 'Lunettes',
+  bag: 'Sac',
+  earrings: "Boucles d'oreilles",
+  ring: 'Bague',
+  necklace: 'Collier',
+  boots: 'Bottes',
+  ankle_boots: 'Bottines',
+  sneakers: 'Baskets',
+  ballerinas: 'Ballerines',
+  sandals: 'Sandales',
+  heels: 'Escarpins',
+};
+
+/** Sous-catégories proposées pour chaque catégorie (les autres n'en ont pas). */
+export const SUBCATEGORIES: Partial<Record<GarmentCategory, readonly Subcategory[]>> = {
+  tops: ['tshirt_short', 'tshirt_long', 'tank'],
+  accessories: ['belt', 'beanie', 'cap', 'glasses', 'bag', 'earrings', 'ring', 'necklace'],
+  shoes: ['boots', 'ankle_boots', 'sneakers', 'ballerinas', 'sandals', 'heels'],
+};
 
 export const Season = { Summer: 'summer', MidSeason: 'mid_season', Winter: 'winter' } as const;
 export type Season = (typeof Season)[keyof typeof Season];

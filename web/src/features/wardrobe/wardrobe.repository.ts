@@ -18,6 +18,7 @@ export async function createGarment(userId: string, garment: NewGarment, image: 
   const { error } = await supabase.from(TABLE).insert({
     name: garment.name,
     category: garment.category,
+    subcategory: garment.subcategory,
     colors: garment.colors,
     formality: garment.formality,
     seasons: garment.seasons,

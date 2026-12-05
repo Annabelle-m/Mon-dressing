@@ -8,3 +8,4 @@ export const STORAGE_BUCKET = 'garments';
 export const MIN_PASSWORD_LENGTH = 8;
 export const GENERATED_OUTFITS_COUNT = 3;
 export const OUTFIT_THUMBNAILS_MAX = 5;
+export const MIN_OUTFIT_PIECES = 2;
