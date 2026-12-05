@@ -1,12 +1,16 @@
 import { useNavigate, useParams } from 'react-router-dom';
+import { SUBCATEGORY_LABELS } from '@/core/constants/garment';
 import { ROUTES } from '@/core/constants/routes';
 import { TEXTS } from '@/core/constants/texts';
-import { Button } from '@/shared/components/Button/Button';
-import { ScreenHeader } from '@/shared/components/ScreenHeader/ScreenHeader';
+import { cx } from '@/core/utils/cx';
+import { Icon } from '@/shared/components/Icon/Icon';
+import { ScreenHeader, screenHeaderStyles } from '@/shared/components/ScreenHeader/ScreenHeader';
 import { ScreenMessage } from '@/shared/components/ScreenMessage/ScreenMessage';
 import { GarmentForm } from '../components/GarmentForm';
 import { useDeleteGarment, useGarments, useUpdateGarment } from '../hooks';
-import type { Garment } from '../types';
+import styles from './GarmentDetailScreen.module.css';
+
+const SUBTITLE_SEPARATOR = ' · ';
 
 /** Fiche d'un vêtement : modification des informations, activation, suppression. */
 export function GarmentDetailScreen() {
@@ -20,15 +24,31 @@ export function GarmentDetailScreen() {
   if (isLoading) return <ScreenMessage>{TEXTS.common.loading}</ScreenMessage>;
   if (!garment) return <ScreenMessage>{TEXTS.common.error}</ScreenMessage>;
 
-  const handleDelete = (target: Garment) => {
-    if (window.confirm(`${TEXTS.wardrobe.deleteConfirm}\n${target.name}`)) {
-      remove.mutate(target, { onSuccess: () => navigate(ROUTES.wardrobe, { replace: true }) });
+  const subtitle = [garment.brand, garment.subcategory ? SUBCATEGORY_LABELS[garment.subcategory] : '', garment.size]
+    .filter(Boolean)
+    .join(SUBTITLE_SEPARATOR);
+
+  const handleDelete = () => {
+    if (window.confirm(`${TEXTS.wardrobe.deleteConfirm}\n${garment.name}`)) {
+      remove.mutate(garment, { onSuccess: () => navigate(ROUTES.wardrobe, { replace: true }) });
     }
   };
 
   return (
     <>
-      <ScreenHeader title={TEXTS.wardrobe.detailTitle} showBack />
+      <ScreenHeader
+        title={TEXTS.wardrobe.detailTitle}
+        showBack
+        actions={
+          <button type="button" className={cx(screenHeaderStyles.iconButton, screenHeaderStyles.plain)} onClick={handleDelete} aria-label={TEXTS.common.delete}>
+            <Icon name="trash" />
+          </button>
+        }
+      />
+      <div className={styles.heading}>
+        <h2 className={styles.name}>{garment.name}</h2>
+        {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
+      </div>
       <GarmentForm
         key={garment.id}
         previewUrl={garment.imageUrl}
@@ -39,7 +59,6 @@ export function GarmentDetailScreen() {
         onCancel={() => navigate(ROUTES.wardrobe)}
       />
       {update.isError && <ScreenMessage>{TEXTS.common.error}</ScreenMessage>}
-      <Button variant="ghost" icon="trash" fullWidth onClick={() => handleDelete(garment)}>{TEXTS.common.delete}</Button>
     </>
   );
 }

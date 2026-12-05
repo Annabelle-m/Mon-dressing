@@ -11,7 +11,7 @@ interface ChipGroupProps<T extends string | number> {
 export function ChipGroup<T extends string | number>({ label, options, isSelected, onToggle }: ChipGroupProps<T>) {
   return (
     <div className={styles.group}>
-      <span className={styles.label}>{label}</span>
+      {label && <span className={styles.label}>{label}</span>}
       <div className={styles.chips}>
         {options.map((option) => (
           <Chip key={option.value} label={option.label} selected={isSelected(option.value)} onClick={() => onToggle(option.value)} />

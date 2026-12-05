@@ -79,6 +79,29 @@ export const SUBCATEGORIES: Partial<Record<GarmentCategory, readonly Subcategory
   shoes: ['boots', 'ankle_boots', 'sneakers', 'ballerinas', 'sandals', 'heels'],
 };
 
+/** Couleurs proposées (mêmes noms que ceux reconnus par l'IA côté serveur). */
+export const COLOR_OPTIONS: ReadonlyArray<{ value: string; label: string; hex: string }> = [
+  { value: 'noir', label: 'Noir', hex: '#262626' },
+  { value: 'blanc', label: 'Blanc', hex: '#FFFFFF' },
+  { value: 'creme', label: 'Crème', hex: '#EDE2CC' },
+  { value: 'beige', label: 'Beige', hex: '#D9C3A5' },
+  { value: 'gris', label: 'Gris', hex: '#A7A7AD' },
+  { value: 'marron', label: 'Marron', hex: '#7A4B2E' },
+  { value: 'camel', label: 'Camel', hex: '#B98A5B' },
+  { value: 'marine', label: 'Marine', hex: '#2B3A67' },
+  { value: 'denim', label: 'Denim', hex: '#5C7BA6' },
+  { value: 'kaki', label: 'Kaki', hex: '#8A8B5C' },
+  { value: 'bleu', label: 'Bleu', hex: '#3B6FD4' },
+  { value: 'vert', label: 'Vert', hex: '#3E8E5A' },
+  { value: 'rouge', label: 'Rouge', hex: '#B3202E' },
+  { value: 'bordeaux', label: 'Bordeaux', hex: '#6E1F2E' },
+  { value: 'rose', label: 'Rose', hex: '#E8A9B8' },
+  { value: 'jaune', label: 'Jaune', hex: '#E6C34A' },
+  { value: 'orange', label: 'Orange', hex: '#E58A3A' },
+  { value: 'violet', label: 'Violet', hex: '#7A4FA3' },
+  { value: 'multicolore', label: 'Multicolore', hex: 'conic-gradient(#e0555f, #e6c34a, #3e8e5a, #3b6fd4, #7a4fa3, #e0555f)' },
+];
+
 export const Season = { Summer: 'summer', MidSeason: 'mid_season', Winter: 'winter' } as const;
 export type Season = (typeof Season)[keyof typeof Season];
 export const SEASON_LABELS: Record<Season, string> = {
