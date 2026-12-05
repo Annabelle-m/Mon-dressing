@@ -22,8 +22,8 @@ type SideKind = 'layer' | 'scarf' | 'glasses' | 'jewelry' | 'headwear' | 'gloves
 /** Pièces principales : au centre de la planche (la veste déborde en haut à gauche). */
 const CORE_SLOTS: Record<CoreSlot, Rect> = {
   dress: { x: 24, y: 3, w: 52, h: 85, z: 1 },
-  upper: { x: 27, y: 6, w: 48, h: 40, z: 2 },
-  bottom: { x: 24, y: 32, w: 46, h: 56, z: 1 },
+  upper: { x: 26, y: 6, w: 48, h: 40, z: 2 },
+  bottom: { x: 27, y: 32, w: 46, h: 56, z: 1 },
   outer: { x: 0, y: 3, w: 44, h: 34, z: 1 },
 };
 
