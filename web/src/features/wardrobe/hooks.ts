@@ -6,7 +6,7 @@ import { useVisibility } from '@/features/visibility/hooks';
 import { hiddenCount, isGarmentHidden } from '@/features/visibility/types';
 import { analyzeGarment } from './wardrobe.api';
 import {
-  createGarment, deleteDemoGarments, deleteGarment, fetchGarments, insertDemoGarments, setGarmentActive, updateGarment,
+  createGarment, deleteGarment, fetchGarments, setGarmentActive, updateGarment,
 } from './wardrobe.repository';
 import type { Garment, NewGarment } from './types';
 
@@ -51,5 +51,3 @@ function useGarmentMutation<TVariables>(fn: (variables: TVariables) => Promise<v
 
 export const useUpdateGarment = () => useGarmentMutation(({ id, garment }: { id: string; garment: NewGarment }) => updateGarment(id, garment));
 export const useSetGarmentActive = () => useGarmentMutation(({ id, isActive }: { id: string; isActive: boolean }) => setGarmentActive(id, isActive));
-export const useLoadDemoGarments = () => useGarmentMutation(insertDemoGarments);
-export const useRemoveDemoGarments = () => useGarmentMutation(deleteDemoGarments);

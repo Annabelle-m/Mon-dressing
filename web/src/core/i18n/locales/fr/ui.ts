@@ -112,7 +112,6 @@ export const ui = {
     saveChanges: 'Enregistrer les modifications',
     piecesCount: 'pièce(s)',
     emptyCta: 'Ajouter ma première pièce',
-    loadDemo: 'Essayer avec des vêtements fictifs',
     emptyFilter: 'Aucune pièce dans cette catégorie.',
     allSubcategories: 'Tous types',
     allSeasons: 'Toutes',
@@ -180,7 +179,7 @@ export const ui = {
   profile: {
     title: 'Profil',
     guest: 'Mon profil',
-    sections: { style: 'Mon style', account: 'Mon compte', preferences: 'Préférences', info: 'Informations', demo: 'Test', session: 'Session' },
+    sections: { style: 'Mon style', account: 'Mon compte', preferences: 'Préférences', info: 'Informations', session: 'Session' },
     name: 'Nom et prénom',
     firstName: 'Prénom',
     lastName: 'Nom',
@@ -209,10 +208,6 @@ export const ui = {
     deleteConfirmLabel: 'Pour confirmer, tapez SUPPRIMER',
     deleteSubmit: 'Supprimer définitivement',
     deleteFailed: 'Suppression impossible. Réessayez dans un instant.',
-    demoTitle: 'Vêtements fictifs',
-    demoText: 'Ajoutez une trentaine de pièces d’exemple pour tester les tenues, les filtres et l’IA. Vous pourrez les retirer en un geste.',
-    loadDemo: 'Ajouter les vêtements fictifs',
-    removeDemo: 'Retirer les vêtements fictifs',
   },
   morphology: {
     title: 'Ma morphologie',

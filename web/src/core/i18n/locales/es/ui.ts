@@ -114,7 +114,6 @@ export const ui: Ui = {
     saveChanges: 'Guardar los cambios',
     piecesCount: 'prenda(s)',
     emptyCta: 'Añadir mi primera prenda',
-    loadDemo: 'Probar con ropa de ejemplo',
     emptyFilter: 'No hay prendas en esta categoría.',
     allSubcategories: 'Todos los tipos',
     allSeasons: 'Todas',
@@ -182,7 +181,7 @@ export const ui: Ui = {
   profile: {
     title: 'Perfil',
     guest: 'Mi perfil',
-    sections: { style: 'Mi estilo', account: 'Mi cuenta', preferences: 'Preferencias', info: 'Información', demo: 'Pruebas', session: 'Sesión' },
+    sections: { style: 'Mi estilo', account: 'Mi cuenta', preferences: 'Preferencias', info: 'Información', session: 'Sesión' },
     name: 'Nombre y apellidos',
     firstName: 'Nombre',
     lastName: 'Apellidos',
@@ -211,10 +210,6 @@ export const ui: Ui = {
     deleteConfirmLabel: 'Para confirmar, escribe ELIMINAR',
     deleteSubmit: 'Eliminar definitivamente',
     deleteFailed: 'No se pudo eliminar. Inténtalo de nuevo en un momento.',
-    demoTitle: 'Ropa de ejemplo',
-    demoText: 'Añade unas treinta prendas de ejemplo para probar looks, filtros y la IA. Podrás quitarlas con un toque.',
-    loadDemo: 'Añadir la ropa de ejemplo',
-    removeDemo: 'Quitar la ropa de ejemplo',
   },
   morphology: {
     title: 'Mi morfología',

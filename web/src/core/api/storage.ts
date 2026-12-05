@@ -1,7 +1,7 @@
 import { IMAGE_EXTENSION, IMAGE_MIME_JPEG, SIGNED_URL_TTL_SECONDS, STORAGE_BUCKET } from '@/core/constants/limits';
 import { supabase } from '@/core/api/supabaseClient';
 
-/** Les images d'exemple (/demo/...) sont servies par le site, pas par le stockage privé. */
+/** Seuls les chemins relatifs vont dans le stockage privé ; une URL ou un chemin absolu est utilisé tel quel. */
 export const isStoredImage = (path: string): boolean => !path.startsWith('/') && !path.startsWith('http') && !path.startsWith('data:');
 
 const bucket = () => supabase.storage.from(STORAGE_BUCKET);
@@ -32,7 +32,7 @@ export async function removeImage(path: string): Promise<void> {
   if (error) throw error;
 }
 
-/** Supprime plusieurs photos d'un coup (les images d'exemple sont ignorées). */
+/** Supprime plusieurs photos d'un coup (les URL et chemins absolus sont ignorés). */
 export async function removeImages(paths: string[]): Promise<void> {
   const stored = paths.filter(isStoredImage);
   if (stored.length === 0) return;

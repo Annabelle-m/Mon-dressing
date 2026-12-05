@@ -4,7 +4,7 @@ import { ROUTES } from '@/core/constants/routes';
 import { TEXTS } from '@/core/constants/texts';
 import { Button } from '@/shared/components/Button/Button';
 import { useOutfits } from '@/features/outfits/hooks';
-import { useGarments, useLoadDemoGarments } from '@/features/wardrobe/hooks';
+import { useGarments } from '@/features/wardrobe/hooks';
 import { HeroBanner } from '../components/HeroBanner';
 import { HomeSection } from '../components/HomeSection';
 import { QuickActions } from '../components/QuickActions';
@@ -15,7 +15,6 @@ export function HomeScreen() {
   const navigate = useNavigate();
   const { data: garments = [], isSuccess } = useGarments();
   const { data: outfits = [] } = useOutfits();
-  const loadDemo = useLoadDemoGarments();
 
   return (
     <>
@@ -27,7 +26,6 @@ export function HomeScreen() {
           <h2>{TEXTS.home.emptyTitle}</h2>
           <p>{TEXTS.home.emptyText}</p>
           <Button icon="plus" onClick={() => navigate(ROUTES.wardrobeAdd)}>{TEXTS.wardrobe.emptyCta}</Button>
-          <Button variant="secondary" loading={loadDemo.isPending} onClick={() => loadDemo.mutate()}>{TEXTS.wardrobe.loadDemo}</Button>
         </section>
       )}
       {outfits.length > 0 && (

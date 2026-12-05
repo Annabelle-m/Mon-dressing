@@ -114,7 +114,6 @@ export const ui: Ui = {
     saveChanges: 'Save changes',
     piecesCount: 'piece(s)',
     emptyCta: 'Add my first piece',
-    loadDemo: 'Try with sample clothes',
     emptyFilter: 'No pieces in this category.',
     allSubcategories: 'All types',
     allSeasons: 'All',
@@ -182,7 +181,7 @@ export const ui: Ui = {
   profile: {
     title: 'Profile',
     guest: 'My profile',
-    sections: { style: 'My style', account: 'My account', preferences: 'Preferences', info: 'Information', demo: 'Testing', session: 'Session' },
+    sections: { style: 'My style', account: 'My account', preferences: 'Preferences', info: 'Information', session: 'Session' },
     name: 'First and last name',
     firstName: 'First name',
     lastName: 'Last name',
@@ -211,10 +210,6 @@ export const ui: Ui = {
     deleteConfirmLabel: 'To confirm, type DELETE',
     deleteSubmit: 'Delete permanently',
     deleteFailed: 'Deletion failed. Try again in a moment.',
-    demoTitle: 'Sample clothes',
-    demoText: 'Add about thirty sample pieces to try outfits, filters and the AI. You can remove them in one tap.',
-    loadDemo: 'Add the sample clothes',
-    removeDemo: 'Remove the sample clothes',
   },
   morphology: {
     title: 'My body shape',

@@ -13,14 +13,13 @@ import { ForgottenBanner } from '@/features/usage/components/ForgottenBanner';
 import { GarmentFilters } from '../components/GarmentFilters';
 import { GarmentGrid } from '../components/GarmentGrid';
 import { SelectionBar } from '../components/SelectionBar';
-import { useGarments, useLoadDemoGarments } from '../hooks';
+import { useGarments } from '../hooks';
 import { useGarmentFilter } from '../useGarmentFilter';
 import styles from './WardrobeScreen.module.css';
 
 export function WardrobeScreen() {
   const navigate = useNavigate();
   const { data: garments = [], isLoading, isError } = useGarments();
-  const loadDemo = useLoadDemoGarments();
   const filter = useGarmentFilter(garments);
   const selection = useIdSelection();
   const [selecting, setSelecting] = useState(false);
@@ -60,7 +59,6 @@ export function WardrobeScreen() {
           <Icon name="hanger" size={40} />
           <p>{TEXTS.wardrobe.empty}</p>
           <Button icon="plus" onClick={() => navigate(ROUTES.wardrobeAdd)}>{TEXTS.wardrobe.emptyCta}</Button>
-          <Button variant="secondary" loading={loadDemo.isPending} onClick={() => loadDemo.mutate()}>{TEXTS.wardrobe.loadDemo}</Button>
         </div>
       )}
       {garments.length > 0 && (

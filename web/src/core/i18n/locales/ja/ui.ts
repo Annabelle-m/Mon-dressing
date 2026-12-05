@@ -114,7 +114,6 @@ export const ui: Ui = {
     saveChanges: '変更を保存',
     piecesCount: '点',
     emptyCta: '最初のアイテムを追加',
-    loadDemo: 'サンプルの服で試す',
     emptyFilter: 'このカテゴリにはアイテムがありません。',
     allSubcategories: 'すべてのタイプ',
     allSeasons: 'すべて',
@@ -182,7 +181,7 @@ export const ui: Ui = {
   profile: {
     title: 'プロフィール',
     guest: 'マイプロフィール',
-    sections: { style: 'マイスタイル', account: 'アカウント', preferences: '設定', info: '情報', demo: 'テスト', session: 'セッション' },
+    sections: { style: 'マイスタイル', account: 'アカウント', preferences: '設定', info: '情報', session: 'セッション' },
     name: '氏名',
     firstName: '名',
     lastName: '姓',
@@ -211,10 +210,6 @@ export const ui: Ui = {
     deleteConfirmLabel: '確認のため「削除」と入力してください',
     deleteSubmit: '完全に削除する',
     deleteFailed: '削除できませんでした。しばらくしてからもう一度お試しください。',
-    demoTitle: 'サンプルの服',
-    demoText: 'コーデやフィルター、AIを試すために、サンプルのアイテムを約30点追加します。ワンタップで削除できます。',
-    loadDemo: 'サンプルの服を追加',
-    removeDemo: 'サンプルの服を削除',
   },
   morphology: {
     title: '体型',

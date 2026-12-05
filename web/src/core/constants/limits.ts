@@ -9,7 +9,6 @@ export const MIN_PASSWORD_LENGTH = 8;
 export const GENERATED_OUTFITS_COUNT = 1;
 export const OUTFIT_THUMBNAILS_MAX = 5;
 export const MIN_OUTFIT_PIECES = 2;
-export const DEMO_IMAGE_PREFIX = '/demo/';
 export const HOME_RECENT_COUNT = 5;
 export const OUTFIT_TITLE_MAX_LENGTH = 60;
 /** Nombre maximal de tenues aimées / refusées envoyées à l'IA pour apprendre les goûts. */

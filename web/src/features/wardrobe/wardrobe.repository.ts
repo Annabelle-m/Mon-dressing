@@ -1,8 +1,5 @@
 import { supabase } from '@/core/api/supabaseClient';
 import { removeImage, signImagePaths, uploadGarmentImage } from '@/core/api/storage';
-import { DEMO_IMAGE_PREFIX } from '@/core/constants/limits';
-import { DEMO_GARMENTS } from './demoGarments';
-import { DEMO_PHOTO_GARMENTS } from './demoPhotoGarments';
 import { toGarment } from './wardrobe.mapper';
 import type { Garment, GarmentRow, NewGarment } from './types';
 
@@ -51,16 +48,5 @@ export async function updateGarment(id: string, garment: NewGarment): Promise<vo
 
 export async function setGarmentActive(id: string, isActive: boolean): Promise<void> {
   const { error } = await supabase.from(TABLE).update({ is_active: isActive }).eq('id', id);
-  if (error) throw error;
-}
-
-export async function insertDemoGarments(): Promise<void> {
-  const rows = [...DEMO_PHOTO_GARMENTS, ...DEMO_GARMENTS].map(({ imagePath, ...garment }) => ({ ...toRow({ ...garment, isActive: true }), image_path: imagePath }));
-  const { error } = await supabase.from(TABLE).insert(rows);
-  if (error) throw error;
-}
-
-export async function deleteDemoGarments(): Promise<void> {
-  const { error } = await supabase.from(TABLE).delete().like('image_path', `${DEMO_IMAGE_PREFIX}%`);
   if (error) throw error;
 }

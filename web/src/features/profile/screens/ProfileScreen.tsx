@@ -9,8 +9,6 @@ import { signOut } from '@/features/auth/auth.service';
 import { useAuth } from '@/features/auth/useAuth';
 import { useVisibility } from '@/features/visibility/hooks';
 import { hiddenCount, NOTHING_HIDDEN } from '@/features/visibility/types';
-import { useGarments, useLoadDemoGarments, useRemoveDemoGarments } from '@/features/wardrobe/hooks';
-import { Button } from '@/shared/components/Button/Button';
 import { ScreenHeader } from '@/shared/components/ScreenHeader/ScreenHeader';
 import { readName } from '../account.service';
 import { DeleteAccountSheet } from '../components/DeleteAccountSheet';
@@ -37,9 +35,6 @@ type SheetName = 'name' | 'email' | 'password' | 'delete';
 export function ProfileScreen() {
   const navigate = useNavigate();
   const { user } = useAuth();
-  const { data: garments = [] } = useGarments();
-  const loadDemo = useLoadDemoGarments();
-  const removeDemo = useRemoveDemoGarments();
   const { data: morphology } = useMorphology();
   const { data: visibility = NOTHING_HIDDEN } = useVisibility();
   const hidden = hiddenCount(visibility);
@@ -47,7 +42,6 @@ export function ProfileScreen() {
   const T = TEXTS.profile;
   const name = readName(user);
   const fullName = `${name.firstName} ${name.lastName}`.trim();
-  const hasDemo = garments.some((g) => g.imagePath.startsWith('/demo/'));
   const close = () => setSheet(null);
 
   return (
@@ -74,17 +68,6 @@ export function ProfileScreen() {
       <SettingsGroup title={T.sections.info}>
         <SettingsRow label={T.terms} onClick={() => navigate(legalPath(LegalDoc.Terms))} />
         <SettingsRow label={T.privacy} onClick={() => navigate(legalPath(LegalDoc.Privacy))} />
-      </SettingsGroup>
-
-      <SettingsGroup title={T.sections.demo}>
-        <SettingsRow label={T.demoTitle}>
-          <p className={styles.hint}>{T.demoText}</p>
-          {hasDemo ? (
-            <Button variant="secondary" fullWidth loading={removeDemo.isPending} onClick={() => removeDemo.mutate()}>{T.removeDemo}</Button>
-          ) : (
-            <Button variant="secondary" fullWidth loading={loadDemo.isPending} onClick={() => loadDemo.mutate()}>{T.loadDemo}</Button>
-          )}
-        </SettingsRow>
       </SettingsGroup>
 
       <SettingsGroup title={T.sections.session}>

@@ -114,7 +114,6 @@ export const ui: Ui = {
     saveChanges: 'Änderungen speichern',
     piecesCount: 'Teil(e)',
     emptyCta: 'Mein erstes Teil hinzufügen',
-    loadDemo: 'Mit Beispielkleidung testen',
     emptyFilter: 'Keine Teile in dieser Kategorie.',
     allSubcategories: 'Alle Arten',
     allSeasons: 'Alle',
@@ -182,7 +181,7 @@ export const ui: Ui = {
   profile: {
     title: 'Profil',
     guest: 'Mein Profil',
-    sections: { style: 'Mein Stil', account: 'Mein Konto', preferences: 'Einstellungen', info: 'Informationen', demo: 'Test', session: 'Sitzung' },
+    sections: { style: 'Mein Stil', account: 'Mein Konto', preferences: 'Einstellungen', info: 'Informationen', session: 'Sitzung' },
     name: 'Vor- und Nachname',
     firstName: 'Vorname',
     lastName: 'Nachname',
@@ -211,10 +210,6 @@ export const ui: Ui = {
     deleteConfirmLabel: 'Zur Bestätigung LÖSCHEN eingeben',
     deleteSubmit: 'Endgültig löschen',
     deleteFailed: 'Löschen nicht möglich. Versuche es gleich erneut.',
-    demoTitle: 'Beispielkleidung',
-    demoText: 'Füge etwa dreißig Beispielteile hinzu, um Outfits, Filter und die KI zu testen. Du kannst sie mit einem Tipp wieder entfernen.',
-    loadDemo: 'Beispielkleidung hinzufügen',
-    removeDemo: 'Beispielkleidung entfernen',
   },
   morphology: {
     title: 'Meine Figur',
