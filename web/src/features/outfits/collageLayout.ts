@@ -20,19 +20,19 @@ type SlotName =
   | 'scarf' | 'glasses' | 'bag' | 'headwear' | 'gloves' | 'belt'
   | 'extra1' | 'extra2';
 
-/** Disposition « planche de tendance » : pièce principale au centre, le reste autour. */
+/** Disposition « planche de tendance » : pièce principale au centre, le reste autour (la ceinture reste à côté : posée sur la robe, elle disparaît). */
 const SLOTS: Record<SlotName, Rect> = {
   dress: { x: 27, y: 5, w: 46, h: 86, z: 1 },
   upper: { x: 26, y: 4, w: 48, h: 38, z: 1 },
   bottom: { x: 29, y: 36, w: 42, h: 56, z: 2 },
   outer: { x: 0, y: 3, w: 38, h: 36, z: 3 },
   headwear: { x: 3, y: 42, w: 24, h: 20, z: 3 },
-  gloves: { x: 3, y: 65, w: 24, h: 24, z: 3 },
+  belt: { x: 3, y: 64, w: 28, h: 12, z: 3 },
+  gloves: { x: 3, y: 78, w: 24, h: 18, z: 3 },
   scarf: { x: 64, y: 2, w: 34, h: 32, z: 3 },
   glasses: { x: 68, y: 37, w: 30, h: 10, z: 3 },
   bag: { x: 66, y: 49, w: 32, h: 26, z: 3 },
   shoes: { x: 64, y: 76, w: 34, h: 22, z: 3 },
-  belt: { x: 33, y: 35, w: 34, h: 6, z: 4 },
   extra1: { x: 30, y: 92, w: 14, h: 8, z: 3 },
   extra2: { x: 46, y: 92, w: 14, h: 8, z: 3 },
 };
