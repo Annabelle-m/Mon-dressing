@@ -48,7 +48,7 @@ export const TEXTS = {
     heroTitle: 'Votre styliste personnelle',
     heroText: 'Composez des tenues avec vos vêtements, selon vos envies.',
     cta: 'Créer une tenue',
-    shortcuts: { wardrobe: 'Mon dressing', outfits: 'Mes tenues', stylist: 'Mon styliste', favorites: 'Favoris' },
+    addGarment: 'Ajouter un vêtement',
   },
   wardrobe: {
     title: 'Mon dressing',
