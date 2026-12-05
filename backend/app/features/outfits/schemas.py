@@ -1,0 +1,32 @@
+from pydantic import BaseModel, Field
+
+from app.core.constants import (
+    FORMALITY_DEFAULT, FORMALITY_MAX, FORMALITY_MIN, MAX_GARMENTS_PER_REQUEST, Category, Occasion, Season,
+)
+
+DEFAULT_OUTFIT_COUNT = 3
+MAX_OUTFIT_COUNT = 5
+
+
+class GarmentIn(BaseModel):
+    id: str
+    name: str = ""
+    category: Category
+    colors: list[str] = Field(default_factory=list)
+    formality: int = Field(default=FORMALITY_DEFAULT, ge=FORMALITY_MIN, le=FORMALITY_MAX)
+    seasons: list[Season] = Field(default_factory=list)
+    occasions: list[Occasion] = Field(default_factory=list)
+
+
+class GenerateRequest(BaseModel):
+    garments: list[GarmentIn] = Field(max_length=MAX_GARMENTS_PER_REQUEST)
+    occasion: Occasion | None = None
+    season: Season | None = None
+    count: int = Field(default=DEFAULT_OUTFIT_COUNT, ge=1, le=MAX_OUTFIT_COUNT)
+
+
+class OutfitOut(BaseModel):
+    garment_ids: list[str]
+    score: float
+    title: str
+    description: str
