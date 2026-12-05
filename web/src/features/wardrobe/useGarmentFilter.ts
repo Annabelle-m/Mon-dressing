@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { GarmentCategory, Season, Subcategory } from '@/core/constants/garment';
 import { effectiveSeasons } from '@/core/utils/garmentSeasons';
-import { CATEGORY_FILTER_ALL, type CategoryFilter } from './components/CategoryChips';
+import { CATEGORY_FILTER_ALL, type CategoryFilter } from './categoryFilter';
 import type { Garment } from './types';
 
 /** Filtre par saison, catégorie puis, si elle en a, par type. */
@@ -15,6 +15,13 @@ export function useGarmentFilter(garments: Garment[]) {
     setSubcategory(null);
   };
 
+  const isFiltered = season !== null || category !== CATEGORY_FILTER_ALL || subcategory !== null;
+
+  const reset = () => {
+    setSeason(null);
+    setCategory(CATEGORY_FILTER_ALL);
+  };
+
   const visible = useMemo(
     () =>
       garments.filter(
@@ -26,5 +33,5 @@ export function useGarmentFilter(garments: Garment[]) {
     [garments, season, category, subcategory],
   );
 
-  return { season, setSeason, category, subcategory, setCategory, setSubcategory, visible };
+  return { season, setSeason, category, subcategory, setCategory, setSubcategory, visible, isFiltered, reset };
 }

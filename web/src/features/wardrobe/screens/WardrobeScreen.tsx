@@ -51,7 +51,6 @@ export function WardrobeScreen() {
           </>
         }
       />
-      {garments.length > 0 && <p className={styles.count}>{garments.length} {TEXTS.wardrobe.piecesCount}</p>}
       {isLoading && <ScreenMessage>{TEXTS.common.loading}</ScreenMessage>}
       {isError && <ScreenMessage>{TEXTS.common.error}</ScreenMessage>}
       {isEmpty && (
@@ -65,7 +64,10 @@ export function WardrobeScreen() {
       {garments.length > 0 && (
         <>
           <GarmentFilters season={filter.season} onSeasonChange={filter.setSeason} category={filter.category} subcategory={filter.subcategory} onCategoryChange={filter.setCategory} onSubcategoryChange={filter.setSubcategory} />
-          <div className={styles.spacer} />
+          <div className={styles.meta}>
+            <p className={styles.count}>{filter.visible.length} {TEXTS.wardrobe.piecesCount}</p>
+            {filter.isFiltered && <button type="button" className={styles.reset} onClick={filter.reset}>{TEXTS.wardrobe.resetFilters}</button>}
+          </div>
           {filter.visible.length === 0 && <ScreenMessage>{TEXTS.wardrobe.emptyFilter}</ScreenMessage>}
           <GarmentGrid
             garments={filter.visible}

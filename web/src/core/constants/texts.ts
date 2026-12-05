@@ -60,7 +60,8 @@ export const TEXTS = {
   },
   wardrobe: {
     title: 'Mon dressing',
-    all: 'Tout',
+    allCategories: 'Toutes catégories',
+    resetFilters: 'Réinitialiser',
     empty: 'Votre dressing est vide. Ajoutez votre première pièce !',
     addTitle: 'Ajouter un vêtement',
     pickPhoto: 'Prendre ou choisir une photo',
