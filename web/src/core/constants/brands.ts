@@ -15,3 +15,9 @@ export const KNOWN_BRANDS: readonly string[] = [
 ];
 export const BRAND_SUGGEST_MIN_CHARS = 2;
 export const BRAND_SUGGEST_MAX = 6;
+/** Hauteur estimée d'une ligne de suggestion et de la barre de navigation, pour décider d'ouvrir la liste vers le haut. */
+export const BRAND_OPTION_HEIGHT_PX = 48;
+export const BRAND_LIST_PADDING_PX = 16;
+export const BOTTOM_NAV_HEIGHT_PX = 64;
+/** Délai avant de refermer la liste quand le champ perd le focus : laisse le temps de toucher une suggestion. */
+export const BRAND_BLUR_CLOSE_DELAY_MS = 150;

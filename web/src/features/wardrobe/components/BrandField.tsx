@@ -1,4 +1,6 @@
-import { useId, useMemo, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { BOTTOM_NAV_HEIGHT_PX, BRAND_BLUR_CLOSE_DELAY_MS, BRAND_LIST_PADDING_PX, BRAND_OPTION_HEIGHT_PX } from '@/core/constants/brands';
+import { cx } from '@/core/utils/cx';
 import { TEXTS } from '@/core/constants/texts';
 import { suggestBrands } from '../brandSuggestions';
 import styles from './BrandField.module.css';
@@ -13,8 +15,22 @@ interface BrandFieldProps {
 export function BrandField({ value, wardrobeBrands, onChange }: BrandFieldProps) {
   const id = useId();
   const [open, setOpen] = useState(false);
+  const [openUp, setOpenUp] = useState(false);
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout>>();
   const suggestions = useMemo(() => suggestBrands(value, wardrobeBrands), [value, wardrobeBrands]);
   const showList = open && suggestions.length > 0;
+
+  // Sur téléphone le clavier masque le bas de l'écran : s'il manque de la place sous le champ, la liste s'ouvre au-dessus.
+  useLayoutEffect(() => {
+    if (!showList || !wrapperRef.current) return;
+    const rect = wrapperRef.current.getBoundingClientRect();
+    const viewportHeight = window.visualViewport?.height ?? window.innerHeight;
+    const listHeight = suggestions.length * BRAND_OPTION_HEIGHT_PX + BRAND_LIST_PADDING_PX;
+    setOpenUp(viewportHeight - rect.bottom - BOTTOM_NAV_HEIGHT_PX < listHeight && rect.top > listHeight);
+  }, [showList, suggestions.length]);
+
+  useEffect(() => () => clearTimeout(closeTimer.current), []);
 
   const choose = (name: string) => {
     onChange(name);
@@ -22,7 +38,7 @@ export function BrandField({ value, wardrobeBrands, onChange }: BrandFieldProps)
   };
 
   return (
-    <div className={styles.wrapper}>
+    <div ref={wrapperRef} className={styles.wrapper}>
       <label htmlFor={id} className={styles.label}>{TEXTS.wardrobe.brand}</label>
       <input
         id={id}
@@ -33,15 +49,14 @@ export function BrandField({ value, wardrobeBrands, onChange }: BrandFieldProps)
         aria-expanded={showList}
         aria-controls={`${id}-list`}
         onChange={(e) => { onChange(e.target.value); setOpen(true); }}
-        onFocus={() => setOpen(true)}
-        onBlur={() => setOpen(false)}
+        onFocus={() => { clearTimeout(closeTimer.current); setOpen(true); }}
+        onBlur={() => { closeTimer.current = setTimeout(() => setOpen(false), BRAND_BLUR_CLOSE_DELAY_MS); }}
       />
       {showList && (
-        <ul id={`${id}-list`} role="listbox" className={styles.list}>
+        <ul id={`${id}-list`} role="listbox" className={cx(styles.list, openUp && styles.up)}>
           {suggestions.map((s) => (
             <li key={s.name} role="option" aria-selected={false}>
-              {/* onMouseDown : le choix doit passer avant le blur du champ */}
-              <button type="button" className={styles.option} onMouseDown={(e) => { e.preventDefault(); choose(s.name); }}>
+              <button type="button" className={styles.option} onMouseDown={(e) => e.preventDefault()} onClick={() => choose(s.name)}>
                 <span>{s.name}</span>
                 {s.fromWardrobe && <span className={styles.tag}>{TEXTS.wardrobe.brandFromWardrobe}</span>}
               </button>
