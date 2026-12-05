@@ -116,8 +116,13 @@ def build_candidates(
     taste: TasteProfile | None = None,
     morphology: Morphology | None = None,
     boost: UsageBoost | None = None,
+    focus: GarmentIn | None = None,
 ) -> list[Candidate]:
-    groups = group_by_category(filter_for_season(garments, season))
+    """Si `focus` est donné, seules les tenues contenant cette pièce sont gardées (même hors saison)."""
+    pool = filter_for_season(garments, season)
+    if focus and focus.is_active and focus not in pool:
+        pool.append(focus)
+    groups = group_by_category(pool)
     if not can_build_outfit(groups):
         return []
 
@@ -130,6 +135,8 @@ def build_candidates(
         candidate = Candidate(tuple(pieces), score_outfit(pieces, season, occasion) + morphology_adjustment(pieces, morphology))
         if boost:
             candidate = Candidate(candidate.garments, candidate.score + boost.points(pieces))
+        if focus and focus.id not in candidate.key:
+            continue
         if taste and taste.is_blocked(candidate.key):
             continue
         if taste:

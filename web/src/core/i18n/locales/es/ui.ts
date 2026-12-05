@@ -172,6 +172,9 @@ export const ui: Ui = {
     placeholder: '¿Qué te apetece ponerte?',
     send: 'Enviar',
     welcome: '¡Hola! Dime qué te apetece o para qué ocasión, y lo combino con tu armario.',
+    addToWardrobe: 'Añadir a mi armario',
+    keepOutfit: 'Guardar este conjunto',
+    outfitTitle: 'Conjunto de la estilista',
   },
   favorites: { title: 'Favoritos', empty: 'Aún no hay favoritos.' },
   profile: {

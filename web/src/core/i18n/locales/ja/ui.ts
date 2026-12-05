@@ -172,6 +172,9 @@ export const ui: Ui = {
     placeholder: '何を着たいですか？',
     send: '送信',
     welcome: 'こんにちは！着たい気分やシーンを教えてください。クローゼットから組み合わせます。',
+    addToWardrobe: 'クローゼットに追加',
+    keepOutfit: 'このコーデを保存',
+    outfitTitle: 'スタイリストのコーデ',
   },
   favorites: { title: 'お気に入り', empty: 'お気に入りはまだありません。' },
   profile: {

@@ -36,13 +36,15 @@ async def _describe(gemini: GeminiClient, candidates: list[Candidate], season: S
     return _fallback_texts(candidates)
 
 
-async def generate_outfits(gemini: GeminiClient, request: GenerateRequest) -> list[OutfitOut]:
+async def generate_outfits(gemini: GeminiClient, request: GenerateRequest, describe: bool = True) -> list[OutfitOut]:
+    """`describe=False` évite l'appel IA des titres (utile dans le chat, qui a déjà sa réponse)."""
     rng = random.Random()
     season = request.season or current_season()
     taste = TasteProfile(request.garments, request.liked, request.disliked)
     usage = compute_usage(request.garments, request.liked, request.disliked)
     boost = UsageBoost(usage, len(request.liked))
-    candidates = build_candidates(request.garments, season, request.occasion, rng, taste=taste, morphology=request.morphology, boost=boost)
+    focus = next((g for g in request.garments if g.id == request.focus_id), None) if request.focus_id else None
+    candidates = build_candidates(request.garments, season, request.occasion, rng, taste=taste, morphology=request.morphology, boost=boost, focus=focus)
     top = select_top(candidates, request.count, rng)
     if not top:
         # Rien de nouveau : soit tout a déjà été refusé, soit le dressing est insuffisant.
@@ -50,7 +52,7 @@ async def generate_outfits(gemini: GeminiClient, request: GenerateRequest) -> li
         message = Msg.NO_NEW_OUTFIT if has_any else Msg.NOT_ENOUGH_FOR_SEASON
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, message)
 
-    texts = await _describe(gemini, top, season, request, boost.underused)
+    texts = await _describe(gemini, top, season, request, boost.underused) if describe else _fallback_texts(top)
     return [
         OutfitOut(garment_ids=[g.id for g in c.garments], score=clamp_score(c.score), title=title, description=description)
         for c, (title, description) in zip(top, texts, strict=True)

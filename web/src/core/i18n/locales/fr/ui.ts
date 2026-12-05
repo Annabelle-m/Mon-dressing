@@ -170,6 +170,9 @@ export const ui = {
     placeholder: 'Que voulez-vous porter ?',
     send: 'Envoyer',
     welcome: "Bonjour ! Dites-moi votre envie ou l'occasion, je compose avec votre dressing.",
+    addToWardrobe: 'Ajouter à mon dressing',
+    keepOutfit: 'Garder cette tenue',
+    outfitTitle: 'Tenue de la styliste',
   },
   favorites: { title: 'Favoris', empty: 'Aucun favori pour le moment.' },
   profile: {

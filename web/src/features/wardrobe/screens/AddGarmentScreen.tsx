@@ -1,5 +1,5 @@
 import { useState, type ChangeEvent } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { FORMALITY_DEFAULT, GarmentCategory } from '@/core/constants/garment';
 import { ROUTES } from '@/core/constants/routes';
 import { TEXTS } from '@/core/constants/texts';
@@ -12,6 +12,7 @@ import { GarmentForm } from '../components/GarmentForm';
 import { PhotoVersionPicker } from '../components/PhotoVersionPicker';
 import { useAnalyzeGarment, useCreateGarment } from '../hooks';
 import { usePhotoVersions } from '../photo/usePhotoVersions';
+import type { GarmentDraft } from '@/features/stylist/types';
 import type { NewGarment } from '../types';
 import styles from './AddGarmentScreen.module.css';
 
@@ -30,6 +31,8 @@ const EMPTY_GARMENT: NewGarment = {
 
 export function AddGarmentScreen() {
   const navigate = useNavigate();
+  /** Pièce évoquée dans le chat : pré-remplit le formulaire (la photo reste à ajouter). */
+  const chatDraft = (useLocation().state as { draft?: GarmentDraft } | null)?.draft;
   const analyze = useAnalyzeGarment();
   const create = useCreateGarment();
   const [original, setOriginal] = useState<Blob | null>(null);
@@ -65,7 +68,7 @@ export function AddGarmentScreen() {
           {analyze.isError && <p className={styles.notice}>{TEXTS.wardrobe.analyzeFailed}</p>}
           <GarmentForm
             renderPhoto={(draft) => <PhotoVersionPicker photo={photo} alt={draft.name} inactive={!draft.isActive} onChange={setImage} />}
-            initial={{ ...EMPTY_GARMENT, ...analyze.data }}
+            initial={{ ...EMPTY_GARMENT, ...chatDraft, ...analyze.data }}
             saving={create.isPending}
             onSubmit={handleSubmit}
             onCancel={() => navigate(ROUTES.wardrobe)}

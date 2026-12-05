@@ -2,7 +2,6 @@ import { useState, type FormEvent } from 'react';
 import { TEXTS } from '@/core/constants/texts';
 import { Button } from '@/shared/components/Button/Button';
 import { ScreenHeader } from '@/shared/components/ScreenHeader/ScreenHeader';
-import { resolveGarments } from '@/features/outfits/garmentLookup';
 import { useGarments } from '@/features/wardrobe/hooks';
 import { MessageBubble } from '../components/MessageBubble';
 import { useStylistChat } from '../useStylistChat';
@@ -27,7 +26,7 @@ export function StylistScreen() {
       <ScreenHeader title={TEXTS.stylist.title} />
       <div className={styles.messages}>
         {messages.map((m, i) => (
-          <MessageBubble key={i} message={m} garments={resolveGarments(m.garmentIds, garments)} />
+          <MessageBubble key={i} message={m} wardrobe={garments} />
         ))}
       </div>
       <form className={styles.composer} onSubmit={handleSubmit}>

@@ -172,6 +172,9 @@ export const ui: Ui = {
     placeholder: 'What would you like to wear?',
     send: 'Send',
     welcome: 'Hello! Tell me what you feel like wearing or the occasion, and I will put something together from your wardrobe.',
+    addToWardrobe: 'Add to my wardrobe',
+    keepOutfit: 'Keep this outfit',
+    outfitTitle: 'Stylist outfit',
   },
   favorites: { title: 'Favorites', empty: 'No favorites yet.' },
   profile: {

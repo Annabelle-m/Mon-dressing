@@ -41,6 +41,7 @@ class GenerateRequest(BaseModel):
     disliked: list[list[str]] = Field(default_factory=list, max_length=MAX_TASTE_OUTFITS)
     morphology: Morphology | None = None
     language: Language = Language.FR
+    focus_id: str | None = None
 
 
 class OutfitOut(BaseModel):

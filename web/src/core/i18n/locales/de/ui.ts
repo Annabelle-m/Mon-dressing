@@ -172,6 +172,9 @@ export const ui: Ui = {
     placeholder: 'Was möchtest du tragen?',
     send: 'Senden',
     welcome: 'Hallo! Sag mir, worauf du Lust hast oder welcher Anlass ansteht, ich stelle etwas aus deinem Schrank zusammen.',
+    addToWardrobe: 'Zu meinem Schrank hinzufügen',
+    keepOutfit: 'Outfit behalten',
+    outfitTitle: 'Outfit der Stylistin',
   },
   favorites: { title: 'Favoriten', empty: 'Noch keine Favoriten.' },
   profile: {
