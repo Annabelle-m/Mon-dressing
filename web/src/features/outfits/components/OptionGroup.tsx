@@ -1,4 +1,5 @@
 import { Chip } from '@/shared/components/Chip/Chip';
+import { ScrollRow } from '@/shared/components/ScrollRow/ScrollRow';
 import styles from './OptionGroup.module.css';
 
 interface OptionGroupProps<T extends string> {
@@ -13,11 +14,11 @@ export function OptionGroup<T extends string>({ label, labels, value, onChange }
   return (
     <div className={styles.group}>
       <span className={styles.label}>{label}</span>
-      <div className={styles.chips}>
+      <ScrollRow>
         {(Object.keys(labels) as T[]).map((key) => (
           <Chip key={key} label={labels[key]} selected={value === key} onClick={() => onChange(value === key ? null : key)} />
         ))}
-      </div>
+      </ScrollRow>
     </div>
   );
 }

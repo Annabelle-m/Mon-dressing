@@ -1,0 +1,8 @@
+.row {
+  display: flex; flex-wrap: nowrap; gap: var(--space-2);
+  overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  /* les bulles débordent jusqu'aux bords de l'écran, sans décaler la mise en page */
+  margin-inline: calc(var(--space-4) * -1); padding-inline: var(--space-4);
+}
+.row::-webkit-scrollbar { display: none; }
+.row > * { flex: none; white-space: nowrap; }

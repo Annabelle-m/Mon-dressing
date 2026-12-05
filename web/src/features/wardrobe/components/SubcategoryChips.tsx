@@ -1,7 +1,7 @@
 import { SUBCATEGORY_LABELS, type GarmentCategory, type Subcategory, SUBCATEGORIES } from '@/core/constants/garment';
 import { TEXTS } from '@/core/constants/texts';
 import { Chip } from '@/shared/components/Chip/Chip';
-import styles from './GarmentFilters.module.css';
+import { ScrollRow } from '@/shared/components/ScrollRow/ScrollRow';
 
 interface SubcategoryChipsProps {
   category: GarmentCategory;
@@ -14,11 +14,11 @@ export function SubcategoryChips({ category, value, onChange }: SubcategoryChips
   const options = SUBCATEGORIES[category];
   if (!options) return null;
   return (
-    <div className={styles.chips} role="group" aria-label={TEXTS.wardrobe.subcategory}>
+    <ScrollRow role="group" aria-label={TEXTS.wardrobe.subcategory}>
       <Chip small label={TEXTS.wardrobe.allSubcategories} selected={value === null} onClick={() => onChange(null)} />
       {options.map((option) => (
         <Chip key={option} small label={SUBCATEGORY_LABELS[option]} selected={value === option} onClick={() => onChange(value === option ? null : option)} />
       ))}
-    </div>
+    </ScrollRow>
   );
 }
