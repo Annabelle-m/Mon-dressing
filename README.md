@@ -1,51 +1,83 @@
-# Mon Dressing 👗
+# Mon Dressing
 
-Web app mobile-first (installable en PWA) : dressing numérique, tenues générées, styliste IA. 100 % gratuit.
+> AI-powered personal stylist: digitize your wardrobe from photos and get outfit suggestions built only from the clothes you own.
 
-- **Front** : React + TypeScript + Vite (`web/`)
-- **Back** : Python + FastAPI (`backend/`) — analyse photo, génération de tenues, styliste (Gemini)
-- **Données/Auth/Photos** : Supabase (`supabase/schema.sql`)
+Mon Dressing is a mobile-first web app (installable as a PWA). Take a photo of a garment, let the AI recognize it, and generate coherent outfits, save your favorites, or ask the chat stylist for advice in natural language.
 
-## 1. Supabase (≈10 min)
-1. Dans ton projet : **SQL Editor** → colle `supabase/schema.sql` → Run.
-2. **Authentication → Providers** : *Email* est actif ; active *Google* (crée un « OAuth Client ID » dans Google Cloud Console, type Web, et colle l'ID + secret dans Supabase ; l'URI de redirection à autoriser est affichée dans Supabase).
-3. **Authentication → URL Configuration** : Site URL = `http://localhost:5173` (puis ton URL Netlify en prod, à ajouter aussi dans *Redirect URLs*).
-4. **Project Settings → API** : note `Project URL` et la clé `anon public`.
+## Features
 
-## 2. Clé Gemini gratuite
-1. Va sur https://aistudio.google.com/apikey, connecte-toi avec ton compte Google.
-2. **Create API key** → copie-la (ne la mets jamais dans le front).
-3. Vérifie le nom du modèle gratuit disponible dans AI Studio et ajuste `GEMINI_MODEL` si besoin.
-> Sur l'offre gratuite, Google peut utiliser les contenus envoyés pour améliorer ses produits : ici, ce sont des photos de vêtements.
+- **Digital wardrobe**: add garments from a photo; category, colors, formality, seasons and occasions are detected automatically and stay editable.
+- **Outfit generator**: three outfits built from your own pieces, scored on color harmony, formality consistency, season and occasion.
+- **AI stylist**: ask for advice in plain language ("something for the office", "a casual weekend look").
+- **Favorites**: save outfits and revisit them later.
+- **Sign in** with email and password or Google.
 
-## 3. Lancer en local
+## Tech stack
+
+| Layer | Technology |
+| --- | --- |
+| Frontend | React, TypeScript, Vite, React Router, TanStack Query, PWA |
+| Backend | Python, FastAPI |
+| Database, auth, storage | Supabase (PostgreSQL, Row Level Security, private bucket) |
+| AI | Google Gemini (free tier) with vision |
+| Recommendation engine | Stylistic scoring in pure Python |
+
+Everything runs on free tiers.
+
+## Repository structure
+
+```
+web/        React + TypeScript app (feature-based architecture)
+backend/    FastAPI service: photo analysis, outfit generation, stylist chat
+supabase/   SQL schema, RLS policies and storage setup
+demo/       Standalone interactive demo (single HTML file)
+docs/       Technical documentation
+```
+
+## Getting started
+
+### Prerequisites
+
+- Node.js 20+ and Python 3.11+
+- A Supabase project
+- A Gemini API key from https://aistudio.google.com/apikey
+
+### 1. Database
+
+Open the Supabase SQL Editor and run `supabase/schema.sql`. In Authentication, enable the Email provider and, optionally, Google.
+
+### 2. Backend
+
 ```bash
-# Backend
-cd backend && python -m venv .venv && source .venv/bin/activate
+cd backend
+python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env   # remplis GEMINI_API_KEY, SUPABASE_URL, SUPABASE_ANON_KEY
-uvicorn app.main:app --reload      # http://localhost:8000/docs
-python -m pytest                   # tests du scoring
-
-# Front (autre terminal)
-cd web && npm install
-cp .env.example .env   # VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY, VITE_API_URL
-npm run dev            # http://localhost:5173
+cp .env.example .env        # fill in GEMINI_API_KEY, SUPABASE_URL, SUPABASE_ANON_KEY
+uvicorn app.main:app --reload   # http://localhost:8000/docs
+python -m pytest                # scoring tests
 ```
 
-## 4. Déployer gratuitement
-- **Front** : Netlify ou Vercel (build `npm run build`, dossier `dist`, dossier de base `web`). Ajoute les 3 variables `VITE_*`.
-- **Back** : Render (Web Service gratuit, racine `backend`, start `uvicorn app.main:app --host 0.0.0.0 --port $PORT`). Il se met en veille après inactivité : la 1re requête peut prendre ~30 s. Mets l'URL du front dans `ALLOWED_ORIGINS`.
+### 3. Frontend
 
-## Architecture
+```bash
+cd web
+npm install
+cp .env.example .env        # VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY, VITE_API_URL
+npm run dev                 # http://localhost:5173
 ```
-web/src/core        thème (tokens.css), constantes (routes, textes, catégories), clients API
-web/src/shared      composants réutilisables (Button, Field, Chip, Tabs, Icon…)
-web/src/features    auth · wardrobe · outfits · stylist · favorites · profile · home
-backend/app/core    config, auth Supabase, client Gemini, constantes
-backend/app/features garments · outfits (scoring/generator) · stylist
-```
-Le style se modifie à un seul endroit : `web/src/core/theme/tokens.css`. Les textes : `core/constants/texts.ts`.
 
-## Évolutions prévues
-Détourage des vêtements (fond transparent), météo, planning de tenues, essayage virtuel, plus d'utilisateurs.
+## Deployment
+
+- **Frontend**: Vercel. Import the repository, set the root directory to `web`, and add the three `VITE_*` environment variables. `web/vercel.json` handles client-side routing.
+- **Backend**: any Python host (for example Render's free tier). Start command: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`. Set `ALLOWED_ORIGINS` to the frontend URL.
+
+## Documentation
+
+See [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md) for the architecture, data model, API reference and scoring algorithm.
+
+## Roadmap
+
+- Garment background removal
+- Weather-aware suggestions and an outfit planner
+- Virtual try-on
+- Smart shopping suggestions
