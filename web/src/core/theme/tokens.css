@@ -1,0 +1,55 @@
+/* Design tokens : toute modification de style globale se fait ici. */
+:root {
+  /* Palette */
+  --color-cream: #faf3ec;
+  --color-beige: #efe3d6;
+  --color-sand: #e4d3c2;
+  --color-taupe: #a89484;
+  --color-chocolate: #4a2c23;
+  --color-burgundy: #6e1f2e;
+  --color-burgundy-dark: #561823;
+  --color-white: #ffffff;
+
+  /* Sémantique */
+  --color-bg: var(--color-cream);
+  --color-surface: var(--color-beige);
+  --color-surface-strong: var(--color-sand);
+  --color-text: var(--color-chocolate);
+  --color-text-muted: var(--color-taupe);
+  --color-primary: var(--color-burgundy);
+  --color-primary-hover: var(--color-burgundy-dark);
+  --color-on-primary: var(--color-cream);
+  --color-border: var(--color-sand);
+  --color-danger: #b3261e;
+
+  /* Typographie */
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.75rem;
+  --font-size-hero: 2.5rem;
+
+  /* Espacements */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+
+  /* Formes */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-pill: 999px;
+  --shadow-soft: 0 6px 20px rgba(74, 44, 35, 0.08);
+
+  /* Layout */
+  --app-max-width: 480px;
+  --nav-height: 4rem;
+  --control-height: 3.25rem;
+  --transition-fast: 150ms ease;
+}

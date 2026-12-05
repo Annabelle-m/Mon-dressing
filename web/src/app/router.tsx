@@ -1,0 +1,38 @@
+import { Navigate, createBrowserRouter } from 'react-router-dom';
+import { ROUTES } from '@/core/constants/routes';
+import { RequireAuth } from '@/features/auth/components/RequireAuth';
+import { LoginScreen } from '@/features/auth/screens/LoginScreen';
+import { FavoritesScreen } from '@/features/favorites/screens/FavoritesScreen';
+import { HomeScreen } from '@/features/home/screens/HomeScreen';
+import { CreateOutfitScreen } from '@/features/outfits/screens/CreateOutfitScreen';
+import { OutfitDetailScreen } from '@/features/outfits/screens/OutfitDetailScreen';
+import { OutfitsScreen } from '@/features/outfits/screens/OutfitsScreen';
+import { ProfileScreen } from '@/features/profile/screens/ProfileScreen';
+import { StylistScreen } from '@/features/stylist/screens/StylistScreen';
+import { AddGarmentScreen } from '@/features/wardrobe/screens/AddGarmentScreen';
+import { WardrobeScreen } from '@/features/wardrobe/screens/WardrobeScreen';
+import { AppLayout } from './AppLayout';
+
+export const router = createBrowserRouter([
+  { path: ROUTES.login, element: <LoginScreen /> },
+  {
+    element: <RequireAuth />,
+    children: [
+      {
+        element: <AppLayout />,
+        children: [
+          { path: ROUTES.home, element: <HomeScreen /> },
+          { path: ROUTES.wardrobe, element: <WardrobeScreen /> },
+          { path: ROUTES.wardrobeAdd, element: <AddGarmentScreen /> },
+          { path: ROUTES.outfits, element: <OutfitsScreen /> },
+          { path: ROUTES.outfitNew, element: <CreateOutfitScreen /> },
+          { path: ROUTES.outfitDetail, element: <OutfitDetailScreen /> },
+          { path: ROUTES.stylist, element: <StylistScreen /> },
+          { path: ROUTES.favorites, element: <FavoritesScreen /> },
+          { path: ROUTES.profile, element: <ProfileScreen /> },
+        ],
+      },
+    ],
+  },
+  { path: '*', element: <Navigate to={ROUTES.home} replace /> },
+]);
