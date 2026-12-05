@@ -3,29 +3,16 @@ import { OCCASION_LABELS, SEASON_LABELS, type Occasion, type Season } from '@/co
 import { TEXTS } from '@/core/constants/texts';
 import { Button } from '@/shared/components/Button/Button';
 import { currentSeason } from '@/core/utils/season';
-import { Chip } from '@/shared/components/Chip/Chip';
 import { ScreenHeader } from '@/shared/components/ScreenHeader/ScreenHeader';
 import { ScreenMessage } from '@/shared/components/ScreenMessage/ScreenMessage';
 import { useGarments } from '@/features/wardrobe/hooks';
 import { FavoriteButton } from '../components/FavoriteButton';
+import { OptionGroup } from '../components/OptionGroup';
 import { OutfitCard } from '../components/OutfitCard';
 import { resolveGarments } from '../garmentLookup';
 import { useGenerateOutfits, useSaveOutfit } from '../hooks';
 import type { OutfitDraft } from '../types';
 import styles from './CreateOutfitScreen.module.css';
-
-function OptionGroup<T extends string>({ label, labels, value, onChange }: { label: string; labels: Record<T, string>; value: T | null; onChange: (v: T | null) => void }) {
-  return (
-    <div className={styles.group}>
-      <span className={styles.label}>{label}</span>
-      <div className={styles.chips}>
-        {(Object.keys(labels) as T[]).map((key) => (
-          <Chip key={key} label={labels[key]} selected={value === key} onClick={() => onChange(value === key ? null : key)} />
-        ))}
-      </div>
-    </div>
-  );
-}
 
 const draftKey = (draft: OutfitDraft): string => draft.title + draft.garmentIds.join();
 

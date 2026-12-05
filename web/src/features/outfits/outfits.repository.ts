@@ -45,6 +45,11 @@ export async function renameOutfit(id: string, title: string): Promise<void> {
   if (error) throw error;
 }
 
+export async function updateOutfitMeta(id: string, meta: Pick<OutfitDraft, 'season' | 'occasion'>): Promise<void> {
+  const { error } = await supabase.from(TABLE).update(meta).eq('id', id);
+  if (error) throw error;
+}
+
 export async function deleteOutfit(id: string): Promise<void> {
   const { error } = await supabase.from(TABLE).delete().eq('id', id);
   if (error) throw error;

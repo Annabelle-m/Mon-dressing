@@ -116,14 +116,16 @@ export const Occasion = {
   Evening: 'evening',
   Casual: 'casual',
   Event: 'event',
+  Beach: 'beach',
 } as const;
 export type Occasion = (typeof Occasion)[keyof typeof Occasion];
 export const OCCASION_LABELS: Record<Occasion, string> = {
   work: 'Bureau',
   city: 'Ville',
   evening: 'Soirée',
-  casual: 'Décontracté',
+  casual: 'Chill',
   event: 'Événement',
+  beach: 'Plage',
 };
 
 export const FORMALITY_LEVELS = [1, 2, 3, 4, 5] as const;

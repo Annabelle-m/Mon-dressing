@@ -66,6 +66,7 @@ class Occasion(str, Enum):
     EVENING = "evening"
     CASUAL = "casual"
     EVENT = "event"
+    BEACH = "beach"
 
 
 FORMALITY_MIN = 1

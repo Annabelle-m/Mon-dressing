@@ -58,7 +58,8 @@ export const DEMO_GARMENTS: DemoGarment[] = [
       "summer"
     ],
     "occasions": [
-      "casual"
+      "casual",
+      "beach"
     ],
     "imagePath": "/demo/debardeur-beige.svg"
   },
@@ -197,7 +198,8 @@ export const DEMO_GARMENTS: DemoGarment[] = [
       "summer"
     ],
     "occasions": [
-      "casual"
+      "casual",
+      "beach"
     ],
     "imagePath": "/demo/short-kaki.svg"
   },
@@ -233,7 +235,8 @@ export const DEMO_GARMENTS: DemoGarment[] = [
     ],
     "occasions": [
       "city",
-      "event"
+      "event",
+      "beach"
     ],
     "imagePath": "/demo/robe-rose.svg"
   },
@@ -340,7 +343,8 @@ export const DEMO_GARMENTS: DemoGarment[] = [
       "mid_season"
     ],
     "occasions": [
-      "casual"
+      "casual",
+      "beach"
     ],
     "imagePath": "/demo/casquette-marine.svg"
   },
@@ -360,7 +364,8 @@ export const DEMO_GARMENTS: DemoGarment[] = [
     ],
     "occasions": [
       "casual",
-      "city"
+      "city",
+      "beach"
     ],
     "imagePath": "/demo/lunettes-ecaille.svg"
   },
@@ -499,7 +504,8 @@ export const DEMO_GARMENTS: DemoGarment[] = [
       "summer"
     ],
     "occasions": [
-      "casual"
+      "casual",
+      "beach"
     ],
     "imagePath": "/demo/sandales-beiges.svg"
   },

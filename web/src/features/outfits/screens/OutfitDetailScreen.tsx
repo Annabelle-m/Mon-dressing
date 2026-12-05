@@ -3,10 +3,12 @@ import { TEXTS } from '@/core/constants/texts';
 import { ScreenHeader } from '@/shared/components/ScreenHeader/ScreenHeader';
 import { ScreenMessage } from '@/shared/components/ScreenMessage/ScreenMessage';
 import { useGarments } from '@/features/wardrobe/hooks';
+import { OCCASION_LABELS, SEASON_LABELS } from '@/core/constants/garment';
 import { EditableTitle } from '../components/EditableTitle';
 import { FavoriteButton } from '../components/FavoriteButton';
+import { OptionGroup } from '../components/OptionGroup';
 import { resolveGarments } from '../garmentLookup';
-import { useOutfits, useRenameOutfit, useSetFavorite } from '../hooks';
+import { useOutfits, useRenameOutfit, useSetFavorite, useUpdateOutfitMeta } from '../hooks';
 import styles from './OutfitDetailScreen.module.css';
 
 export function OutfitDetailScreen() {
@@ -15,6 +17,7 @@ export function OutfitDetailScreen() {
   const { data: garments = [] } = useGarments();
   const setFavorite = useSetFavorite();
   const rename = useRenameOutfit();
+  const updateMeta = useUpdateOutfitMeta();
 
   const outfit = outfits.find((o) => o.id === id);
   if (isLoading) return <ScreenMessage>{TEXTS.common.loading}</ScreenMessage>;
@@ -35,7 +38,12 @@ export function OutfitDetailScreen() {
       <div className={styles.titleRow}>
         <EditableTitle title={outfit.title} saving={rename.isPending} onSave={(title) => rename.mutate({ id: outfit.id, title })} />
       </div>
-      <p className={styles.description}>{outfit.description}</p>
+      {outfit.description && <p className={styles.description}>{outfit.description}</p>}
+      <section className={styles.meta}>
+        <h3 className={styles.metaTitle}>{TEXTS.outfits.metaTitle}</h3>
+        <OptionGroup label={TEXTS.outfits.season} labels={SEASON_LABELS} value={outfit.season} onChange={(season) => updateMeta.mutate({ id: outfit.id, season, occasion: outfit.occasion })} />
+        <OptionGroup label={TEXTS.outfits.style} labels={OCCASION_LABELS} value={outfit.occasion} onChange={(occasion) => updateMeta.mutate({ id: outfit.id, season: outfit.season, occasion })} />
+      </section>
     </>
   );
 }

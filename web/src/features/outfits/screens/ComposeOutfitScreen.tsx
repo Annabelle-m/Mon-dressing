@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { OCCASION_LABELS, SEASON_LABELS, type Occasion, type Season } from '@/core/constants/garment';
 import { MIN_OUTFIT_PIECES } from '@/core/constants/limits';
 import { ROUTES } from '@/core/constants/routes';
 import { TEXTS } from '@/core/constants/texts';
@@ -12,6 +13,7 @@ import { GarmentGrid } from '@/features/wardrobe/components/GarmentGrid';
 import { useGarments } from '@/features/wardrobe/hooks';
 import { useGarmentFilter } from '@/features/wardrobe/useGarmentFilter';
 import { FavoriteButton } from '../components/FavoriteButton';
+import { OptionGroup } from '../components/OptionGroup';
 import { useSaveOutfit } from '../hooks';
 import styles from './ComposeOutfitScreen.module.css';
 
@@ -30,6 +32,8 @@ export function ComposeOutfitScreen() {
   const [selected, setSelected] = useState<ReadonlySet<string>>(new Set());
   const [title, setTitle] = useState('');
   const [isFavorite, setIsFavorite] = useState(false);
+  const [season, setSeason] = useState<Season | null>(null);
+  const [occasion, setOccasion] = useState<Occasion | null>(null);
 
   const canSave = selected.size >= MIN_OUTFIT_PIECES;
 
@@ -40,8 +44,8 @@ export function ComposeOutfitScreen() {
           title: title.trim() || TEXTS.outfits.defaultManualTitle,
           description: '',
           garmentIds: garments.filter((g) => selected.has(g.id)).map((g) => g.id),
-          occasion: null,
-          season: null,
+          occasion,
+          season,
           score: null,
           source: 'manual',
         },
@@ -61,6 +65,8 @@ export function ComposeOutfitScreen() {
       <GarmentGrid garments={filter.visible} selectedIds={selected} onSelect={(g) => setSelected((current) => toggle(current, g.id))} />
       <div className={styles.footer}>
         <Field label={TEXTS.outfits.titleLabel} value={title} onChange={(e) => setTitle(e.target.value)} />
+        <OptionGroup label={TEXTS.outfits.season} labels={SEASON_LABELS} value={season} onChange={setSeason} />
+        <OptionGroup label={TEXTS.outfits.style} labels={OCCASION_LABELS} value={occasion} onChange={setOccasion} />
         <p className={styles.hint}>
           {selected.size} {TEXTS.outfits.selectedCount}
           {!canSave && ` — ${TEXTS.outfits.composeMinPieces}`}

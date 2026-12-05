@@ -7,7 +7,9 @@ import { useDeleteOutfit, useSetFavorite } from '../hooks';
 import { resolveGarments } from '../garmentLookup';
 import type { Outfit } from '../types';
 import { FavoriteButton } from './FavoriteButton';
+import { useOutfitFilter } from '../useOutfitFilter';
 import { OutfitCard } from './OutfitCard';
+import { OutfitFilters } from './OutfitFilters';
 
 interface SavedOutfitListProps {
   outfits: Outfit[];
@@ -18,11 +20,15 @@ export function SavedOutfitList({ outfits, emptyText }: SavedOutfitListProps) {
   const { data: garments = [] } = useGarments();
   const setFavorite = useSetFavorite();
   const remove = useDeleteOutfit();
+  const filter = useOutfitFilter(outfits, garments);
 
   if (outfits.length === 0) return <ScreenMessage>{emptyText}</ScreenMessage>;
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
-      {outfits.map((outfit) => (
+    <>
+      <OutfitFilters season={filter.season} occasion={filter.occasion} onSeasonChange={filter.setSeason} onOccasionChange={filter.setOccasion} />
+      {filter.visible.length === 0 && <ScreenMessage>{TEXTS.outfits.noMatch}</ScreenMessage>}
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
+      {filter.visible.map((outfit) => (
         <OutfitCard
           key={outfit.id}
           outfit={outfit}
@@ -36,6 +42,7 @@ export function SavedOutfitList({ outfits, emptyText }: SavedOutfitListProps) {
           }
         />
       ))}
-    </div>
+      </div>
+    </>
   );
 }
