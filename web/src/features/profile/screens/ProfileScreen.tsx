@@ -7,6 +7,7 @@ import { useMorphology } from '@/features/morphology/hooks';
 import { isMorphologyEmpty } from '@/features/morphology/morphology.mapper';
 import { signOut } from '@/features/auth/auth.service';
 import { useAuth } from '@/features/auth/useAuth';
+import { useHiddenCategories } from '@/features/visibility/hooks';
 import { useGarments, useLoadDemoGarments, useRemoveDemoGarments } from '@/features/wardrobe/hooks';
 import { Button } from '@/shared/components/Button/Button';
 import { ScreenHeader } from '@/shared/components/ScreenHeader/ScreenHeader';
@@ -39,6 +40,7 @@ export function ProfileScreen() {
   const loadDemo = useLoadDemoGarments();
   const removeDemo = useRemoveDemoGarments();
   const { data: morphology } = useMorphology();
+  const { data: hidden = [] } = useHiddenCategories();
   const [sheet, setSheet] = useState<SheetName | null>(null);
   const T = TEXTS.profile;
   const name = readName(user);
@@ -53,6 +55,7 @@ export function ProfileScreen() {
 
       <SettingsGroup title={T.sections.style}>
         <SettingsRow label={TEXTS.morphology.title} value={morphology && !isMorphologyEmpty(morphology) ? morphologySummary(morphology) : TEXTS.morphology.summaryEmpty} onClick={() => navigate(ROUTES.morphology)} />
+        <SettingsRow label={TEXTS.visibility.title} value={hidden.length > 0 ? `${hidden.length} ${TEXTS.visibility.hiddenCount}` : TEXTS.visibility.noneHidden} onClick={() => navigate(ROUTES.hiddenCategories)} />
       </SettingsGroup>
 
       <SettingsGroup title={T.sections.account}>

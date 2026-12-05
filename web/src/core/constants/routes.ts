@@ -14,6 +14,7 @@ export const ROUTES = {
   favorites: '/favorites',
   profile: '/profile',
   morphology: '/profile/morphology',
+  hiddenCategories: '/profile/categories',
   legal: '/profile/legal/:doc',
 } as const;
 

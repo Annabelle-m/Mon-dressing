@@ -70,6 +70,14 @@ export const ui: Ui = {
     steps: ['Analyzing the garment…', 'Detecting colors…', 'Identifying the style…', 'Preparing the details…'],
     reassurance: 'A few seconds: everything is working as expected.',
   },
+  visibility: {
+    title: 'Hidden categories',
+    intro: 'A hidden category disappears everywhere: wardrobe, suggested outfits, outfit creation and the stylist. Your pieces are not deleted.',
+    hidden: 'Hidden',
+    shown: 'Shown',
+    hiddenCount: 'hidden',
+    noneHidden: 'None',
+  },
   photoStudio: {
     title: 'Photo',
     processing: 'Preparing your photo…',

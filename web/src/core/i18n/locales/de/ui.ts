@@ -70,6 +70,14 @@ export const ui: Ui = {
     steps: ['Kleidungsstück wird analysiert…', 'Farben werden erkannt…', 'Stil wird bestimmt…', 'Details werden vorbereitet…'],
     reassurance: 'Nur wenige Sekunden: Alles läuft normal.',
   },
+  visibility: {
+    title: 'Ausgeblendete Kategorien',
+    intro: 'Eine ausgeblendete Kategorie verschwindet überall: Kleiderschrank, vorgeschlagene Outfits, Outfit-Erstellung und Stylistin. Deine Teile werden nicht gelöscht.',
+    hidden: 'Ausgeblendet',
+    shown: 'Sichtbar',
+    hiddenCount: 'ausgeblendet',
+    noneHidden: 'Keine',
+  },
   photoStudio: {
     title: 'Foto',
     processing: 'Foto wird vorbereitet…',

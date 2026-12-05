@@ -70,6 +70,14 @@ export const ui: Ui = {
     steps: ['Analizando la prenda…', 'Detectando los colores…', 'Identificando el estilo…', 'Preparando la ficha…'],
     reassurance: 'Unos segundos: todo va con normalidad.',
   },
+  visibility: {
+    title: 'Categorías ocultas',
+    intro: 'Una categoría oculta desaparece en toda la app: armario, conjuntos sugeridos, creación de conjuntos y estilista. Tus prendas no se borran.',
+    hidden: 'Oculta',
+    shown: 'Visible',
+    hiddenCount: 'ocultas',
+    noneHidden: 'Ninguna',
+  },
   photoStudio: {
     title: 'Foto',
     processing: 'Preparando tu foto…',

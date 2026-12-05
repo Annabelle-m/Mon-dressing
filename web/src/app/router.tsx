@@ -9,6 +9,7 @@ import { ComposeOutfitScreen } from '@/features/outfits/screens/ComposeOutfitScr
 import { CreateOutfitScreen } from '@/features/outfits/screens/CreateOutfitScreen';
 import { OutfitDetailScreen } from '@/features/outfits/screens/OutfitDetailScreen';
 import { OutfitsScreen } from '@/features/outfits/screens/OutfitsScreen';
+import { HiddenCategoriesScreen } from '@/features/visibility/screens/HiddenCategoriesScreen';
 import { MorphologyScreen } from '@/features/morphology/screens/MorphologyScreen';
 import { LegalScreen } from '@/features/profile/screens/LegalScreen';
 import { ProfileScreen } from '@/features/profile/screens/ProfileScreen';
@@ -41,6 +42,7 @@ export const router = createBrowserRouter([
           { path: ROUTES.favorites, element: <FavoritesScreen /> },
           { path: ROUTES.profile, element: <ProfileScreen /> },
           { path: ROUTES.morphology, element: <MorphologyScreen /> },
+          { path: ROUTES.hiddenCategories, element: <HiddenCategoriesScreen /> },
           { path: ROUTES.legal, element: <LegalScreen /> },
         ],
       },

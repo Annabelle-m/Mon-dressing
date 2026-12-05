@@ -68,6 +68,14 @@ export const ui = {
     steps: ['Analyse du vêtement…', 'Reconnaissance des couleurs…', 'Identification du style…', 'Préparation de la fiche…'],
     reassurance: 'Quelques secondes : tout se passe normalement.',
   },
+  visibility: {
+    title: 'Catégories masquées',
+    intro: 'Une catégorie masquée disparaît partout : dressing, tenues proposées, création de tenue et styliste. Vos pièces ne sont pas supprimées.',
+    hidden: 'Masquée',
+    shown: 'Affichée',
+    hiddenCount: 'masquée(s)',
+    noneHidden: 'Aucune',
+  },
   photoStudio: {
     title: 'Photo',
     processing: 'Photo en cours de préparation…',

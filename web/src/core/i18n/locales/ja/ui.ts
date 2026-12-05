@@ -70,6 +70,14 @@ export const ui: Ui = {
     steps: ['アイテムを分析しています…', '色を検出しています…', 'スタイルを判定しています…', '詳細を準備しています…'],
     reassurance: '数秒で完了します。順調に進んでいます。',
   },
+  visibility: {
+    title: '非表示のカテゴリ',
+    intro: '非表示にしたカテゴリは、ワードローブ、提案コーデ、コーデ作成、スタイリストのすべてから消えます。アイテムは削除されません。',
+    hidden: '非表示',
+    shown: '表示中',
+    hiddenCount: '件を非表示',
+    noneHidden: 'なし',
+  },
   photoStudio: {
     title: '写真',
     processing: '写真を準備しています…',
