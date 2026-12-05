@@ -78,6 +78,13 @@ export const ui: Ui = {
     hiddenCount: 'hidden',
     noneHidden: 'None',
   },
+  quota: {
+    wait: 'Free AI quota reached. You will be able to generate new outfits again in {wait}.',
+    unknown: 'Free AI quota reached for now. Try again in a few minutes (or tomorrow if it is a daily limit).',
+    seconds: '{n} s',
+    minutes: '{n} min',
+    hours: '{n} h',
+  },
   photoStudio: {
     title: 'Photo',
     processing: 'Preparing your photo…',

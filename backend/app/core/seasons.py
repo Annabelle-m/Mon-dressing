@@ -4,6 +4,19 @@ from datetime import date
 from app.core.constants import Category, Season, Subcategory
 
 ALL_SEASONS = frozenset(Season)
+# Ancienne valeur encore présente dans d'anciennes données : elle devient printemps + automne.
+LEGACY_SEASON_EXPANSION: dict[str, tuple[Season, ...]] = {"mid_season": (Season.SPRING, Season.AUTUMN)}
+
+
+def expand_legacy_seasons(values: object) -> object:
+    if not isinstance(values, list):
+        return values
+    expanded: list[object] = []
+    for value in values:
+        for item in LEGACY_SEASON_EXPANSION.get(value, (value,)) if isinstance(value, str) else (value,):
+            if item not in expanded:
+                expanded.append(item)
+    return expanded
 SPRING_MONTHS = frozenset({3, 4, 5})
 SUMMER_MONTHS = frozenset({6, 7, 8})
 AUTUMN_MONTHS = frozenset({9, 10, 11})

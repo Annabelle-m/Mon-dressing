@@ -78,6 +78,13 @@ export const ui: Ui = {
     hiddenCount: 'ausgeblendet',
     noneHidden: 'Keine',
   },
+  quota: {
+    wait: 'Kostenloses KI-Kontingent erreicht. Neue Outfits kannst du in {wait} wieder erstellen.',
+    unknown: 'Kostenloses KI-Kontingent vorerst erreicht. Versuche es in einigen Minuten erneut (oder morgen bei einem Tageslimit).',
+    seconds: '{n} s',
+    minutes: '{n} Min.',
+    hours: '{n} Std.',
+  },
   photoStudio: {
     title: 'Foto',
     processing: 'Foto wird vorbereitet…',

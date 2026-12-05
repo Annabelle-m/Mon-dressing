@@ -185,7 +185,10 @@ ALLOWED_IMAGE_TYPES = frozenset({"image/jpeg", "image/png", "image/webp"})
 MAX_IMAGE_BYTES = 5 * 1024 * 1024
 
 GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/models"
+# Modèle stable disponible avec le palier gratuit (gemini-2.5-flash est réservé aux anciens utilisateurs).
+DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
 GEMINI_TIMEOUT_SECONDS = 45.0
+HTTP_TOO_MANY_REQUESTS = 429
 GEMINI_TEMPERATURE = 0.4
 AUTH_TIMEOUT_SECONDS = 10.0
 

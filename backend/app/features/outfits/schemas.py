@@ -1,9 +1,9 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from app.core.constants import (
     FORMALITY_DEFAULT, FORMALITY_MAX, FORMALITY_MIN, MAX_GARMENTS_PER_REQUEST, MAX_TASTE_OUTFITS, Category, Language, Occasion, Season, Subcategory,
 )
-from app.core.seasons import default_seasons
+from app.core.seasons import default_seasons, expand_legacy_seasons
 from app.features.morphology.schemas import Morphology
 
 DEFAULT_OUTFIT_COUNT = 3
@@ -20,6 +20,11 @@ class GarmentIn(BaseModel):
     formality: int = Field(default=FORMALITY_DEFAULT, ge=FORMALITY_MIN, le=FORMALITY_MAX)
     seasons: list[Season] = Field(default_factory=list)
     occasions: list[Occasion] = Field(default_factory=list)
+
+    @field_validator("seasons", mode="before")
+    @classmethod
+    def _accept_legacy_seasons(cls, values: object) -> object:
+        return expand_legacy_seasons(values)
 
     @property
     def effective_seasons(self) -> frozenset[Season]:

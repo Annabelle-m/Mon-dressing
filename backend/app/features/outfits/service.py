@@ -5,7 +5,7 @@ from fastapi import HTTPException, status
 from app.core.gemini import GeminiClient
 from app.core.messages import Msg
 from app.core.seasons import current_season
-from app.core.constants import Season
+from app.core.constants import HTTP_TOO_MANY_REQUESTS, Season
 from app.features.outfits.generator import Candidate, build_candidates, clamp_score, select_top
 from app.features.outfits.prompts import build_describe_prompt
 from app.features.outfits.schemas import GenerateRequest, OutfitOut
@@ -28,7 +28,10 @@ async def _describe(gemini: GeminiClient, candidates: list[Candidate], season: S
         raw = await gemini.generate_json(build_describe_prompt(candidates, season, request.morphology, request.language, underused))
         if isinstance(raw, list) and len(raw) == len(candidates):
             return [(str(item["title"]), str(item["description"])) for item in raw]
-    except (HTTPException, KeyError, TypeError):
+    except HTTPException as exc:
+        if exc.status_code == HTTP_TOO_MANY_REQUESTS:
+            raise
+    except (KeyError, TypeError):
         pass
     return _fallback_texts(candidates)
 

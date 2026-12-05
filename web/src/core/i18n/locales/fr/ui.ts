@@ -76,6 +76,13 @@ export const ui = {
     hiddenCount: 'masquée(s)',
     noneHidden: 'Aucune',
   },
+  quota: {
+    wait: 'Quota gratuit de l’IA atteint. Vous pourrez générer de nouvelles tenues dans {wait}.',
+    unknown: 'Quota gratuit de l’IA atteint pour le moment. Réessayez dans quelques minutes (ou demain si la limite est quotidienne).',
+    seconds: '{n} s',
+    minutes: '{n} min',
+    hours: '{n} h',
+  },
   photoStudio: {
     title: 'Photo',
     processing: 'Photo en cours de préparation…',

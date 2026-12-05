@@ -78,6 +78,13 @@ export const ui: Ui = {
     hiddenCount: '件を非表示',
     noneHidden: 'なし',
   },
+  quota: {
+    wait: 'AIの無料枠に達しました。{wait}後に新しいコーデを作成できます。',
+    unknown: 'AIの無料枠に一時的に達しました。数分後に再試行してください（1日の上限の場合は明日）。',
+    seconds: '{n}秒',
+    minutes: '{n}分',
+    hours: '{n}時間',
+  },
   photoStudio: {
     title: '写真',
     processing: '写真を準備しています…',

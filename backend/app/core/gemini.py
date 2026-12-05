@@ -7,11 +7,19 @@ import httpx
 from fastapi import Depends, HTTPException, status
 
 from app.core.config import Settings, get_settings
-from app.core.constants import GEMINI_BASE_URL, GEMINI_TEMPERATURE, GEMINI_TIMEOUT_SECONDS
+from app.core.constants import GEMINI_BASE_URL, GEMINI_TEMPERATURE, GEMINI_TIMEOUT_SECONDS, HTTP_TOO_MANY_REQUESTS
 from app.core.messages import Msg
+from app.core.quota import parse_retry_seconds, quota_detail
 
 API_KEY_HEADER = "x-goog-api-key"
 JSON_MIME_TYPE = "application/json"
+
+
+def _safe_json(response: httpx.Response) -> Any:
+    try:
+        return response.json()
+    except ValueError:
+        return None
 
 
 class GeminiClient:
@@ -44,6 +52,11 @@ class GeminiClient:
                 response.raise_for_status()
             text = response.json()["candidates"][0]["content"]["parts"][0]["text"]
             return json.loads(text)
+        except httpx.HTTPStatusError as exc:
+            if exc.response.status_code == HTTP_TOO_MANY_REQUESTS:
+                retry = parse_retry_seconds(_safe_json(exc.response), exc.response.headers.get("retry-after"))
+                raise HTTPException(HTTP_TOO_MANY_REQUESTS, quota_detail(retry)) from exc
+            raise HTTPException(status.HTTP_502_BAD_GATEWAY, Msg.AI_UNAVAILABLE) from exc
         except httpx.HTTPError as exc:
             raise HTTPException(status.HTTP_502_BAD_GATEWAY, Msg.AI_UNAVAILABLE) from exc
         except (KeyError, IndexError, json.JSONDecodeError) as exc:

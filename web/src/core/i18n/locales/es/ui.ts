@@ -78,6 +78,13 @@ export const ui: Ui = {
     hiddenCount: 'ocultas',
     noneHidden: 'Ninguna',
   },
+  quota: {
+    wait: 'Cuota gratuita de la IA alcanzada. Podrás generar nuevos conjuntos dentro de {wait}.',
+    unknown: 'Cuota gratuita de la IA alcanzada por ahora. Inténtalo en unos minutos (o mañana si es un límite diario).',
+    seconds: '{n} s',
+    minutes: '{n} min',
+    hours: '{n} h',
+  },
   photoStudio: {
     title: 'Foto',
     processing: 'Preparando tu foto…',
