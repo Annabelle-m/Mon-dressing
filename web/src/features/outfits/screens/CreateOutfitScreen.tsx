@@ -6,6 +6,7 @@ import { currentSeason } from '@/core/utils/season';
 import { ScreenHeader } from '@/shared/components/ScreenHeader/ScreenHeader';
 import { ScreenMessage } from '@/shared/components/ScreenMessage/ScreenMessage';
 import { useGarments } from '@/features/wardrobe/hooks';
+import { DislikeButton } from '../components/DislikeButton';
 import { FavoriteButton } from '../components/FavoriteButton';
 import { OptionGroup } from '../components/OptionGroup';
 import { OutfitCard } from '../components/OutfitCard';
@@ -86,16 +87,14 @@ export function CreateOutfitScreen() {
             visual="collage"
             garments={resolveGarments(draft.garmentIds, garments)}
             actions={
-              <>
+              <div className={styles.actions}>
+                <DislikeButton label={TEXTS.outfits.dislike} disabled={generate.isPending} onClick={() => handleDislike(draft)} />
                 <FavoriteButton
                   active={savedKeys.get(draftKey(draft)) === true}
                   label={TEXTS.nav.favorites}
                   onClick={() => !savedKeys.has(draftKey(draft)) && handleSave(draft, true)}
                 />
-                <Button variant="ghost" icon="thumbDown" disabled={generate.isPending} onClick={() => handleDislike(draft)}>
-                  {TEXTS.outfits.dislike}
-                </Button>
-              </>
+              </div>
             }
           />
         ))}
