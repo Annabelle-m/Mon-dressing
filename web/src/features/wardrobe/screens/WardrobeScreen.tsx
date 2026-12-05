@@ -74,7 +74,7 @@ export function WardrobeScreen() {
             selectedIds={selecting ? selection.ids : undefined}
             onSelect={(g) => (selecting ? selection.toggle(g.id) : navigate(garmentDetailPath(g.id)))}
           />
-          {selecting && <SelectionBar count={selection.ids.size} onCreateOutfit={createOutfit} />}
+          {selecting && <SelectionBar selected={garments.filter((g) => selection.ids.has(g.id))} onRemove={(g) => selection.toggle(g.id)} onCreateOutfit={createOutfit} />}
         </>
       )}
     </>
