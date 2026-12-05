@@ -18,6 +18,7 @@ import type { OutfitDraft } from '../types';
 import styles from './CreateOutfitScreen.module.css';
 
 const draftKey = (draft: OutfitDraft): string => draft.title + draft.garmentIds.join();
+const compositionKey = (ids: string[]): string => [...ids].sort().join();
 
 export function CreateOutfitScreen() {
   const { data: garments = [] } = useGarments();
@@ -31,11 +32,10 @@ export function CreateOutfitScreen() {
   const [occasion, setOccasion] = useState<Occasion | null>(null);
   const [season, setSeason] = useState<Season | null>(currentSeason());
   const [dislikeNoted, setDislikeNoted] = useState(false);
-  /** Tenues déjà enregistrées (clé → favorite ou non). */
-  const [savedKeys, setSavedKeys] = useState<Map<string, boolean>>(new Map());
+  /** Une tenue est « enregistrée » si une tenue sauvegardée a exactement les mêmes pièces. */
+  const savedOutfitOf = (draft: OutfitDraft) => outfits.find((o) => compositionKey(o.garmentIds) === compositionKey(draft.garmentIds));
 
-  const handleSave = (draft: OutfitDraft, isFavorite: boolean) =>
-    save.mutate({ draft, isFavorite }, { onSuccess: () => setSavedKeys((s) => new Map(s).set(draftKey(draft), isFavorite)) });
+  const handleSave = (draft: OutfitDraft) => save.mutate({ draft, isFavorite: true });
 
   /** Génère une tenue en tenant compte des favoris et des tenues déjà refusées. */
   const runGenerate = (justDisliked: string[][] = []) =>
@@ -90,9 +90,9 @@ export function CreateOutfitScreen() {
               <div className={styles.actions}>
                 <DislikeButton label={TEXTS.outfits.dislike} disabled={generate.isPending} onClick={() => handleDislike(draft)} />
                 <FavoriteButton
-                  active={savedKeys.get(draftKey(draft)) === true}
+                  active={savedOutfitOf(draft)?.isFavorite === true}
                   label={TEXTS.nav.favorites}
-                  onClick={() => !savedKeys.has(draftKey(draft)) && handleSave(draft, true)}
+                  onClick={() => !savedOutfitOf(draft) && handleSave(draft)}
                 />
               </div>
             }
