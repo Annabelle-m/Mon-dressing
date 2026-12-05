@@ -4,6 +4,7 @@ import type { Garment } from './types';
 export const toApiGarment = (g: Garment) => ({
   id: g.id,
   name: g.name,
+  is_active: g.isActive,
   category: g.category,
   subcategory: g.subcategory,
   colors: g.colors,

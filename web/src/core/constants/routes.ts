@@ -4,6 +4,7 @@ export const ROUTES = {
   home: '/',
   wardrobe: '/wardrobe',
   wardrobeAdd: '/wardrobe/add',
+  garmentDetail: '/wardrobe/:id',
   outfits: '/outfits',
   outfitNew: '/outfits/new',
   outfitCompose: '/outfits/compose',
@@ -13,4 +14,5 @@ export const ROUTES = {
   profile: '/profile',
 } as const;
 
+export const garmentDetailPath = (id: string): string => `/wardrobe/${id}`;
 export const outfitDetailPath = (id: string): string => `/outfits/${id}`;

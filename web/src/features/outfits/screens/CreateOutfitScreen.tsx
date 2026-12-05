@@ -49,7 +49,7 @@ export function CreateOutfitScreen() {
         <OptionGroup label={TEXTS.outfits.season} labels={SEASON_LABELS} value={season} onChange={setSeason} />
         <p className={styles.label}>{TEXTS.outfits.seasonHint}</p>
         <Button fullWidth icon="sparkle" loading={generate.isPending} onClick={() => generate.mutate({ garments, occasion, season })}>
-          {TEXTS.outfits.generate}
+          {generate.data ? TEXTS.outfits.generateAnother : TEXTS.outfits.generate}
         </Button>
       </div>
       {generate.isError && <ScreenMessage>{generate.error.message || TEXTS.outfits.notEnough}</ScreenMessage>}

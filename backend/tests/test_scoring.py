@@ -92,3 +92,19 @@ def test_current_season_by_month():
     assert current_season(date(2026, 7, 1)) == Season.SUMMER
     assert current_season(date(2026, 1, 1)) == Season.WINTER
     assert current_season(date(2026, 4, 1)) == Season.MID_SEASON
+
+
+def test_inactive_pieces_are_never_selected():
+    garments = [
+        make("t1", Category.TOPS), make("t2", Category.TOPS, is_active=False),
+        make("p", Category.PANTS), make("s", Category.SHOES),
+    ]
+    candidates = build_candidates(garments, Season.MID_SEASON, None, random.Random(7))
+    assert candidates and all("t2" not in c.key for c in candidates)
+
+
+def test_select_top_varies_between_runs():
+    garments = [make(f"t{i}", Category.TOPS) for i in range(6)] + [make(f"p{i}", Category.PANTS) for i in range(4)]
+    candidates = build_candidates(garments, Season.MID_SEASON, None, random.Random(8))
+    picks = {select_top(candidates, 1, random.Random(seed))[0].key for seed in range(20)}
+    assert len(picks) > 1

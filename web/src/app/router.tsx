@@ -11,6 +11,7 @@ import { OutfitDetailScreen } from '@/features/outfits/screens/OutfitDetailScree
 import { OutfitsScreen } from '@/features/outfits/screens/OutfitsScreen';
 import { ProfileScreen } from '@/features/profile/screens/ProfileScreen';
 import { StylistScreen } from '@/features/stylist/screens/StylistScreen';
+import { GarmentDetailScreen } from '@/features/wardrobe/screens/GarmentDetailScreen';
 import { AddGarmentScreen } from '@/features/wardrobe/screens/AddGarmentScreen';
 import { WardrobeScreen } from '@/features/wardrobe/screens/WardrobeScreen';
 import { AppLayout } from './AppLayout';
@@ -27,6 +28,7 @@ export const router = createBrowserRouter([
           { path: ROUTES.home, element: <HomeScreen /> },
           { path: ROUTES.wardrobe, element: <WardrobeScreen /> },
           { path: ROUTES.wardrobeAdd, element: <AddGarmentScreen /> },
+          { path: ROUTES.garmentDetail, element: <GarmentDetailScreen /> },
           { path: ROUTES.outfits, element: <OutfitsScreen /> },
           { path: ROUTES.outfitNew, element: <CreateOutfitScreen /> },
           { path: ROUTES.outfitCompose, element: <ComposeOutfitScreen /> },

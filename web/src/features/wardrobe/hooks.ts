@@ -2,7 +2,9 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { QUERY_KEYS } from '@/core/constants/queryKeys';
 import { useAuth } from '@/features/auth/useAuth';
 import { analyzeGarment } from './wardrobe.api';
-import { createGarment, deleteGarment, fetchGarments } from './wardrobe.repository';
+import {
+  createGarment, deleteDemoGarments, deleteGarment, fetchGarments, insertDemoGarments, setGarmentActive, updateGarment,
+} from './wardrobe.repository';
 import type { Garment, NewGarment } from './types';
 
 export const useGarments = () => useQuery({ queryKey: QUERY_KEYS.garments, queryFn: fetchGarments });
@@ -30,3 +32,13 @@ export function useDeleteGarment() {
     onSuccess: () => client.invalidateQueries({ queryKey: QUERY_KEYS.garments }),
   });
 }
+
+function useGarmentMutation<TVariables>(fn: (variables: TVariables) => Promise<void>) {
+  const client = useQueryClient();
+  return useMutation({ mutationFn: fn, onSuccess: () => client.invalidateQueries({ queryKey: QUERY_KEYS.garments }) });
+}
+
+export const useUpdateGarment = () => useGarmentMutation(({ id, garment }: { id: string; garment: NewGarment }) => updateGarment(id, garment));
+export const useSetGarmentActive = () => useGarmentMutation(({ id, isActive }: { id: string; isActive: boolean }) => setGarmentActive(id, isActive));
+export const useLoadDemoGarments = () => useGarmentMutation(insertDemoGarments);
+export const useRemoveDemoGarments = () => useGarmentMutation(deleteDemoGarments);

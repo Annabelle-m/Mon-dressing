@@ -14,6 +14,9 @@ create table if not exists public.garments (
   formality smallint not null default 3 check (formality between 1 and 5),
   seasons text[] not null default '{}',
   occasions text[] not null default '{}',
+  brand text not null default '',
+  size text not null default '',
+  is_active boolean not null default true,
   image_path text not null,
   created_at timestamptz not null default now()
 );

@@ -13,6 +13,7 @@ CANDIDATE_TRIES = 400
 DRESS_PROBABILITY = 0.3
 ACCESSORY_PROBABILITY = 0.4
 MAX_ACCESSORIES = 2
+SCORE_JITTER = 8.0
 LAYERING_PROBABILITY = 0.5
 
 # Probabilité d'ajouter une veste ou un manteau selon la saison.
@@ -41,7 +42,8 @@ class Candidate:
 
 
 def filter_for_season(garments: list[GarmentIn], season: Season) -> list[GarmentIn]:
-    return [g for g in garments if season in g.effective_seasons]
+    """Garde les pièces actives portables à cette saison (une pièce inactive n'est jamais choisie)."""
+    return [g for g in garments if g.is_active and season in g.effective_seasons]
 
 
 def group_by_category(garments: list[GarmentIn]) -> dict[Category, list[GarmentIn]]:
@@ -118,9 +120,13 @@ def build_candidates(
     return list(seen.values())
 
 
-def select_top(candidates: list[Candidate], count: int) -> list[Candidate]:
-    """Garde les meilleures tenues en évitant de répéter la même pièce principale."""
-    ranked = sorted(candidates, key=lambda c: c.score, reverse=True)
+def select_top(candidates: list[Candidate], count: int, rng: random.Random | None = None) -> list[Candidate]:
+    """Garde de bonnes tenues en évitant de répéter la même pièce principale.
+
+    Un léger aléa sur la note varie les résultats d'une génération à l'autre.
+    """
+    jitter = rng or random.Random()
+    ranked = sorted(candidates, key=lambda c: c.score + jitter.uniform(0, SCORE_JITTER), reverse=True)
     chosen: list[Candidate] = []
     used_bases: set[str] = set()
     for candidate in ranked:

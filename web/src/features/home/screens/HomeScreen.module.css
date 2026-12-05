@@ -1,8 +1,2 @@
-.hero {
-  display: flex; flex-direction: column; justify-content: flex-end; gap: var(--space-3);
-  min-height: 22rem; padding: var(--space-5); border-radius: var(--radius-lg);
-  background: linear-gradient(160deg, var(--color-sand), var(--color-taupe) 70%, var(--color-chocolate));
-  color: var(--color-bg);
-}
-.title { font-size: var(--font-size-hero); line-height: 1.05; }
-.actions { display: flex; flex-direction: column; gap: var(--space-3); }
+.empty { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); margin-top: var(--space-5); padding: var(--space-5); text-align: center; background: var(--color-surface); border-radius: var(--radius-lg); }
+.empty p { color: var(--color-text-muted); }

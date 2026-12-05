@@ -12,6 +12,7 @@ MAX_OUTFIT_COUNT = 5
 class GarmentIn(BaseModel):
     id: str
     name: str = ""
+    is_active: bool = True
     category: Category
     subcategory: Subcategory | None = None
     colors: list[str] = Field(default_factory=list)

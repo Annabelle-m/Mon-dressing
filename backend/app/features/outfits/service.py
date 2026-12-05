@@ -35,7 +35,7 @@ async def generate_outfits(gemini: GeminiClient, request: GenerateRequest) -> li
     rng = random.Random()
     season = request.season or current_season()
     candidates = build_candidates(request.garments, season, request.occasion, rng)
-    top = select_top(candidates, request.count)
+    top = select_top(candidates, request.count, rng)
     if not top:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, Msg.NOT_ENOUGH_FOR_SEASON)
 

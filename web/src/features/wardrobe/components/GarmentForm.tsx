@@ -6,6 +6,7 @@ import {
 import { TEXTS } from '@/core/constants/texts';
 import { Button } from '@/shared/components/Button/Button';
 import { Field } from '@/shared/components/Field/Field';
+import { Switch } from '@/shared/components/Switch/Switch';
 import type { NewGarment } from '../types';
 import { ChipGroup } from './ChipGroup';
 import styles from './GarmentForm.module.css';
@@ -18,11 +19,12 @@ interface GarmentFormProps {
   previewUrl: string;
   initial: NewGarment;
   saving: boolean;
+  submitLabel?: string;
   onSubmit: (garment: NewGarment) => void;
   onCancel: () => void;
 }
 
-export function GarmentForm({ previewUrl, initial, saving, onSubmit, onCancel }: GarmentFormProps) {
+export function GarmentForm({ previewUrl, initial, saving, submitLabel = TEXTS.common.save, onSubmit, onCancel }: GarmentFormProps) {
   const [draft, setDraft] = useState<NewGarment>(initial);
   const [colorsText, setColorsText] = useState(initial.colors.join(`${COLORS_SEPARATOR} `));
   const subcategories = SUBCATEGORIES[draft.category];
@@ -38,6 +40,11 @@ export function GarmentForm({ previewUrl, initial, saving, onSubmit, onCancel }:
     <form className={styles.form} onSubmit={handleSubmit}>
       <img className={styles.preview} src={previewUrl} alt="" />
       <Field label={TEXTS.wardrobe.name} required value={draft.name} onChange={(e) => patch({ name: e.target.value })} />
+      <div className={styles.row}>
+        <Field label={TEXTS.wardrobe.brand} value={draft.brand} onChange={(e) => patch({ brand: e.target.value })} />
+        <Field label={TEXTS.wardrobe.size} value={draft.size} onChange={(e) => patch({ size: e.target.value })} />
+      </div>
+      <Switch label={TEXTS.wardrobe.active} description={TEXTS.wardrobe.activeHint} checked={draft.isActive} onChange={(isActive) => patch({ isActive })} />
       <ChipGroup
         label={TEXTS.wardrobe.category}
         options={CATEGORY_ORDER.map((value) => ({ value, label: CATEGORY_LABELS[value] }))}
@@ -73,7 +80,7 @@ export function GarmentForm({ previewUrl, initial, saving, onSubmit, onCancel }:
       />
       <div className={styles.actions}>
         <Button variant="secondary" onClick={onCancel}>{TEXTS.common.cancel}</Button>
-        <Button type="submit" fullWidth loading={saving}>{TEXTS.common.save}</Button>
+        <Button type="submit" fullWidth loading={saving}>{submitLabel}</Button>
       </div>
     </form>
   );

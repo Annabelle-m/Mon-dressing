@@ -1,6 +1,9 @@
 import { IMAGE_EXTENSION, IMAGE_MIME_JPEG, SIGNED_URL_TTL_SECONDS, STORAGE_BUCKET } from '@/core/constants/limits';
 import { supabase } from '@/core/api/supabaseClient';
 
+/** Les images d'exemple (/demo/...) sont servies par le site, pas par le stockage privé. */
+export const isStoredImage = (path: string): boolean => !path.startsWith('/') && !path.startsWith('http') && !path.startsWith('data:');
+
 const bucket = () => supabase.storage.from(STORAGE_BUCKET);
 
 export async function uploadGarmentImage(userId: string, image: Blob): Promise<string> {
@@ -11,10 +14,12 @@ export async function uploadGarmentImage(userId: string, image: Blob): Promise<s
 }
 
 export async function signImagePaths(paths: string[]): Promise<Record<string, string>> {
-  if (paths.length === 0) return {};
-  const { data, error } = await bucket().createSignedUrls(paths, SIGNED_URL_TTL_SECONDS);
-  if (error) throw error;
   const urls: Record<string, string> = {};
+  for (const path of paths) if (!isStoredImage(path)) urls[path] = path;
+  const stored = paths.filter(isStoredImage);
+  if (stored.length === 0) return urls;
+  const { data, error } = await bucket().createSignedUrls(stored, SIGNED_URL_TTL_SECONDS);
+  if (error) throw error;
   for (const item of data ?? []) {
     if (item.path && item.signedUrl) urls[item.path] = item.signedUrl;
   }
@@ -22,6 +27,7 @@ export async function signImagePaths(paths: string[]): Promise<Record<string, st
 }
 
 export async function removeImage(path: string): Promise<void> {
+  if (!isStoredImage(path)) return;
   const { error } = await bucket().remove([path]);
   if (error) throw error;
 }

@@ -14,6 +14,9 @@ import styles from './AddGarmentScreen.module.css';
 
 const EMPTY_GARMENT: NewGarment = {
   name: '',
+  brand: '',
+  size: '',
+  isActive: true,
   category: GarmentCategory.Tops,
   subcategory: null,
   colors: [],
@@ -62,7 +65,7 @@ export function AddGarmentScreen() {
           {analyze.isError && <p className={styles.notice}>{TEXTS.wardrobe.analyzeFailed}</p>}
           <GarmentForm
             previewUrl={picked.previewUrl}
-            initial={analyze.data ?? EMPTY_GARMENT}
+            initial={{ ...EMPTY_GARMENT, ...analyze.data }}
             saving={create.isPending}
             onSubmit={handleSubmit}
             onCancel={() => navigate(ROUTES.wardrobe)}
